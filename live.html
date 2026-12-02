@@ -1803,13 +1803,21 @@ function defaultDb() {
   };
 }
 
+// Firebase SSE reports deletions as null values; drop them so renderers never see null entries.
+function cleanColl(v) {
+  if (!v || typeof v !== 'object') return {};
+  const out = {};
+  for (const [k, x] of Object.entries(v)) if (x !== null && x !== undefined) out[k] = x;
+  return out;
+}
+
 function normalizeDb(raw) {
   const d = raw && typeof raw === 'object' ? raw : {};
   return {
-    questions: d.questions && typeof d.questions === 'object' ? d.questions : {},
-    polls: d.polls && typeof d.polls === 'object' ? d.polls : {},
+    questions: cleanColl(d.questions),
+    polls: cleanColl(d.polls),
     meta: Object.assign({ phase: 'pre', survey: false, surveyAt: 0 }, d.meta || {}),
-    surveys: d.surveys && typeof d.surveys === 'object' ? d.surveys : {},
+    surveys: cleanColl(d.surveys),
   };
 }
 
@@ -1850,7 +1858,7 @@ function setPath(root, path, val) {
     cur = cur[p];
   }
   const last = parts[parts.length - 1];
-  if (val === undefined) delete cur[last];
+  if (val === undefined || val === null) delete cur[last]; // RTDB semantics: null = delete
   else cur[last] = val;
   return copy;
 }
@@ -2011,14 +2019,14 @@ function connect() {
       state.connErr = false;
       const pkt = JSON.parse(e.data);
       if (pkt.path === '/') state.db = normalizeDb(pkt.data);
-      else state.db = setPath(state.db, pkt.path, pkt.data);
+      else state.db = normalizeDb(setPath(state.db, pkt.path, pkt.data));
       onDbUpdate();
     });
     es.addEventListener('patch', (e) => {
       sseFails = 0;
       state.connErr = false;
       const pkt = JSON.parse(e.data);
-      state.db = applyPatchObj(state.db, pkt.path, pkt.data);
+      state.db = normalizeDb(applyPatchObj(state.db, pkt.path, pkt.data));
       onDbUpdate();
     });
     es.onerror = () => {
