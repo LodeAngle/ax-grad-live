@@ -1222,7 +1222,10 @@ const CONFIG = {
   EVENT_START: Date.parse('2026-12-02T09:00:00+09:00'),
   DEMO_URL: './demo.html',
   LIVE_URL: './live.html',
-  DB_URL: '', // Firebase RTDB URL 입력 시 실시간 SSE/폴링 모드, 빈 값이면 로컬 리허설 모드
+  // Firebase RTDB(싱가포르). 아래 DB_AUTO_HOSTS 배포 도메인에서만 자동 연결 → 청중 QR(live.html?poll=N)만으로 실시간 동기화.
+  // localhost·file:// (리허설·E2E)에서는 로컬 리허설 모드 유지, 필요 시 ?db=<URL> 로 명시 연결. ?mode=local 은 항상 로컬 강제.
+  DB_URL: 'https://acps-grad-live-default-rtdb.asia-southeast1.firebasedatabase.app',
+  DB_AUTO_HOSTS: ['lodeangle.github.io'],
   BUILD: '2026-12-02-acps1',
 };
 
@@ -1710,7 +1713,8 @@ function safeDbUrl(raw) {
 }
 
 const qs = new URLSearchParams(location.search);
-const DB_URL_ACTIVE = (qs.get('mode') === 'local') ? '' : safeDbUrl(qs.get('db') || CONFIG.DB_URL || '');
+const DB_URL_AUTO = (CONFIG.DB_AUTO_HOSTS || []).includes(location.hostname) ? (CONFIG.DB_URL || '') : '';
+const DB_URL_ACTIVE = (qs.get('mode') === 'local') ? '' : safeDbUrl(qs.get('db') || DB_URL_AUTO || '');
 const DEMO_URL_RESOLVED = safeUrl(qs.get('demo'), CONFIG.DEMO_URL || './demo.html');
 const LIVE_URL_RESOLVED = safeUrl(qs.get('live'), CONFIG.LIVE_URL || './live.html');
 const _pollParamRaw = (qs.get('poll') || '').trim();
