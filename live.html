@@ -1927,6 +1927,17 @@ async function dbPatch(subPath, payload) {
   return txt ? JSON.parse(txt) : null;
 }
 
+// RTDB rules grant .write per child (questions/$qid, polls/$pid, surveys/$cid), so a parent-level PUT {} is
+// rejected with 401 on the live DB. Clear a collection with one multi-path PATCH that nulls each known child
+// (rules are evaluated per child path). Local rehearsal mode keeps the simple PUT.
+async function dbClear(subPath) {
+  if (!DB_URL_ACTIVE) return dbPut(subPath, {});
+  const cur = state.db && state.db[subPath];
+  const nulls = {};
+  if (cur && typeof cur === 'object') for (const k of Object.keys(cur)) nulls[k] = null;
+  return dbPatch(subPath, nulls);
+}
+
 async function dbDel(subPath) {
   if (!DB_URL_ACTIVE) {
     const db = readLocalDb();
@@ -2528,7 +2539,7 @@ async function resetPollsOnly() {
   state.armed = null;
   clearTimeout(state.armedTimer);
   try {
-    await dbPut('polls', {});
+    await dbClear('polls');
     clearWriteErr(true);
   } catch (e) {
     handleWriteErr('투표 초기화에 실패했습니다.');
@@ -2540,9 +2551,9 @@ async function resetAll() {
   state.armed = null;
   clearTimeout(state.armedTimer);
   try {
-    await dbPut('questions', {});
-    await dbPut('polls', {});
-    await dbPut('surveys', {});
+    await dbClear('questions');
+    await dbClear('polls');
+    await dbClear('surveys');
     await dbPut('meta', { phase: 'pre', survey: false, surveyAt: 0 });
     clearWriteErr(true);
   } catch (e) {
