@@ -1,0 +1,1870 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>AI·디지털 전환(AX) 시대 대학원생 연구 혁신 특강 — 프리뷰 카드뉴스</title>
+<style>
+  :root {
+    --navy: #0C3259;
+    --blue: #0F4C81;
+    --teal: #0D9488;
+    --amber: #D97706;
+    --red: #DC2626;
+    --ink: #1E293B;
+    --muted: #475569;
+    --paper: #F4F7FA;
+    --surface: #F8FAFC;
+    --card-bg: #FFFFFF;
+    --line: #CBD5E1;
+    --chip-bg: #EFF6FF;
+    --chip-fg: #0F4C81;
+    --cover-1: #0F4C81;
+    --cover-2: #0C3259;
+    --cover-3: #061A30;
+    --cyan: #5EEAD4;
+    --sky: #93C5FD;
+    --shadow: 0 12px 32px rgba(12, 50, 89, 0.10);
+    --font-sans: "Malgun Gothic", "맑은 고딕", "Segoe UI", "Apple SD Gothic Neo", sans-serif;
+    --font-mono: "Consolas", "SFMono-Regular", ui-monospace, monospace;
+    --font-math: "Cambria Math", "Cambria", "Times New Roman", serif;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink: #F1F5F9;
+      --muted: #CBD5E1;
+      --paper: #091322;
+      --surface: #0F1E33;
+      --card-bg: #13253E;
+      --line: #294161;
+      --chip-bg: rgba(15, 76, 129, 0.34);
+      --chip-fg: #93C5FD;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --ink: #F1F5F9;
+    --muted: #CBD5E1;
+    --paper: #091322;
+    --surface: #0F1E33;
+    --card-bg: #13253E;
+    --line: #294161;
+    --chip-bg: rgba(15, 76, 129, 0.34);
+    --chip-fg: #93C5FD;
+    --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    line-height: 1.58;
+    -webkit-font-smoothing: antialiased;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    overflow: hidden;
+  }
+
+  .theme-toggle {
+    position: fixed;
+    top: max(12px, env(safe-area-inset-top, 12px));
+    right: max(14px, env(safe-area-inset-right, 14px));
+    z-index: 8;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: color-mix(in srgb, var(--card-bg) 90%, transparent);
+    color: var(--ink);
+    font: 600 12.5px/1.1 var(--font-sans);
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 4px 14px rgba(12, 50, 89, 0.14);
+    transition: transform 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+
+  .theme-toggle:hover {
+    transform: translateY(-1px);
+  }
+
+  .theme-toggle:focus-visible {
+    outline: 2px solid var(--teal);
+    outline-offset: 2px;
+  }
+
+  body[data-cover="1"] .theme-toggle {
+    background: rgba(6, 26, 48, 0.82);
+    border-color: rgba(94, 234, 212, 0.45);
+    color: #F8FAFC;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+
+  .deck {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .deck::-webkit-scrollbar {
+    display: none;
+  }
+
+  .card {
+    position: relative;
+    flex: 0 0 100%;
+    min-width: 0;
+    width: 100%;
+    height: 100%;
+    scroll-snap-align: center;
+    scroll-snap-stop: always;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    background: var(--paper);
+    color: var(--ink);
+  }
+
+  .card.cover,
+  .card.end {
+    background: radial-gradient(120% 90% at 50% 8%, var(--cover-1) 0%, var(--cover-2) 52%, var(--cover-3) 100%);
+    color: #F8FAFC;
+  }
+
+  .inner {
+    position: relative;
+    z-index: 2;
+    max-width: 48rem;
+    margin: 0 auto;
+    min-height: 100%;
+    padding: clamp(3.3rem, 6vw, 4.2rem) 20px calc(5.8rem + env(safe-area-inset-bottom, 0px));
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 1.05rem;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    background: var(--chip-bg);
+    color: var(--chip-fg);
+    border: 1px solid color-mix(in srgb, var(--blue) 26%, transparent);
+  }
+
+  .cover .eyebrow,
+  .end .eyebrow {
+    background: rgba(13, 148, 136, 0.22);
+    color: #5EEAD4;
+    border-color: rgba(94, 234, 212, 0.4);
+  }
+
+  .dot-ping {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+    flex: 0 0 auto;
+  }
+
+  h1, h2 {
+    margin: 0;
+    letter-spacing: -0.02em;
+    line-height: 1.24;
+    word-break: keep-all;
+  }
+
+  h1 {
+    font-size: clamp(1.72rem, 4.4vw, 2.55rem);
+    font-weight: 800;
+    color: #FFFFFF;
+  }
+
+  h2 {
+    font-size: clamp(1.38rem, 3.3vw, 1.98rem);
+    font-weight: 800;
+    color: var(--navy);
+  }
+
+  :root[data-theme="dark"] h2 {
+    color: #F8FAFC;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) h2 {
+      color: #F8FAFC;
+    }
+  }
+
+  .end h2 {
+    color: #FFFFFF;
+    font-size: clamp(1.55rem, 3.8vw, 2.25rem);
+  }
+
+  .lead {
+    margin: 0;
+    font-size: clamp(0.98rem, 2.2vw, 1.12rem);
+    color: var(--muted);
+    line-height: 1.66;
+  }
+
+  .cover .lead,
+  .end .lead {
+    color: rgba(241, 245, 249, 0.9);
+  }
+
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 10px;
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+    box-shadow: 0 2px 6px rgba(12, 50, 89, 0.04);
+  }
+
+  .pill strong {
+    font-family: var(--font-mono);
+    color: var(--blue);
+  }
+
+  .pill.teal strong { color: var(--teal); }
+  .pill.amber strong { color: var(--amber); }
+  .pill.red strong { color: var(--red); }
+
+  :root[data-theme="dark"] .pill strong { color: #93C5FD; }
+  :root[data-theme="dark"] .pill.teal strong { color: #5EEAD4; }
+  :root[data-theme="dark"] .pill.amber strong { color: #FCD34D; }
+  :root[data-theme="dark"] .pill.red strong { color: #FCA5A5; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .pill strong { color: #93C5FD; }
+    :root:not([data-theme="light"]) .pill.teal strong { color: #5EEAD4; }
+    :root:not([data-theme="light"]) .pill.amber strong { color: #FCD34D; }
+    :root:not([data-theme="light"]) .pill.red strong { color: #FCA5A5; }
+  }
+
+  .viz {
+    background: var(--card-bg);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 16px;
+    box-shadow: var(--shadow);
+  }
+
+  .cover .viz {
+    background: rgba(6, 26, 48, 0.56);
+    border-color: rgba(147, 197, 253, 0.28);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.32);
+  }
+
+  .viz svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 250px;
+  }
+
+  .viz svg text {
+    font-family: var(--font-sans);
+  }
+
+  .viz .svg-ink { fill: var(--ink); }
+  .viz .svg-muted { fill: var(--muted); }
+  .viz .svg-title { fill: var(--navy); }
+  .viz .svg-box { fill: var(--surface); stroke: var(--line); }
+
+  :root[data-theme="dark"] .viz .svg-title { fill: #93C5FD; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .viz .svg-title { fill: #93C5FD; }
+  }
+
+  .viz-cap {
+    margin: 8px 0 0;
+    font-size: 12px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .cover .viz-cap {
+    color: rgba(203, 213, 225, 0.85);
+  }
+
+  .meta-line {
+    font-size: 13px;
+    color: rgba(226, 232, 240, 0.88);
+    border-top: 1px solid rgba(147, 197, 253, 0.22);
+    padding-top: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .swipe {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    align-self: flex-start;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: #E2E8F0;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .swipe svg {
+    width: 16px;
+    height: 16px;
+    animation: nudgeX 1.6s ease-in-out infinite;
+  }
+
+  @keyframes nudgeX {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(5px); }
+  }
+
+  /* Animated SVG classes triggered when .card.live is active */
+  .draw-line {
+    stroke-dasharray: 420;
+    stroke-dashoffset: 420;
+    opacity: 0.2;
+  }
+
+  .card.live .draw-line {
+    animation: drawPath 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .draw-line.d2 { animation-delay: 0.2s !important; }
+  .draw-line.d3 { animation-delay: 0.38s !important; }
+
+  @keyframes drawPath {
+    from { stroke-dashoffset: 420; opacity: 0.35; }
+    to { stroke-dashoffset: 0; opacity: 1; }
+  }
+
+  .bar-grow {
+    transform-box: fill-box;
+    transform-origin: left center;
+    transform: scaleX(0.08);
+    opacity: 0.4;
+  }
+
+  .card.live .bar-grow {
+    animation: growX 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .bar-grow.r-origin {
+    transform-origin: right center;
+  }
+
+  .bar-grow.d2 { animation-delay: 0.16s !important; }
+  .bar-grow.d3 { animation-delay: 0.32s !important; }
+  .bar-grow.d4 { animation-delay: 0.48s !important; }
+
+  @keyframes growX {
+    from { transform: scaleX(0.08); opacity: 0.45; }
+    to { transform: scaleX(1); opacity: 1; }
+  }
+
+  .pop-in {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  .card.live .pop-in {
+    animation: popUp 0.65s ease-out forwards;
+  }
+
+  .pop-in.d2 { animation-delay: 0.18s !important; }
+  .pop-in.d3 { animation-delay: 0.34s !important; }
+  .pop-in.d4 { animation-delay: 0.5s !important; }
+
+  @keyframes popUp {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .pulse-node {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+
+  .card.live .pulse-node {
+    animation: nodePulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes nodePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+
+  /* Card 8 CTA + QR */
+  .end-wave {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0.22;
+    z-index: 1;
+  }
+
+  .live-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: rgba(6, 26, 48, 0.68);
+    border: 1px solid rgba(94, 234, 212, 0.38);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
+  }
+
+  .lc-main {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .lc-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 14px 20px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #0D9488 0%, #0F4C81 100%);
+    border: 1px solid rgba(94, 234, 212, 0.55);
+    color: #FFFFFF;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 800;
+    box-shadow: 0 10px 24px rgba(13, 148, 136, 0.32);
+    transition: transform 0.15s ease, filter 0.15s ease;
+  }
+
+  .lc-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.08);
+  }
+
+  .lc-desc {
+    margin: 0;
+    font-size: 12.5px;
+    color: rgba(203, 213, 225, 0.9);
+    line-height: 1.5;
+  }
+
+  .lc-url {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: #5EEAD4;
+    word-break: break-all;
+  }
+
+  .lc-qr {
+    flex: 0 0 auto;
+    margin: 0;
+    padding: 10px;
+    border-radius: 14px;
+    background: #FFFFFF;
+    color: #0C3259;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  }
+
+  .lc-qrimg {
+    display: block;
+    width: 136px;
+    height: 136px;
+  }
+
+  .lc-qr figcaption {
+    margin-top: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    color: #0C3259;
+  }
+
+  @media (max-width: 640px) {
+    .inner {
+      padding: 3.1rem 18px calc(5.2rem + env(safe-area-inset-bottom, 0px));
+      gap: 0.85rem;
+    }
+    .end .inner {
+      padding: 2.9rem 18px calc(4.9rem + env(safe-area-inset-bottom, 0px));
+      gap: 0.7rem;
+    }
+    .end h2 {
+      font-size: 1.44rem;
+    }
+    .end .lead {
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+    .live-cta {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 12px 14px;
+      gap: 10px;
+    }
+    .lc-btn {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 14.5px;
+    }
+    .lc-qr {
+      align-self: center;
+      padding: 8px;
+    }
+    .lc-qrimg {
+      width: 110px;
+      height: 110px;
+    }
+    .end .meta-line {
+      padding-top: 8px;
+      font-size: 12px;
+      gap: 4px;
+    }
+  }
+
+  /* Bottom Bar */
+  .bar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    border-top: 1px solid var(--line);
+    backdrop-filter: blur(10px);
+    transition: background 0.25s ease, border-color 0.25s ease;
+  }
+
+  body[data-cover="1"] .bar {
+    background: rgba(6, 26, 48, 0.9);
+    border-top-color: rgba(147, 197, 253, 0.22);
+  }
+
+  .nav {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 36px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: var(--card-bg);
+    color: var(--navy);
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: transform 0.12s ease, opacity 0.15s ease;
+  }
+
+  .nav:disabled {
+    opacity: 0.35;
+    cursor: default;
+  }
+
+  body[data-cover="1"] .nav {
+    background: rgba(15, 76, 129, 0.45);
+    border-color: rgba(94, 234, 212, 0.4);
+    color: #5EEAD4;
+  }
+
+  :root[data-theme="dark"] .nav {
+    color: #93C5FD;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .nav {
+      color: #93C5FD;
+    }
+  }
+
+  .bar-mid {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+
+  .dots {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+  }
+
+  .dot {
+    width: 9px;
+    height: 9px;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: var(--line);
+    cursor: pointer;
+    transition: width 0.2s ease, background 0.2s ease;
+  }
+
+  .dot[aria-current="true"] {
+    width: 24px;
+    background: var(--blue);
+  }
+
+  body[data-cover="1"] .dot {
+    background: rgba(255, 255, 255, 0.32);
+  }
+
+  body[data-cover="1"] .dot[aria-current="true"] {
+    background: #5EEAD4;
+  }
+
+  .count {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--muted);
+    min-width: 42px;
+    text-align: center;
+  }
+
+  body[data-cover="1"] .count {
+    color: #E2E8F0;
+  }
+
+  .edge-next {
+    display: none !important;
+  }
+
+  @media (max-width: 760px) {
+    .edge-next {
+      display: none !important;
+    }
+  }
+
+  @keyframes edgeNudge {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(3px); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .deck { scroll-behavior: auto; }
+    .swipe svg,
+    .edge-next svg,
+    .card.live .pulse-node {
+      animation: none !important;
+    }
+    .draw-line,
+    .card.live .draw-line {
+      animation: none !important;
+      stroke-dashoffset: 0 !important;
+      opacity: 1 !important;
+    }
+    .bar-grow,
+    .card.live .bar-grow {
+      animation: none !important;
+      transform: scaleX(1) !important;
+      opacity: 1 !important;
+    }
+    .pop-in,
+    .card.live .pop-in {
+      animation: none !important;
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+</style>
+</head>
+<body data-cover="1">
+
+<button id="themeToggle" class="theme-toggle" type="button" aria-label="화면 테마 전환">☀ 라이트</button>
+
+<main class="deck" id="deck" aria-label="특강 프리뷰 카드뉴스 8장">
+
+  <!-- CARD 1: COVER -->
+  <section class="card cover live" data-card="1" aria-label="카드 1">
+    <div class="inner">
+      <span class="eyebrow"><span class="dot-ping"></span>3시간 양방향 워크숍 프리뷰 카드뉴스</span>
+      <h1>AI·디지털 전환(AX) 시대, 대학원생 연구 혁신 특강</h1>
+      <p class="lead">
+        AI가 코드를 짜주고 논문을 요약해 주는 시대, '잘 쓰는 연구자'와 '대체되는 연구자'를 가르는 기준은 무엇일까요?
+        (좌우 스와이프 또는 →로 8장의 핵심 데이터 미리보기)
+      </p>
+
+      <div class="viz" aria-label="ACPS Shield와 연속 물리 파동-이산화 메시 도식">
+        <svg viewBox="0 0 640 205" role="img" aria-label="ACPS 물리 파동에서 FEM 메시로의 연결 도식">
+          <defs>
+            <linearGradient id="c1Wave" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#5EEAD4"/>
+              <stop offset="55%" stop-color="#93C5FD"/>
+              <stop offset="100%" stop-color="#F59E0B"/>
+            </linearGradient>
+          </defs>
+          <!-- Left: ACPS Shield -->
+          <g transform="translate(24,24)">
+            <path d="M58 8 L108 26 V74 C108 112 84 138 58 152 C32 138 8 112 8 74 V26 Z"
+                  fill="rgba(15,76,129,0.55)" stroke="#5EEAD4" stroke-width="2.5" class="draw-line"/>
+            <text x="58" y="66" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="800" font-family="Segoe UI, Malgun Gothic">ACPS</text>
+            <text x="58" y="88" text-anchor="middle" fill="#5EEAD4" font-size="11" font-weight="700">Brain-First</text>
+            <text x="58" y="106" text-anchor="middle" fill="#CBD5E1" font-size="10">Domain × AI</text>
+          </g>
+          <!-- Center: Continuous Physical Wave -->
+          <g transform="translate(154,28)">
+            <rect x="0" y="0" width="215" height="148" rx="12" fill="rgba(255,255,255,0.05)" stroke="rgba(147,197,253,0.28)"/>
+            <text x="14" y="22" fill="#93C5FD" font-size="11.5" font-weight="700">연속 물리 파동 (Physical Wave)</text>
+            <line x1="16" y1="86" x2="200" y2="86" stroke="rgba(255,255,255,0.22)" stroke-dasharray="4 4"/>
+            <path d="M16 86 Q 48 32, 80 86 T 144 86 T 200 72" fill="none" stroke="url(#c1Wave)" stroke-width="3.2" class="draw-line d2"/>
+            <path d="M16 98 Q 52 132, 88 94 T 160 94 T 200 104" fill="none" stroke="#5EEAD4" stroke-width="1.8" stroke-opacity="0.7" class="draw-line d3"/>
+            <text x="14" y="135" fill="#E2E8F0" font-size="11" font-family="Cambria Math, serif">EI · ∂⁴w/∂x⁴ + ρA · ∂²w/∂t² = q(x,t)</text>
+          </g>
+          <!-- Connector Arrow -->
+          <path d="M376 102 H408" stroke="#F59E0B" stroke-width="2.5" class="draw-line d2"/>
+          <polygon points="408,96 418,102 408,108" fill="#F59E0B" class="pop-in d2"/>
+          <!-- Right: Discretized FEM Mesh -->
+          <g transform="translate(422,28)">
+            <rect x="0" y="0" width="194" height="148" rx="12" fill="rgba(255,255,255,0.05)" stroke="rgba(94,234,212,0.34)"/>
+            <text x="14" y="22" fill="#5EEAD4" font-size="11.5" font-weight="700">이산화 메시 (FEM Mesh / DT)</text>
+            <g stroke="#93C5FD" stroke-width="1.3" fill="rgba(13,148,136,0.2)" class="draw-line d3">
+              <polygon points="22,48 76,42 54,88"/>
+              <polygon points="76,42 132,50 108,92"/>
+              <polygon points="76,42 54,88 108,92"/>
+              <polygon points="132,50 174,44 156,92"/>
+              <polygon points="132,50 108,92 156,92"/>
+              <polygon points="54,88 108,92 80,128"/>
+              <polygon points="108,92 156,92 134,126"/>
+            </g>
+            <circle cx="54" cy="88" r="3.5" fill="#F59E0B" class="pulse-node"/>
+            <circle cx="108" cy="92" r="3.5" fill="#5EEAD4" class="pulse-node"/>
+            <circle cx="156" cy="92" r="3.5" fill="#F59E0B" class="pulse-node"/>
+            <text x="14" y="138" fill="#CBD5E1" font-size="10.5">PINN · Unity-ROS2 · OpenFAST 검증</text>
+          </g>
+        </svg>
+        <p class="viz-cap">
+          <span>Physical Reality ↔ Digital Twin ↔ Verified Researcher</span>
+          <span>총 8장 · Poll #1~#9 연계</span>
+        </p>
+      </div>
+
+      <button class="swipe" type="button" id="startBtn">
+        <span>핵심 데이터 8장 미리보기 시작</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 5 7 7-7 7"/></svg>
+      </button>
+
+      <div class="meta-line">
+        <span>박성주 · 동명대학교 전기제어학부 자율운항시스템전공 조교수 | ACPS Lab</span>
+        <span>parksj0314@gmail.com</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARD 2: DATA 1 -->
+  <section class="card" data-card="2" aria-label="카드 2">
+    <div class="inner">
+      <span class="eyebrow">데이터 ① · 한국은행(BOK, Bank of Korea) 2026-19 &amp; 세계경제포럼(WEF, World Economic Forum) 2026 · AI 전환(AX, AI Transformation)</span>
+      <h2>데이터 ①: 사라지는 초급 일자리, 94%의 경고</h2>
+      <p class="lead">
+        최근 4년 청년(15~29세) 일자리 -28.5만 개 중 94.0%가 AI 고노출 업종(정보서비스 -31.4% · 출판업 -27.4% · 컴퓨터 프로그래밍 -16.6%)에 집중된 반면, 50대는 +23.0만 개 증가. 동아시아 청년 75%가 AI 전환 직격탄.
+      </p>
+      <div class="pills">
+        <span class="pill red">청년(15~29세) <strong>-28.5만</strong></span>
+        <span class="pill amber">AI 고노출 집중 <strong>94.0%</strong></span>
+        <span class="pill teal">50대 경력직 <strong>+23.0만</strong></span>
+        <span class="pill">동아시아 청년 노출 <strong>75%</strong> (글로벌 37%)</span>
+      </div>
+
+      <div class="viz" aria-label="청년 -28.5만 대 50대 +23.0만 양방향 대조 바 차트">
+        <svg viewBox="0 0 640 220" role="img" aria-label="청년 일자리 감소와 50대 증가 양방향 비교 막대 그래프">
+          <rect x="0" y="0" width="640" height="220" fill="none"/>
+          <!-- Center Zero Axis -->
+          <line x1="330" y1="22" x2="330" y2="178" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="4 3"/>
+          <text x="330" y="15" text-anchor="middle" fill="#64748B" font-size="11" font-weight="700">0 기준선 (한국은행 2022.06~2026.06)</text>
+
+          <!-- Youth (-28.5만, 94% AI High Exposure) -->
+          <text x="322" y="34" text-anchor="end" fill="#DC2626" font-size="12" font-weight="800">청년 (15~29세)</text>
+          <rect x="150" y="40" width="180" height="22" rx="5" fill="#DC2626" class="bar-grow r-origin"/>
+          <text x="142" y="55" text-anchor="end" fill="#DC2626" font-size="12" font-weight="800">-28.5만 (94% 집중)</text>
+
+          <!-- Sub-sectors -->
+          <text x="16" y="88" class="svg-muted" font-size="11">정보서비스업</text>
+          <rect x="172" y="76" width="158" height="16" rx="4" fill="#EF4444" fill-opacity="0.82" class="bar-grow r-origin d2"/>
+          <text x="166" y="88" text-anchor="end" fill="#DC2626" font-size="11" font-weight="700">-31.4%</text>
+
+          <text x="16" y="114" class="svg-muted" font-size="11">출판업</text>
+          <rect x="192" y="102" width="138" height="16" rx="4" fill="#D97706" fill-opacity="0.85" class="bar-grow r-origin d3"/>
+          <text x="186" y="114" text-anchor="end" fill="#D97706" font-size="11" font-weight="700">-27.4%</text>
+
+          <text x="16" y="140" class="svg-muted" font-size="11">컴퓨터 프로그래밍</text>
+          <rect x="246" y="128" width="84" height="16" rx="4" fill="#F59E0B" fill-opacity="0.82" class="bar-grow r-origin d4"/>
+          <text x="240" y="140" text-anchor="end" fill="#D97706" font-size="11" font-weight="700">-16.6%</text>
+
+          <!-- 50s (+23.0만) -->
+          <text x="342" y="48" fill="#0D9488" font-size="12" font-weight="800">50대 경력·맥락 직무</text>
+          <rect x="330" y="56" width="165" height="24" rx="5" fill="#0D9488" class="bar-grow d2"/>
+          <text x="504" y="73" fill="#0D9488" font-size="12.5" font-weight="800">+23.0만 개</text>
+
+          <!-- WEF Comparison Box -->
+          <g transform="translate(342,96)">
+            <rect x="0" y="0" width="280" height="72" rx="10" class="svg-box"/>
+            <text x="12" y="20" class="svg-title" font-size="11.5" font-weight="800">WEF '26 청년 AI 직무 노출도</text>
+            <text x="12" y="40" class="svg-muted" font-size="11">동아시아</text>
+            <rect x="74" y="30" width="150" height="12" rx="6" fill="#D97706" class="bar-grow d3"/>
+            <text x="232" y="40" fill="#D97706" font-size="11" font-weight="800">75%</text>
+            <text x="12" y="59" class="svg-muted" font-size="11">글로벌 평균</text>
+            <rect x="74" y="49" width="74" height="12" rx="6" fill="#0F4C81" class="bar-grow d4"/>
+            <text x="156" y="59" class="svg-title" font-size="11" font-weight="800">37%</text>
+          </g>
+
+          <text x="320" y="204" text-anchor="middle" class="svg-muted" font-size="11.5" font-weight="700">연공편향 기술변화: 단순 코딩·초급 매뉴얼은 대체되고, 검증·맥락 통합 인재만 생존</text>
+        </svg>
+        <p class="viz-cap">
+          <span>출처: 한국은행 이슈노트 제2026-19호(2026.08) · WEF &amp; PwC(2026.01)</span>
+          <span>Poll #2 연동 데이터</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARD 3: DATA 2 -->
+  <section class="card" data-card="3" aria-label="카드 3">
+    <div class="inner">
+      <span class="eyebrow">데이터 ② · 한국경영자총협회(경총, KEF) 2026 · 한국바른채용인증원(KRRC '26) · 5대 기업 직무기술서(JD, Job Description) · 로봇 운영체제(ROS2) · 디지털 트윈(DT)</span>
+      <h2>데이터 ②: 5대 조선·방산 기업은 무엇을 보는가</h2>
+      <p class="lead">
+        수시채용 89.8%, 최우선 평가요소 직무 관련 업무경험 67.6%(학력 5.8% · 자격증 3.8%). HD현대 AI활용역량검사, 아비커스·한화·LIG 공통 요구: C++/Python · ROS2 · 디지털 트윈 · AI 진정성 검증(41%).
+      </p>
+      <div class="pills">
+        <span class="pill">수시채용 <strong>89.8%</strong></span>
+        <span class="pill teal">직무경험 <strong>67.6%</strong> (학력 5.8%)</span>
+        <span class="pill amber">AI 진정성·표절 검증 <strong>41%</strong></span>
+      </div>
+
+      <div class="viz" aria-label="4층 수렴 허브 도식">
+        <svg viewBox="0 0 640 220" role="img" aria-label="4대 핵심 기술 역량이 5대 조선 방산 기업 인재상으로 수렴하는 허브 도식">
+          <!-- Left 4 Stack Nodes -->
+          <g class="pop-in">
+            <rect x="14" y="16" width="196" height="40" rx="9" fill="#0F4C81"/>
+            <text x="112" y="34" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">① C++ / Python 기본기</text>
+            <text x="112" y="48" text-anchor="middle" fill="#BFDBFE" font-size="10">전공 역학 · 제어 구현력</text>
+          </g>
+          <g class="pop-in d2">
+            <rect x="14" y="66" width="196" height="40" rx="9" fill="#0D9488"/>
+            <text x="112" y="84" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">② ROS2 / 통신 미들웨어</text>
+            <text x="112" y="98" text-anchor="middle" fill="#CCFBF1" font-size="10">데이터 분산 서비스(DDS) · MOSA</text>
+          </g>
+          <g class="pop-in d3">
+            <rect x="14" y="116" width="196" height="40" rx="9" fill="#D97706"/>
+            <text x="112" y="134" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">③ 시뮬레이션 / 디지털 트윈</text>
+            <text x="112" y="148" text-anchor="middle" fill="#FEF3C7" font-size="10">유한요소(FEA) · Unity-Gazebo</text>
+          </g>
+          <g class="pop-in d4">
+            <rect x="14" y="166" width="196" height="40" rx="9" fill="#0C3259"/>
+            <text x="112" y="184" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">④ 도메인 AI + 진정성 검증</text>
+            <text x="112" y="198" text-anchor="middle" fill="#5EEAD4" font-size="10">AI활용역검 · 검증·확인(V&amp;V)</text>
+          </g>
+
+          <!-- Converging Curves -->
+          <path d="M210 36 C270 36, 275 110, 326 110" fill="none" stroke="#0F4C81" stroke-width="2.4" class="draw-line"/>
+          <path d="M210 86 C265 86, 280 110, 326 110" fill="none" stroke="#0D9488" stroke-width="2.4" class="draw-line d2"/>
+          <path d="M210 136 C265 136, 280 110, 326 110" fill="none" stroke="#D97706" stroke-width="2.4" class="draw-line d3"/>
+          <path d="M210 186 C270 186, 275 110, 326 110" fill="none" stroke="#0C3259" stroke-width="2.4" class="draw-line d3"/>
+
+          <!-- Central Hub -->
+          <g transform="translate(328,58)">
+            <g class="pulse-node">
+              <rect x="0" y="0" width="126" height="104" rx="16" fill="#0C3259" stroke="#5EEAD4" stroke-width="2.2"/>
+              <text x="63" y="34" text-anchor="middle" fill="#5EEAD4" font-size="11.5" font-weight="800">수렴 핵심 인재</text>
+              <text x="63" y="56" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="800">5대 기업</text>
+              <text x="63" y="74" text-anchor="middle" fill="#FFFFFF" font-size="13.5" font-weight="800">공개 JD 교집합</text>
+              <text x="63" y="93" text-anchor="middle" fill="#FCD34D" font-size="10.5" font-weight="700">직무경험 67.6%</text>
+            </g>
+          </g>
+
+          <!-- Right 5 Companies -->
+          <line x1="454" y1="110" x2="476" y2="110" stroke="#0D9488" stroke-width="2.4" class="draw-line d2"/>
+          <g transform="translate(478,18)">
+            <g class="pop-in d3">
+              <rect x="0" y="0" width="148" height="184" rx="12" class="svg-box"/>
+              <text x="74" y="22" text-anchor="middle" class="svg-title" font-size="11.5" font-weight="800">조선 · 해양 · 방산 5사</text>
+              <text x="14" y="48" class="svg-ink" font-size="11.5" font-weight="700">• HD현대 (AI역량검사)</text>
+              <text x="14" y="76" class="svg-ink" font-size="11.5" font-weight="700">• 아비커스 (자율운항)</text>
+              <text x="14" y="104" class="svg-ink" font-size="11.5" font-weight="700">• 한화오션 (스마트야드)</text>
+              <text x="14" y="132" class="svg-ink" font-size="11.5" font-weight="700">• 한화시스템 (MUM-T)</text>
+              <text x="14" y="160" class="svg-ink" font-size="11.5" font-weight="700">• LIG넥스원 / D&amp;A</text>
+            </g>
+          </g>
+        </svg>
+        <p class="viz-cap">
+          <span>출처: 경총 2026(500개사) · 한국바른채용인증원(414명) · 5사 공개 채용공고</span>
+          <span>Poll #3 연동</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARD 4: PARADOX -->
+  <section class="card" data-card="4" aria-label="카드 4">
+    <div class="inner">
+      <span class="eyebrow">함정 · 경제협력개발기구(OECD) 2026 · Wharton 무작위 대조 실험(RCT) · MIT 뇌파 측정(EEG) · 거대언어모델(LLM, Large Language Model)</span>
+      <h2>함정: 생성형 AI '학습의 역설'과 인지 부채</h2>
+      <p class="lead">
+        연습은 +48% 올랐지만 AI 없는 시험은 -17%(Wharton). LLM 단독 작성 1시간 뒤 자기 글 정확 기억률은 12%(검색·자력 89%, MIT 뇌파 실험). 사고를 AI에 외주화하면 연구자의 뇌가 텅 비는 인지 부채 발생.
+      </p>
+      <div class="pills">
+        <span class="pill teal">AI 사용 연습 <strong>+48%</strong></span>
+        <span class="pill red">AI 제거 시험 <strong>-17%</strong></span>
+        <span class="pill red">LLM 단독 기억 <strong>12%</strong></span>
+        <span class="pill teal">자력·검색 기억 <strong>89%</strong></span>
+      </div>
+
+      <div class="viz" aria-label="듀얼 게이지와 뇌파 기억률 도넛 비교 도식">
+        <svg viewBox="0 0 640 215" role="img" aria-label="Wharton 성적 꺾임 그래프와 MIT 1시간 후 기억률 비교">
+          <!-- Left: Wharton Crutch Effect -->
+          <g transform="translate(14,14)">
+            <rect x="0" y="0" width="300" height="186" rx="12" class="svg-box"/>
+            <text x="150" y="23" text-anchor="middle" class="svg-title" font-size="10.5" font-weight="800">Wharton RCT: AI 목발 효과 (Performance ≠ Learning)</text>
+            <line x1="28" y1="108" x2="278" y2="108" stroke="#94A3B8" stroke-dasharray="4 3"/>
+            <text x="20" y="112" class="svg-muted" font-size="10">0%</text>
+            <!-- Practice +48% -> Exam -17% -->
+            <polyline points="48,108 148,54 254,140" fill="none" stroke="#DC2626" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="draw-line"/>
+            <circle cx="48" cy="108" r="5" fill="#0F4C81"/>
+            <circle cx="148" cy="54" r="6" fill="#0D9488" class="pulse-node"/>
+            <circle cx="254" cy="140" r="6" fill="#DC2626" class="pulse-node"/>
+            <text x="148" y="44" text-anchor="middle" fill="#0D9488" font-size="12" font-weight="800">연습 +48%</text>
+            <text x="236" y="160" text-anchor="middle" fill="#DC2626" font-size="12" font-weight="800">AI 없는 시험 -17%</text>
+            <text x="150" y="177" text-anchor="middle" class="svg-muted" font-size="10">AI 튜터(가드레일)는 연습 +127% · 시험 하락 0%</text>
+          </g>
+
+          <!-- Right: MIT EEG 12% vs 89% Donut -->
+          <g transform="translate(328,14)">
+            <rect x="0" y="0" width="298" height="186" rx="12" class="svg-box"/>
+            <text x="14" y="24" class="svg-title" font-size="12" font-weight="800">MIT EEG: 작성 1시간 후 자기 글 정확 기억률</text>
+            <!-- Donut 1: LLM 12% -->
+            <g transform="translate(80,98)">
+              <circle r="38" fill="none" stroke="#94A3B8" stroke-opacity="0.28" stroke-width="11"/>
+              <circle r="38" fill="none" stroke="#DC2626" stroke-width="11" stroke-dasharray="28.6 240" transform="rotate(-90)" class="draw-line d2"/>
+              <text x="0" y="5" text-anchor="middle" fill="#DC2626" font-size="16" font-weight="800">12%</text>
+              <text x="0" y="56" text-anchor="middle" class="svg-muted" font-size="11" font-weight="700">LLM 단독 (인지 부채)</text>
+            </g>
+            <!-- Donut 2: Brain/Search 89% -->
+            <g transform="translate(216,98)">
+              <circle r="38" fill="none" stroke="#94A3B8" stroke-opacity="0.28" stroke-width="11"/>
+              <circle r="38" fill="none" stroke="#0D9488" stroke-width="11" stroke-dasharray="212.5 240" transform="rotate(-90)" class="draw-line d3"/>
+              <text x="0" y="5" text-anchor="middle" fill="#0D9488" font-size="16" font-weight="800">89%</text>
+              <text x="0" y="56" text-anchor="middle" class="svg-muted" font-size="11" font-weight="700">자력 · 검색 (뇌 연결)</text>
+            </g>
+            <text x="149" y="177" text-anchor="middle" class="svg-muted" font-size="10.5">원논문 Session 1 인용 실패율: LLM 83.3% vs 자력 11.1%</text>
+          </g>
+        </svg>
+        <p class="viz-cap">
+          <span>출처: OECD Digital Education Outlook 2026(p.24) · Bastani(2024) · Kosmyna(2025)</span>
+          <span>Poll #4 연동</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARD 5: SHIFT -->
+  <section class="card" data-card="5" aria-label="카드 5">
+    <div class="inner">
+      <span class="eyebrow">전환 · Harvard 효과 크기(ES, Effect Size)=0.63 · Explorable Explanations · 생성형 사용자 인터페이스(GenUI, Generative UI) · 서울대 2026</span>
+      <h2>전환: Brain-First &amp; 소크라테스식 AI + GenUI</h2>
+      <p class="lead">
+        정답을 떠먹여 주는 챗봇 대신 가드레일 AI 튜터(ES=0.63)와 파라미터를 직접 조작하는 즉석 시뮬레이터(GenUI)를 결합! 서울대 2026 AI 가이드라인의 기밀 차단·교차검증·프롬프트 로그로 재현성 확보.
+      </p>
+      <div class="pills">
+        <span class="pill teal">소크라테스 튜터 <strong>ES = 0.63</strong></span>
+        <span class="pill">즉석 시뮬레이터 <strong>GenUI</strong></span>
+        <span class="pill amber">기밀 차단 · <strong>PROMPT_LOG</strong></span>
+      </div>
+
+      <div class="viz" aria-label="2x2 패러다임 전환 및 Brain-First 루프 도식">
+        <svg viewBox="0 0 640 212" role="img" aria-label="정답 대행기에서 Brain-First와 GenUI 로그 루프로의 전환 도식">
+          <!-- Left: Anti-pattern -->
+          <g transform="translate(14,18)">
+            <g class="pop-in">
+              <rect x="0" y="0" width="170" height="174" rx="12" fill="rgba(220,38,38,0.07)" stroke="#FCA5A5" stroke-dasharray="5 4"/>
+              <text x="85" y="26" text-anchor="middle" fill="#DC2626" font-size="12" font-weight="800">✗ 정답 대행기 모드</text>
+              <rect x="16" y="42" width="138" height="36" rx="8" class="svg-box"/>
+              <text x="85" y="64" text-anchor="middle" class="svg-muted" font-size="11">"코드·논문 다 짜줘"</text>
+              <line x1="22" y1="88" x2="148" y2="156" stroke="#DC2626" stroke-width="2.6"/>
+              <line x1="148" y1="88" x2="22" y2="156" stroke="#DC2626" stroke-width="2.6"/>
+              <text x="85" y="126" text-anchor="middle" fill="#EF4444" font-size="11.5" font-weight="800">기밀 유출 · 인지 부채</text>
+            </g>
+          </g>
+
+          <!-- Arrow -->
+          <path d="M192 105 H224" stroke="#0D9488" stroke-width="3" class="draw-line"/>
+          <polygon points="222,98 234,105 222,112" fill="#0D9488" class="pop-in d2"/>
+
+          <!-- Right: 3-Stage Brain-First + GenUI + SNU Loop -->
+          <g transform="translate(240,16)">
+            <rect x="0" y="0" width="386" height="178" rx="14" fill="rgba(13,148,136,0.06)" stroke="#0D9488" stroke-width="1.6"/>
+            <text x="16" y="24" fill="#0D9488" font-size="12" font-weight="800">✓ Brain-First + GenUI + 서울대 '26 재현성 루프</text>
+
+            <g class="pop-in d2">
+              <rect x="14" y="38" width="112" height="72" rx="10" fill="#0C3259"/>
+              <text x="70" y="60" text-anchor="middle" fill="#5EEAD4" font-size="11" font-weight="800">1. 가설 먼저</text>
+              <text x="70" y="78" text-anchor="middle" fill="#FFFFFF" font-size="10.5">종이·수식 15분</text>
+              <text x="70" y="95" text-anchor="middle" fill="#BFDBFE" font-size="10">Brain-First</text>
+            </g>
+
+            <path d="M128 74 H142" stroke="#0F4C81" stroke-width="2.2" class="draw-line d2"/>
+
+            <g class="pop-in d3">
+              <rect x="144" y="38" width="114" height="72" rx="10" fill="#0F4C81"/>
+              <text x="201" y="60" text-anchor="middle" fill="#FCD34D" font-size="11" font-weight="800">2. GenUI 검증</text>
+              <text x="201" y="78" text-anchor="middle" fill="#FFFFFF" font-size="10.5">슬라이더 즉석 시뮬</text>
+              <text x="201" y="95" text-anchor="middle" fill="#BFDBFE" font-size="10">Harvard ES=0.63</text>
+            </g>
+
+            <path d="M260 74 H274" stroke="#0D9488" stroke-width="2.2" class="draw-line d3"/>
+
+            <g class="pop-in d4">
+              <rect x="276" y="38" width="96" height="72" rx="10" fill="#0D9488"/>
+              <text x="324" y="60" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">3. 로그·보안</text>
+              <text x="324" y="78" text-anchor="middle" fill="#CCFBF1" font-size="10.5">프롬프트·모델</text>
+              <text x="324" y="95" text-anchor="middle" fill="#FFFFFF" font-size="10">기밀 입력 차단</text>
+            </g>
+
+            <!-- Feedback Loop -->
+            <path d="M324 112 V136 H70 V114" fill="none" stroke="#D97706" stroke-width="2.2" stroke-dasharray="5 3" class="draw-line d3"/>
+            <polygon points="65,118 70,108 75,118" fill="#D97706" class="pop-in d4"/>
+            <text x="197" y="158" text-anchor="middle" fill="#D97706" font-size="11" font-weight="800">교차검증 &amp; 반례 탐색 순환 (무가공 AI 산출물 제출 금지)</text>
+          </g>
+        </svg>
+        <p class="viz-cap">
+          <span>출처: Harvard RCT(Kestin '25, N=316) · 서울대학교 AI 가이드라인(2026.01)</span>
+          <span>Poll #5 · #6 연동</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARD 6: PIPELINE -->
+  <section class="card" data-card="6" aria-label="카드 6">
+    <div class="inner">
+      <span class="eyebrow">실전 · 구조DT · 국제해사기구(IMO) 강화학습 · 무인수상정(USV) · 물리정보신경망(PINN) · 가상현실(VR) · 잔존유효수명(RUL)</span>
+      <h2>실전: 도메인 물리 × AI(PINN) × 디지털 트윈</h2>
+      <p class="lead">
+        지배방정식(EI·d^4w/dx^4)을 학습한 물리정보신경망(PINN), 실물 USV ↔ ROS2 ↔ Unity VR 폐루프, OpenFAST 다중물리 잔존수명(24.79년)까지 — 가상과 실물을 끝까지 연결하고 매뉴얼로 자산화하는 실전 파이프라인.
+      </p>
+      <div class="pills">
+        <span class="pill">PINN 손실 <strong style="font-family: var(--font-math);">EI·d⁴w/dx⁴</strong></span>
+        <span class="pill teal">Unity–ROS2–USV <strong>폐루프</strong></span>
+        <span class="pill amber">OpenFAST RUL <strong>24.79년</strong> (건전성 지수 76.1%)</span>
+      </div>
+
+      <div class="viz" aria-label="4단계 폐루프 파이프라인 도식">
+        <svg viewBox="0 0 640 210" role="img" aria-label="IoT 센서에서 물리AI, Unity-ROS2/XR, 블라인드 테스트 및 자산화로 이어지는 4단계 순환 루프">
+          <!-- Stage 1 -->
+          <g transform="translate(14,32)">
+            <g class="pop-in">
+              <rect x="0" y="0" width="132" height="92" rx="12" fill="#0C3259"/>
+              <text x="66" y="24" text-anchor="middle" fill="#5EEAD4" font-size="11" font-weight="800">STAGE 1</text>
+              <text x="66" y="45" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">IoT 센서·실물</text>
+              <text x="66" y="65" text-anchor="middle" fill="#CBD5E1" font-size="10">스트레인·ESP8266</text>
+              <text x="66" y="80" text-anchor="middle" fill="#CBD5E1" font-size="10">RTK-GPS · IMU</text>
+            </g>
+          </g>
+          <path d="M148 78 H168" stroke="#0F4C81" stroke-width="2.5" class="draw-line"/>
+          <polygon points="166,73 175,78 166,83" fill="#0F4C81"/>
+
+          <!-- Stage 2 -->
+          <g transform="translate(176,32)">
+            <g class="pop-in d2">
+              <rect x="0" y="0" width="136" height="92" rx="12" fill="#0F4C81"/>
+              <text x="68" y="24" text-anchor="middle" fill="#FCD34D" font-size="11" font-weight="800">STAGE 2</text>
+              <text x="68" y="45" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">물리 × AI (PINN)</text>
+              <text x="68" y="64" text-anchor="middle" fill="#E0F2FE" font-size="9.5" font-family="Cambria Math, serif">L_data + λ₁L_geo + λ₂L_PDE</text>
+              <text x="68" y="80" text-anchor="middle" fill="#BFDBFE" font-size="10">미지 하중 외삽 정밀도</text>
+            </g>
+          </g>
+          <path d="M314 78 H334" stroke="#0D9488" stroke-width="2.5" class="draw-line d2"/>
+          <polygon points="332,73 341,78 332,83" fill="#0D9488"/>
+
+          <!-- Stage 3 -->
+          <g transform="translate(342,32)">
+            <g class="pop-in d3">
+              <rect x="0" y="0" width="136" height="92" rx="12" fill="#0D9488"/>
+              <text x="68" y="24" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">STAGE 3</text>
+              <text x="68" y="45" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">Unity-ROS2 / XR</text>
+              <text x="68" y="65" text-anchor="middle" fill="#CCFBF1" font-size="10">양방향 디지털 트윈</text>
+              <text x="68" y="80" text-anchor="middle" fill="#CCFBF1" font-size="10">Quest Pro VR 관제</text>
+            </g>
+          </g>
+          <path d="M480 78 H500" stroke="#D97706" stroke-width="2.5" class="draw-line d3"/>
+          <polygon points="498,73 507,78 498,83" fill="#D97706"/>
+
+          <!-- Stage 4 -->
+          <g transform="translate(508,32)">
+            <g class="pop-in d4">
+              <rect x="0" y="0" width="118" height="92" rx="12" fill="#D97706"/>
+              <text x="59" y="24" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">STAGE 4</text>
+              <text x="59" y="45" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">블라인드 · 자산화</text>
+              <text x="59" y="65" text-anchor="middle" fill="#FEF3C7" font-size="10">임의하중 현장 검증</text>
+              <text x="59" y="80" text-anchor="middle" fill="#FEF3C7" font-size="10">매뉴얼북 · RUL</text>
+            </g>
+          </g>
+
+          <!-- Closed-loop return -->
+          <path d="M567 126 V164 H80 V128" fill="none" stroke="#0C3259" stroke-width="2.4" stroke-dasharray="6 4" class="draw-line d3"/>
+          <polygon points="75,132 80,122 85,132" fill="#0C3259" class="pop-in d4"/>
+          <rect x="195" y="150" width="250" height="26" rx="13" fill="#FFFFFF" stroke="#0C3259" stroke-width="1.4"/>
+          <text x="320" y="167" text-anchor="middle" fill="#0C3259" font-size="11" font-weight="800">Sim-to-Real Closed-Loop 오차 보정</text>
+        </svg>
+        <p class="viz-cap">
+          <span>동명대학교 자율운항시스템전공 · 제품개발학기제(ProDO) &amp; RISE Open UIC 실증</span>
+          <span>Poll #7 · #8 연동</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARD 7: STRATEGY -->
+  <section class="card" data-card="7" aria-label="카드 7">
+    <div class="inner">
+      <span class="eyebrow">전략 · 직무기술서(JD) 역산 포트폴리오 &amp; 1-Week Action</span>
+      <h2>전략: AI 포장(41%)을 뚫는 1인 구술 디펜스</h2>
+      <p class="lead">
+        논문 1편·코드 뭉치 대신 ① 문제정의 근거 → ② 물리/가정 선택 → ③ 에러 디버깅 로그 → ④ 시연 영상 1분 + 매뉴얼북으로 검증받는 연구자가 시장을 지배합니다. 특강 중 9번의 실시간 예측 투표(Poll #1~#9)로 내 직관을 시험해 보세요!
+      </p>
+      <div class="pills">
+        <span class="pill">4단계 <strong>구술 디펜스</strong></span>
+        <span class="pill teal"><strong>시연 영상 1분</strong> + 매뉴얼북</span>
+        <span class="pill amber">특강 실시간 <strong>Poll #1 ~ #9</strong></span>
+      </div>
+
+      <div class="viz" aria-label="4-Step 방패 및 체크리스트 도식">
+        <svg viewBox="0 0 640 205" role="img" aria-label="JD 역산, Brain-First 로그, 시연 및 매뉴얼, 구술 디펜스 통과 4단계 방패 도식">
+          <g transform="translate(14,22)">
+            <g class="pop-in">
+              <rect x="0" y="0" width="136" height="148" rx="12" class="svg-box"/>
+              <circle cx="28" cy="28" r="14" fill="#0F4C81"/>
+              <text x="28" y="33" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">1</text>
+              <text x="50" y="33" class="svg-title" font-size="12" font-weight="800">JD 역산</text>
+              <text x="14" y="64" class="svg-ink" font-size="11">목표 기업 1곳의</text>
+              <text x="14" y="82" class="svg-ink" font-size="11">요구 스택(C++/ROS2)</text>
+              <text x="14" y="100" class="svg-ink" font-size="11">↔ 내 연구 역매핑</text>
+              <text x="14" y="130" class="svg-title" font-size="10.5" font-weight="700">✓ 4주 갭 보완</text>
+            </g>
+          </g>
+
+          <g transform="translate(164,22)">
+            <g class="pop-in d2">
+              <rect x="0" y="0" width="136" height="148" rx="12" class="svg-box"/>
+              <circle cx="28" cy="28" r="14" fill="#0D9488"/>
+              <text x="28" y="33" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">2</text>
+              <text x="50" y="33" class="svg-title" font-size="12" font-weight="800">로그·검증</text>
+              <text x="14" y="64" class="svg-ink" font-size="11">가설 15분 선행 +</text>
+              <text x="14" y="82" class="svg-ink" font-size="11">PROMPT_LOG.md</text>
+              <text x="14" y="100" class="svg-ink" font-size="11">단위·경계조건 테스트</text>
+              <text x="14" y="130" fill="#0D9488" font-size="10.5" font-weight="700">✓ 재현성 100%</text>
+            </g>
+          </g>
+
+          <g transform="translate(314,22)">
+            <g class="pop-in d3">
+              <rect x="0" y="0" width="136" height="148" rx="12" class="svg-box"/>
+              <circle cx="28" cy="28" r="14" fill="#D97706"/>
+              <text x="28" y="33" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">3</text>
+              <text x="50" y="33" class="svg-title" font-size="12" font-weight="800">시연·매뉴얼</text>
+              <text x="14" y="64" class="svg-ink" font-size="11">1분 폐루프 시연 영상</text>
+              <text x="14" y="82" class="svg-ink" font-size="11">트러블슈팅 매뉴얼북</text>
+              <text x="14" y="100" class="svg-ink" font-size="11">(오류 해결 기록)</text>
+              <text x="14" y="130" fill="#D97706" font-size="10.5" font-weight="700">✓ 실무 자산화</text>
+            </g>
+          </g>
+
+          <!-- Shield Step 4 -->
+          <g transform="translate(468,18)">
+            <g class="pulse-node">
+              <path d="M78 4 L148 26 V80 C148 122 114 150 78 164 C42 150 8 122 8 80 V26 Z"
+                    fill="#0C3259" stroke="#5EEAD4" stroke-width="2.4"/>
+              <text x="78" y="54" text-anchor="middle" fill="#5EEAD4" font-size="11.5" font-weight="800">STEP 4 PASS</text>
+              <text x="78" y="78" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">1인 구술</text>
+              <text x="78" y="98" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">디펜스 통과</text>
+              <text x="78" y="124" text-anchor="middle" fill="#FCD34D" font-size="10.5" font-weight="700">Poll #1 ~ #9</text>
+            </g>
+          </g>
+        </svg>
+        <p class="viz-cap">
+          <span>Why(문제정의) · How(물리·코드) · Debug(실패해결) · Limit(외삽한계)</span>
+          <span>Poll #9 실행 서약 연계</span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CARD 8: END CTA + QR -->
+  <section class="card end" data-card="8" aria-label="카드 8">
+    <svg class="end-wave" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 470 Q 300 350, 600 470 T 1200 440 V700 H0 Z" fill="#0D9488"/>
+      <path d="M0 540 Q 360 440, 720 540 T 1200 500 V700 H0 Z" fill="#0F4C81"/>
+    </svg>
+    <div class="inner">
+      <span class="eyebrow"><span class="dot-ping"></span>익명 그룹 선택 · 사전 질문 등록 · Poll #1~#9 실시간 참여</span>
+      <h2>지금, 라이브 강의실에 입장하세요</h2>
+      <p class="lead">
+        소속(석사/박사·통합/학부연구생/연구원·교원)만 선택하면 10초 만에 참여 완료! 특강 전 궁금한 점을 사전 질문판에 남기고, 현장에서는 프로젝터와 함께 블라인드 예측 투표에 참여하세요.
+      </p>
+
+      <div class="live-cta">
+        <div class="lc-main">
+          <a id="liveCta" class="lc-btn" href="./live.html">사전 질문 남기기 · 라이브 강의실 입장 →</a>
+          <p class="lc-desc" id="liveDesc">
+            접속 경로: <span class="lc-url" id="liveUrlText">./live.html</span>
+          </p>
+        </div>
+        <figure class="lc-qr">
+          <svg id="qrSvg" class="lc-qrimg" viewBox="0 0 33 33" shape-rendering="crispEdges" role="img" aria-label="라이브 강의실 입장 QR 코드"></svg>
+          <figcaption id="qrCap">QR 스캔 입장</figcaption>
+        </figure>
+      </div>
+
+      <div class="meta-line">
+        <span>박성주 · 동명대학교 전기제어학부 자율운항시스템전공 조교수 | ACPS Lab</span>
+        <span>parksj0314@gmail.com</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<nav class="bar" aria-label="카드 탐색 바">
+  <button class="nav" id="prev" type="button" aria-label="이전 카드">←</button>
+  <div class="bar-mid">
+    <div class="dots" id="dots" role="tablist" aria-label="카드 선택"></div>
+    <span class="count" id="count" aria-live="polite">1 / 8</span>
+  </div>
+  <button class="nav" id="next" type="button" aria-label="다음 카드">→</button>
+</nav>
+
+<button class="edge-next" id="edgeNext" type="button" aria-label="오른쪽 화살표 이동" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+</button>
+
+<script>
+const CONFIG = {
+  DEMO_URL: './demo.html',
+  LIVE_URL: './live.html',
+  DB_URL: '', // Firebase RTDB URL 입력 시 ?db=... 자동 전달
+};
+
+/* =========================================================================
+   Pure-JS Zero-Dependency ISO/IEC 18004 QR Code SVG Generator (V1-V8, M/L)
+   ========================================================================= */
+const QR = (() => {
+  const GF_EXP = new Uint8Array(512);
+  const GF_LOG = new Uint8Array(256);
+  {
+    let x = 1;
+    for (let i = 0; i < 255; i++) {
+      GF_EXP[i] = x;
+      GF_LOG[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11d;
+    }
+    for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+  }
+  const gfMul = (a, b) => (a && b ? GF_EXP[GF_LOG[a] + GF_LOG[b]] : 0);
+  const rsGenPoly = (deg) => {
+    let g = [1];
+    for (let i = 0; i < deg; i++) {
+      const next = new Array(g.length + 1).fill(0);
+      const r = GF_EXP[i];
+      for (let j = 0; j < g.length; j++) {
+        next[j] ^= g[j];
+        next[j + 1] ^= gfMul(g[j], r);
+      }
+      g = next;
+    }
+    return g;
+  };
+  const rsCompute = (data, ecLen) => {
+    const gen = rsGenPoly(ecLen);
+    const res = new Uint8Array(ecLen);
+    for (let i = 0; i < data.length; i++) {
+      const factor = data[i] ^ res[0];
+      for (let j = 0; j < ecLen - 1; j++) res[j] = res[j + 1];
+      res[ecLen - 1] = 0;
+      if (factor) {
+        for (let j = 0; j < ecLen; j++) res[j] ^= gfMul(gen[j + 1], factor);
+      }
+    }
+    return res;
+  };
+
+  // V1..V8 ECC M (fmtBits=0) and fallback L (fmtBits=1)
+  // { v, ecc, fmtEcc, dataCw, ecPerBlk, b1, d1, b2, d2, align }
+  const SPECS = [
+    { v: 1, ecc: 'M', fmtEcc: 0, dataCw: 16,  ecPerBlk: 10, b1: 1, d1: 16, b2: 0, d2: 0,  align: [] },
+    { v: 2, ecc: 'M', fmtEcc: 0, dataCw: 28,  ecPerBlk: 16, b1: 1, d1: 28, b2: 0, d2: 0,  align: [6, 18] },
+    { v: 3, ecc: 'M', fmtEcc: 0, dataCw: 44,  ecPerBlk: 26, b1: 1, d1: 44, b2: 0, d2: 0,  align: [6, 22] },
+    { v: 4, ecc: 'M', fmtEcc: 0, dataCw: 64,  ecPerBlk: 18, b1: 2, d1: 32, b2: 0, d2: 0,  align: [6, 26] },
+    { v: 5, ecc: 'M', fmtEcc: 0, dataCw: 86,  ecPerBlk: 24, b1: 2, d1: 43, b2: 0, d2: 0,  align: [6, 30] },
+    { v: 6, ecc: 'M', fmtEcc: 0, dataCw: 108, ecPerBlk: 16, b1: 4, d1: 27, b2: 0, d2: 0,  align: [6, 34] },
+    { v: 7, ecc: 'M', fmtEcc: 0, dataCw: 124, ecPerBlk: 18, b1: 4, d1: 31, b2: 0, d2: 0,  align: [6, 22, 38] },
+    { v: 8, ecc: 'M', fmtEcc: 0, dataCw: 154, ecPerBlk: 22, b1: 2, d1: 38, b2: 2, d2: 39, align: [6, 24, 42] },
+    { v: 8, ecc: 'L', fmtEcc: 1, dataCw: 194, ecPerBlk: 24, b1: 2, d1: 97, b2: 0, d2: 0,  align: [6, 24, 42] },
+  ];
+
+  const bchFormat = (fmtEcc, mask) => {
+    const data = (fmtEcc << 3) | mask;
+    let rem = data << 10;
+    const gen = 0x537;
+    for (let i = 14; i >= 10; i--) {
+      if ((rem >> i) & 1) rem ^= gen << (i - 10);
+    }
+    return ((data << 10) | rem) ^ 0x5412;
+  };
+
+  const golayVersion = (v) => {
+    let rem = v << 12;
+    const gen = 0x1f25;
+    for (let i = 17; i >= 12; i--) {
+      if ((rem >> i) & 1) rem ^= gen << (i - 12);
+    }
+    return (v << 12) | rem;
+  };
+
+  const maskFn = (id, r, c) => {
+    switch (id) {
+      case 0: return ((r + c) % 2) === 0;
+      case 1: return (r % 2) === 0;
+      case 2: return (c % 3) === 0;
+      case 3: return ((r + c) % 3) === 0;
+      case 4: return ((Math.floor(r / 2) + Math.floor(c / 3)) % 2) === 0;
+      case 5: return (((r * c) % 2) + ((r * c) % 3)) === 0;
+      case 6: return ((((r * c) % 2) + ((r * c) % 3)) % 2) === 0;
+      case 7: return ((((r + c) % 2) + ((r * c) % 3)) % 2) === 0;
+      default: return false;
+    }
+  };
+
+  const penalty = (mat, n) => {
+    let score = 0;
+    // N1: 5+ consecutive same color in row/col
+    for (let r = 0; r < n; r++) {
+      let runR = 1, runC = 1;
+      for (let c = 1; c < n; c++) {
+        if (mat[r][c] === mat[r][c - 1]) runR++;
+        else { if (runR >= 5) score += 3 + (runR - 5); runR = 1; }
+        if (mat[c][r] === mat[c - 1][r]) runC++;
+        else { if (runC >= 5) score += 3 + (runC - 5); runC = 1; }
+      }
+      if (runR >= 5) score += 3 + (runR - 5);
+      if (runC >= 5) score += 3 + (runC - 5);
+    }
+    // N2: 2x2 blocks
+    for (let r = 0; r < n - 1; r++) {
+      for (let c = 0; c < n - 1; c++) {
+        const v = mat[r][c];
+        if (v === mat[r][c + 1] && v === mat[r + 1][c] && v === mat[r + 1][c + 1]) score += 3;
+      }
+    }
+    // N3: 1:1:3:1:1 finder-like patterns
+    const checkPat = (arr) => {
+      let p = 0;
+      for (let i = 0; i <= arr.length - 11; i++) {
+        if (arr[i]===1 && arr[i+1]===0 && arr[i+2]===1 && arr[i+3]===1 && arr[i+4]===1 &&
+            arr[i+5]===0 && arr[i+6]===1 && arr[i+7]===0 && arr[i+8]===0 && arr[i+9]===0 && arr[i+10]===0) p += 40;
+        if (arr[i]===0 && arr[i+1]===0 && arr[i+2]===0 && arr[i+3]===0 && arr[i+4]===1 &&
+            arr[i+5]===0 && arr[i+6]===1 && arr[i+7]===1 && arr[i+8]===1 && arr[i+9]===0 && arr[i+10]===1) p += 40;
+      }
+      return p;
+    };
+    for (let r = 0; r < n; r++) {
+      score += checkPat(mat[r]);
+      const col = new Array(n);
+      for (let c = 0; c < n; c++) col[c] = mat[c][r];
+      score += checkPat(col);
+    }
+    // N4: dark ratio
+    let dark = 0;
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (mat[r][c]) dark++;
+    const pct = (dark * 100) / (n * n);
+    score += Math.floor(Math.abs(pct - 50) / 5) * 10;
+    return score;
+  };
+
+  function encode(text) {
+    const str = String(text);
+    const enc = new TextEncoder();
+    const bytes = enc.encode(str);
+    const maxCap = Math.floor((SPECS[SPECS.length - 1].dataCw * 8 - 12) / 8);
+    let payload = bytes;
+    let truncated = false;
+    if (bytes.length > maxCap) {
+      truncated = true;
+      let safeStr = '';
+      for (const ch of str) {
+        const next = safeStr + ch;
+        if (enc.encode(next).length > maxCap) break;
+        safeStr = next;
+      }
+      payload = enc.encode(safeStr);
+    }
+
+    let spec = null;
+    for (const s of SPECS) {
+      if (12 + payload.length * 8 <= s.dataCw * 8) {
+        spec = s;
+        break;
+      }
+    }
+    if (!spec) spec = SPECS[SPECS.length - 1];
+
+    // Bit buffer
+    const bits = [];
+    const pushBits = (val, len) => {
+      for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+    };
+    pushBits(0b0100, 4); // Byte mode
+    pushBits(payload.length, 8);
+    for (const b of payload) pushBits(b, 8);
+    const totalBits = spec.dataCw * 8;
+    const term = Math.min(4, totalBits - bits.length);
+    for (let i = 0; i < term; i++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    const padBytes = [0xec, 0x11];
+    let pIdx = 0;
+    while (bits.length < totalBits) {
+      pushBits(padBytes[pIdx % 2], 8);
+      pIdx++;
+    }
+
+    const dataCw = new Uint8Array(spec.dataCw);
+    for (let i = 0; i < spec.dataCw; i++) {
+      let v = 0;
+      for (let b = 0; b < 8; b++) v = (v << 1) | bits[i * 8 + b];
+      dataCw[i] = v;
+    }
+
+    // Split blocks & compute ECC
+    const blocks = [];
+    const ecBlocks = [];
+    let offset = 0;
+    for (let i = 0; i < spec.b1; i++) {
+      const blk = dataCw.slice(offset, offset + spec.d1);
+      blocks.push(blk);
+      ecBlocks.push(rsCompute(blk, spec.ecPerBlk));
+      offset += spec.d1;
+    }
+    for (let i = 0; i < spec.b2; i++) {
+      const blk = dataCw.slice(offset, offset + spec.d2);
+      blocks.push(blk);
+      ecBlocks.push(rsCompute(blk, spec.ecPerBlk));
+      offset += spec.d2;
+    }
+
+    // Interleave data then EC codewords
+    const finalCw = [];
+    const maxDataLen = Math.max(spec.d1, spec.d2);
+    for (let i = 0; i < maxDataLen; i++) {
+      for (const blk of blocks) if (i < blk.length) finalCw.push(blk[i]);
+    }
+    for (let i = 0; i < spec.ecPerBlk; i++) {
+      for (const ec of ecBlocks) finalCw.push(ec[i]);
+    }
+
+    const n = spec.v * 4 + 17;
+    const base = Array.from({ length: n }, () => new Int8Array(n).fill(-1));
+    const func = Array.from({ length: n }, () => new Uint8Array(n));
+
+    const setFunc = (r, c, val) => {
+      if (r >= 0 && r < n && c >= 0 && c < n) {
+        base[r][c] = val ? 1 : 0;
+        func[r][c] = 1;
+      }
+    };
+
+    const placeFinder = (tr, tc) => {
+      for (let r = -1; r <= 7; r++) {
+        for (let c = -1; c <= 7; c++) {
+          const rr = tr + r, cc = tc + c;
+          if (rr < 0 || rr >= n || cc < 0 || cc >= n) continue;
+          const on = (r >= 0 && r <= 6 && c >= 0 && c <= 6) &&
+                     (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+          setFunc(rr, cc, on ? 1 : 0);
+        }
+      }
+    };
+    placeFinder(0, 0);
+    placeFinder(0, n - 7);
+    placeFinder(n - 7, 0);
+
+    // Alignment patterns
+    for (const ar of spec.align) {
+      for (const ac of spec.align) {
+        if ((ar <= 8 && ac <= 8) || (ar <= 8 && ac >= n - 8) || (ar >= n - 8 && ac <= 8)) continue;
+        for (let r = -2; r <= 2; r++) {
+          for (let c = -2; c <= 2; c++) {
+            const on = Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0);
+            setFunc(ar + r, ac + c, on ? 1 : 0);
+          }
+        }
+      }
+    }
+
+    // Timing patterns
+    for (let i = 8; i < n - 8; i++) {
+      const v = (i % 2) === 0 ? 1 : 0;
+      if (!func[6][i]) setFunc(6, i, v);
+      if (!func[i][6]) setFunc(i, 6, v);
+    }
+
+    // Dark module & reserve format area
+    setFunc(n - 8, 8, 1);
+    for (let i = 0; i < 9; i++) {
+      if (i !== 6) {
+        func[8][i] = 1;
+        func[i][8] = 1;
+      }
+    }
+    for (let i = n - 8; i < n; i++) {
+      func[8][i] = 1;
+      func[i][8] = 1;
+    }
+
+    // Version info for v >= 7
+    if (spec.v >= 7) {
+      const vinfo = golayVersion(spec.v);
+      for (let k = 0; k < 18; k++) {
+        const bit = (vinfo >> k) & 1;
+        setFunc(Math.floor(k / 3), n - 11 + (k % 3), bit);
+        setFunc(n - 11 + (k % 3), Math.floor(k / 3), bit);
+      }
+    }
+
+    // Place data bits in zig-zag
+    const dataBits = [];
+    for (const cw of finalCw) {
+      for (let b = 7; b >= 0; b--) dataBits.push((cw >> b) & 1);
+    }
+    let bitIdx = 0;
+    let up = true;
+    for (let col = n - 1; col > 0; col -= 2) {
+      if (col === 6) col--;
+      for (let step = 0; step < n; step++) {
+        const r = up ? n - 1 - step : step;
+        for (let dc = 0; dc < 2; dc++) {
+          const c = col - dc;
+          if (!func[r][c]) {
+            base[r][c] = bitIdx < dataBits.length ? dataBits[bitIdx++] : 0;
+          }
+        }
+      }
+      up = !up;
+    }
+
+    // Evaluate all 8 masks
+    let bestMask = 0;
+    let bestScore = Infinity;
+    let bestMat = null;
+
+    for (let m = 0; m < 8; m++) {
+      const mat = base.map((row, r) => row.map((val, c) => (func[r][c] ? val : (maskFn(m, r, c) ? val ^ 1 : val))));
+      const fmt = bchFormat(spec.fmtEcc, m);
+      for (let i = 0; i <= 5; i++) {
+        const bit = (fmt >> (14 - i)) & 1;
+        mat[8][i] = bit;
+        mat[n - 1 - i][8] = bit;
+      }
+      mat[8][7] = (fmt >> 8) & 1;
+      mat[n - 7][8] = (fmt >> 8) & 1;
+      mat[8][8] = (fmt >> 7) & 1;
+      mat[8][n - 8] = (fmt >> 7) & 1;
+      mat[7][8] = (fmt >> 6) & 1;
+      mat[8][n - 7] = (fmt >> 6) & 1;
+      for (let i = 0; i < 6; i++) {
+        const bit = (fmt >> (5 - i)) & 1;
+        mat[5 - i][8] = bit;
+        mat[8][n - 6 + i] = bit;
+      }
+      const sc = penalty(mat, n);
+      if (sc < bestScore) {
+        bestScore = sc;
+        bestMask = m;
+        bestMat = mat;
+      }
+    }
+
+    return {
+      matrix: bestMat,
+      size: n,
+      version: spec.v,
+      ecc: spec.ecc,
+      mask: bestMask,
+      truncated,
+      origBytes: bytes.length,
+      usedBytes: payload.length,
+      maxCap,
+    };
+  }
+
+  function renderSvg(svgEl, text, quiet = 4) {
+    const res = encode(text);
+    const total = res.size + quiet * 2;
+    let d = '';
+    for (let r = 0; r < res.size; r++) {
+      let c = 0;
+      while (c < res.size) {
+        if (res.matrix[r][c]) {
+          let run = 1;
+          while (c + run < res.size && res.matrix[r][c + run]) run++;
+          d += `M${c + quiet} ${r + quiet}h${run}v1h-${run}z`;
+          c += run;
+        } else {
+          c++;
+        }
+      }
+    }
+    svgEl.setAttribute('viewBox', `0 0 ${total} ${total}`);
+    svgEl.innerHTML = `<rect width="${total}" height="${total}" fill="#FFFFFF"/><path d="${d}" fill="#0C3259"/>`;
+    return res;
+  }
+
+  return { encode, renderSvg };
+})();
+
+/* =========================================================================
+   Theme Toggle + Navigation + Dynamic QR Binding
+   ========================================================================= */
+(() => {
+  const THEME_KEY = 'acps_demo_theme';
+  const themeBtn = document.getElementById('themeToggle');
+  const root = document.documentElement;
+
+  const effectiveTheme = () => {
+    const attr = root.getAttribute('data-theme');
+    if (attr === 'dark' || attr === 'light') return attr;
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  };
+
+  const paintThemeBtn = () => {
+    const t = effectiveTheme();
+    themeBtn.textContent = t === 'dark' ? '🌙 다크' : '☀ 라이트';
+    themeBtn.setAttribute('aria-pressed', t === 'dark' ? 'true' : 'false');
+  };
+
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+  } catch (e) {}
+  paintThemeBtn();
+
+  themeBtn.addEventListener('click', () => {
+    const next = effectiveTheme() === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem(THEME_KEY, next); } catch (e) {}
+    paintThemeBtn();
+  });
+
+  // Strict URL sanitizer: allow http:, https:, or file: (only when location.protocol === 'file:')
+  function safeUrl(raw, fallback) {
+    const resolveFb = () => {
+      try {
+        const uFb = new URL(fallback || './live.html', location.href);
+        return uFb.href;
+      } catch (e) {
+        return './live.html';
+      }
+    };
+    if (!raw || typeof raw !== 'string') return resolveFb();
+    const trimmed = raw.trim();
+    if (!trimmed) return resolveFb();
+    try {
+      const u = new URL(trimmed, location.href);
+      const p = u.protocol.toLowerCase();
+      const allowed = p === 'http:' || p === 'https:' || (p === 'file:' && location.protocol === 'file:');
+      return allowed ? u.href : resolveFb();
+    } catch (e) {
+      return resolveFb();
+    }
+  }
+
+  function safeDbUrl(raw) {
+    if (!raw || typeof raw !== 'string') return '';
+    const trimmed = raw.trim().replace(/\/+$/, '');
+    if (!trimmed) return '';
+    try {
+      const u = new URL(trimmed, location.href);
+      const p = u.protocol.toLowerCase();
+      return (p === 'http:' || p === 'https:') ? u.href.replace(/\/+$/, '') : '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  // Resolve CONFIG + URL overrides
+  const qs = new URLSearchParams(location.search);
+  const dbParam = safeDbUrl(qs.get('db') || CONFIG.DB_URL || '');
+  const liveRaw = qs.get('live') || CONFIG.LIVE_URL || './live.html';
+  let liveHref = safeUrl(liveRaw, CONFIG.LIVE_URL || './live.html');
+  try {
+    const u = new URL(liveHref, location.href);
+    if (u.searchParams.has('db')) {
+      const cleanExisting = safeDbUrl(u.searchParams.get('db'));
+      if (cleanExisting) u.searchParams.set('db', cleanExisting);
+      else u.searchParams.delete('db');
+    }
+    if (dbParam && !u.searchParams.has('db')) u.searchParams.set('db', dbParam);
+    liveHref = safeUrl(u.href, CONFIG.LIVE_URL || './live.html');
+  } catch (e) {}
+
+  const liveCta = document.getElementById('liveCta');
+  const liveUrlText = document.getElementById('liveUrlText');
+  const liveDesc = document.getElementById('liveDesc');
+  const qrSvg = document.getElementById('qrSvg');
+  const qrCap = document.getElementById('qrCap');
+
+  liveCta.setAttribute('href', liveHref);
+  liveUrlText.textContent = liveHref;
+  if (location.protocol === 'file:') {
+    liveDesc.insertAdjacentHTML('beforeend', '<br><span>로컬 테스트 모드 — GitHub Pages URL 설정 시 모바일 QR 스캔 즉시 연결</span>');
+  }
+  const qrMeta = QR.renderSvg(qrSvg, liveHref, 4);
+  if (qrMeta.truncated) {
+    qrCap.textContent = `⚠ URL 길이 초과(${qrMeta.origBytes}B>${qrMeta.maxCap}B) · V${qrMeta.version}-${qrMeta.ecc} 잘림`;
+    qrCap.style.color = '#DC2626';
+  } else {
+    qrCap.textContent = `QR V${qrMeta.version}-${qrMeta.ecc} 스캔 입장`;
+  }
+
+  // Deck Navigation
+  const deck = document.getElementById('deck');
+  const cards = Array.from(deck.querySelectorAll('.card'));
+  const dotsWrap = document.getElementById('dots');
+  const countEl = document.getElementById('count');
+  const prevBtn = document.getElementById('prev');
+  const nextBtn = document.getElementById('next');
+  const edgeNext = document.getElementById('edgeNext');
+  const startBtn = document.getElementById('startBtn');
+
+  let cur = 0;
+
+  const dots = cards.map((_, i) => {
+    const b = document.createElement('button');
+    b.className = 'dot';
+    b.type = 'button';
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-label', `${i + 1}번째 카드`);
+    b.setAttribute('aria-current', i === 0 ? 'true' : 'false');
+    b.addEventListener('click', () => go(i));
+    dotsWrap.appendChild(b);
+    return b;
+  });
+
+  function paint(i) {
+    cur = Math.max(0, Math.min(cards.length - 1, i));
+    const isCover = cur === 0 || cur === cards.length - 1;
+    if (isCover) document.body.setAttribute('data-cover', '1');
+    else document.body.removeAttribute('data-cover');
+
+    cards.forEach((c, idx) => c.classList.toggle('live', idx === cur));
+    dots.forEach((d, idx) => d.setAttribute('aria-current', idx === cur ? 'true' : 'false'));
+    countEl.textContent = `${cur + 1} / ${cards.length}`;
+    prevBtn.disabled = cur === 0;
+    nextBtn.disabled = cur === cards.length - 1;
+    edgeNext.hidden = !(cur > 0 && cur < cards.length - 1);
+  }
+
+  function go(i) {
+    const target = Math.max(0, Math.min(cards.length - 1, i));
+    const w = deck.clientWidth || window.innerWidth || 1;
+    deck.scrollTo({ left: target * w, behavior: 'smooth' });
+    paint(target);
+  }
+
+  prevBtn.addEventListener('click', () => go(cur - 1));
+  nextBtn.addEventListener('click', () => go(cur + 1));
+  edgeNext.addEventListener('click', () => go(cur + 1));
+  if (startBtn) startBtn.addEventListener('click', () => go(1));
+
+  let scrollTimer = null;
+  deck.addEventListener('scroll', () => {
+    if (deck.clientWidth === 0) return;
+    const idx = Math.round(deck.scrollLeft / deck.clientWidth);
+    if (idx !== cur) paint(idx);
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => {
+      if (deck.clientWidth > 0) paint(Math.round(deck.scrollLeft / deck.clientWidth));
+    }, 80);
+  }, { passive: true });
+
+  window.addEventListener('resize', () => {
+    if (deck.clientWidth > 0) {
+      deck.scrollTo({ left: cur * deck.clientWidth, behavior: 'auto' });
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') {
+      e.preventDefault();
+      go(cur + 1);
+    } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') {
+      e.preventDefault();
+      go(cur - 1);
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      go(0);
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      go(cards.length - 1);
+    }
+  });
+
+  paint(0);
+})();
+</script>
+</body>
+</html>
