@@ -816,6 +816,8 @@
     flex: 0 0 auto;
   }
 
+  .poll-q { margin-top:6px; font-size:13.5px; line-height:1.5; color:var(--ink-2); white-space:pre-line; }
+  .poll-q b { display:block; font-size:12px; color:var(--teal, #0F7B7B); margin-bottom:2px; }
   .poll-submeta {
     display: flex;
     flex-wrap: wrap;
@@ -1243,17 +1245,19 @@ const POLLS = [
   {
     id: 'poll_1',
     num: 1,
+    page: 3,
+    slide_title: "투표 1. 나는 AI를 어떻게 쓰고 있나?",
     timing: '00:05',
-    session: 'Opening',
+    session: "시작",
     part: 'Opening Icebreaker',
-    slide_ref: 'G03',
-    slide_topic: '오프닝 아이스브레이커: 내 연구의 AI 활용 좌표',
-    question: '현재 내 연구(코딩·논문·실험)에서 생성형 AI를 가장 많이 쓰는 방식과, 내 전공 직무의 5년 뒤 AI 대체 체감도는?',
+    slide_ref: "3쪽",
+    slide_topic: "나는 AI를 어떻게 쓰고 있나",
+    question: "AI를 주로 어떻게 쓰고 있나요?",
     options: [
-      { key: 'A', text: '코딩/글쓰기 초안 전담 작성 — 대체 위험 높음' },
-      { key: 'B', text: '디버깅·문헌 요약 보조 — 부분 보완, 핵심은 인간' },
-      { key: 'C', text: '가설·수식·코드 직접 설계 후 AI로 교차검증' },
-      { key: 'D', text: '아직 거의 사용하지 않음 — 기존 방식 유지' },
+      { key: 'A', text: "코드·글 초안을 AI가 대신 씀" },
+      { key: 'B', text: "오류 찾기·자료 요약에 도움받음" },
+      { key: 'C', text: "내가 먼저 풀고 AI로 확인함" },
+      { key: 'D', text: "거의 쓰지 않음" },
     ],
     correct_option: null,
     predicted_misconception: "다수 연구생이 '초안 작성/디버깅 보조(A·B)'에 머물며 AI 사용 빈도를 'AI 활용 역량'으로 착각함.",
@@ -1270,17 +1274,19 @@ const POLLS = [
   {
     id: 'poll_2',
     num: 2,
+    page: 11,
+    slide_title: "투표 2. AI는 정말 청년 일자리부터 줄이는가?",
     timing: '00:25',
-    session: 'Session 1',
+    session: "1부",
     part: 'Part 1',
-    slide_ref: 'G11',
-    slide_topic: 'BOK 2026-19 & WEF 2026 데이터 공개 직전',
-    question: "한국은행('26.08) 기준 최근 4년간 청년(15~29세) 일자리 -28.5만 개 감소 중 AI 고노출 업종 집중률과, WEF('26) 동아시아 청년 AI 직무 노출 비중은?",
+    slide_ref: "11쪽",
+    slide_topic: "한국은행·세계경제포럼(WEF) 2026 일자리 자료",
+    question: "최근 4년간 청년 일자리가 28.5만 개 줄었습니다.\n① 그중 AI 영향이 큰 업종의 비율은?\n② 동아시아 청년 중 AI 영향이 큰 일을 하는 비율은?",
     options: [
-      { key: 'A', text: '청년 감소 40% 집중 / 동아시아 35%' },
-      { key: 'B', text: '청년 감소 65% 집중 / 동아시아 55%' },
-      { key: 'C', text: '청년 감소 94% 집중 / 동아시아 75%' },
-      { key: 'D', text: '청년 감소 25% 집중 / 동아시아 20%' },
+      { key: 'A', text: "① 40% / ② 35%" },
+      { key: 'B', text: "① 65% / ② 55%" },
+      { key: 'C', text: "① 94% / ② 75%" },
+      { key: 'D', text: "① 25% / ② 20%" },
     ],
     correct_option: 'C',
     predicted_misconception: '이공계·SW 분야는 안전하거나 절반 이하(A·B)일 것이라는 낙관적 편향.',
@@ -1298,17 +1304,19 @@ const POLLS = [
   {
     id: 'poll_3',
     num: 3,
+    page: 15,
+    slide_title: "투표 3. 기업은 신입을 뽑을 때 무엇을 가장 먼저 볼까?",
     timing: '00:45',
-    session: 'Session 1',
+    session: "1부",
     part: 'Part 2',
-    slide_ref: 'G19',
-    slide_topic: "경총 2026 & 한국바른채용인증원(KRRC '26) 채용 트렌드 공개 직전",
-    question: "2026년 국내 기업 신규채용(경총 500개사 · 한국바른채용인증원 414명)에서 '최우선 평가요소' 1위와 'AI 시대 새로운 탈락 검증 요인'은?",
+    slide_ref: "15쪽",
+    slide_topic: "경총·한국바른채용인증원 2026 채용 조사",
+    question: "2026년 기업 채용에서\n① 가장 먼저 보는 것은?\n② AI 시대에 새로 확인하는 탈락 요인은?",
     options: [
-      { key: 'A', text: '학력·학벌 / 코딩테스트 점수 미달' },
-      { key: 'B', text: '자격증·어학 / 학점 기준 미달' },
-      { key: 'C', text: '직무 관련 업무경험 / AI 과장·표절 여부' },
-      { key: 'D', text: '연구실적 논문 편수 / 생성형 AI 미사용' },
+      { key: 'A', text: "① 학력·학벌 / ② 코딩테스트 점수 미달" },
+      { key: 'B', text: "① 자격증·어학 / ② 학점 기준 미달" },
+      { key: 'C', text: "① 직무 관련 업무경험 / ② AI 과장·표절 여부" },
+      { key: 'D', text: "① 연구실적 논문 편수 / ② 생성형 AI 미사용" },
     ],
     correct_option: 'C',
     predicted_misconception: "대학원생들은 여전히 '논문 편수·학벌·자격증(A·B·D)'을 1순위로 오해하는 경향.",
@@ -1327,17 +1335,19 @@ const POLLS = [
   {
     id: 'poll_4',
     num: 4,
+    page: 28,
+    slide_title: "투표 4. AI로 연습하면 잘 풀리는데, 시험과 기억은 어떻게 될까?",
     timing: '01:05',
-    session: 'Session 2',
+    session: "2부",
     part: 'Part 3',
-    slide_ref: 'G28',
-    slide_topic: 'Wharton RCT & MIT EEG 실험 결과 공개 직전',
-    question: 'Wharton RCT(GPT 자유 사용 후 AI 없는 시험) 성적 변화와, MIT Media Lab EEG 실험에서 LLM 단독 작성 1시간 후 자기 글 인용률은?',
+    slide_ref: "28쪽",
+    slide_topic: "미국 와튼스쿨·MIT 실험 결과",
+    question: "AI를 마음껏 쓰며 공부하면?\n① [와튼스쿨 실험] AI 없이 본 시험 성적은?\n② [MIT 실험] AI로만 글을 쓴 학생이 1시간 뒤 자기 글을 인용한 비율은?",
     options: [
-      { key: 'A', text: '시험 +15% 향상 / 자기 글 인용률 75%' },
-      { key: 'B', text: '시험 -5% 소폭 하락 / 자기 글 인용률 50%' },
-      { key: 'C', text: '시험 -17% 하락 / 자기 글 인용률 12% (검색·자력 89%)' },
-      { key: 'D', text: '시험 변화 없음(0%) / 자기 글 인용률 89%' },
+      { key: 'A', text: "① 15% 오름 / ② 75%" },
+      { key: 'B', text: "① 5% 조금 내림 / ② 50%" },
+      { key: 'C', text: "① 17% 내림 / ② 12% (직접 쓴 학생 89%)" },
+      { key: 'D', text: "① 변화 없음 / ② 89%" },
     ],
     correct_option: 'C',
     predicted_misconception: '연습 때 잘 풀렸으니(+48%) 시험도 오르거나 최소 0%일 것(A·D)이라는 착각 — Performance ≠ Learning.',
@@ -1356,17 +1366,19 @@ const POLLS = [
   {
     id: 'poll_5',
     num: 5,
+    page: 41,
+    slide_title: "투표 5. 마감 하루 전, AI를 쓸 때 가장 위험한 행동은?",
     timing: '01:25',
-    session: 'Session 2',
+    session: "2부",
     part: 'Part 4',
-    slide_ref: 'G41',
-    slide_topic: '서울대 2026 AI 가이드라인 & 연구 윤리 딜레마',
-    question: '내일 학회 마감인 실험 데이터 분석 중 가장 위험한(서울대 2026 AI 가이드라인 위반) 연구자 행동은?',
+    slide_ref: "41쪽",
+    slide_topic: "서울대 2026 AI 사용 지침",
+    question: "내일이 과제·논문 마감입니다. AI 사용 규칙(서울대 2026 지침)을 어긴 가장 위험한 행동은?",
     options: [
-      { key: 'A', text: '공개된 오픈소스 문헌 요약을 AI에게 요청하고 원문 PDF로 재확인했다.' },
-      { key: 'B', text: '미공개 산학 과제 원천 데이터·기밀 도면을 외부 상용 LLM 웹창에 붙여넣어 그래프·결론을 무검증 제출했다.' },
-      { key: 'C', text: '내가 유도한 수식의 부호 오류를 찾기 위해 AI에게 반례 탐색 프롬프트를 입력했다.' },
-      { key: 'D', text: '사용한 모델명·버전·프롬프트 로그를 연구노트 부록에 기록했다.' },
+      { key: 'A', text: "공개된 논문 요약을 AI에게 맡기고, 원문 PDF로 다시 확인했다." },
+      { key: 'B', text: "기업과 함께하는 과제의 비공개 데이터·도면을 인터넷 AI에 붙여 넣고, 나온 그래프·결론을 확인 없이 냈다." },
+      { key: 'C', text: "내가 유도한 식의 부호 실수를 찾으려고 AI에게 틀릴 수 있는 경우를 물었다." },
+      { key: 'D', text: "사용한 AI 이름·버전과 질문 내용을 연구노트에 기록했다." },
     ],
     correct_option: 'B',
     predicted_misconception: '바쁘면 산학 과제 데이터도 상용 챗봇에 올려 정리할 수 있다는 안일한 보안·재현성 인식.',
@@ -1384,17 +1396,19 @@ const POLLS = [
   {
     id: 'poll_6',
     num: 6,
+    page: 49,
+    slide_title: "투표 6. 공부할 때 AI에게 맡기면 가장 좋은 역할은?",
     timing: '01:45',
-    session: 'Session 2',
+    session: "2부",
     part: 'Part 4',
-    slide_ref: 'G49',
-    slide_topic: 'Harvard RCT(ES=0.63) & Explorable/GenUI 적용',
-    question: 'Harvard 물리학 RCT(ES=0.63)와 Georgia Tech·Stanford 탐색형 수업을 내 연구실 세미나/학습에 적용할 때 가장 효과적인 AI 역할은?',
+    slide_ref: "49쪽",
+    slide_topic: "하버드 실험 · 조작해 보는 학습",
+    question: "하버드 실험과 해외 대학 수업 사례를 볼 때, 공부에 가장 도움이 되는 AI의 역할은?",
     options: [
-      { key: 'A', text: "논문 PDF 10편을 한 번에 요약해 3줄 결론만 받아 적는 '요약 대행기'" },
-      { key: 'B', text: "정답 대신 역질문·반례를 던지고, 수식·파라미터를 슬라이더로 즉석 시각화해 직관을 검증하게 하는 '소크라테스 튜터 + GenUI'" },
-      { key: 'C', text: "실험 코드를 처음부터 끝까지 대신 짜주는 '자동 코딩 봇'" },
-      { key: 'D', text: "오탈자만 고쳐주는 '맞춤법 검사기'" },
+      { key: 'A', text: "자료 10개를 한 번에 요약해 3줄 결론만 알려 주는 '요약 기계'" },
+      { key: 'B', text: "답 대신 질문을 던지고, 값을 바꿔 보는 체험 화면을 만들어 내 생각을 확인하게 하는 '질문하는 튜터'" },
+      { key: 'C', text: "코드를 처음부터 끝까지 대신 짜 주는 '자동 코딩 기계'" },
+      { key: 'D', text: "오탈자만 고쳐 주는 '맞춤법 검사기'" },
     ],
     correct_option: 'B',
     predicted_misconception: "대학원생들이 시간을 아끼려고 A·C(요약 대행·코드 생성)를 '가장 효율적'이라고 선택하는 경향.",
@@ -1412,17 +1426,19 @@ const POLLS = [
   {
     id: 'poll_7',
     num: 7,
+    page: 61,
+    slide_title: "투표 7. AI가 처음 보는 조건과 실제 현장에서 틀리는 이유는?",
     timing: '02:05',
-    session: 'Session 3',
+    session: "3부",
     part: 'Part 5',
-    slide_ref: 'G61',
-    slide_topic: '도메인 물리×AI(PINN) & Sim-to-Real 갭',
-    question: '3학년 『구조디지털트윈』에서 계측 범위 밖 미지 하중(Extrapolation)을 맞힐 때 순수 데이터 ML의 오차가 급증하는 이유와, 실물 USV 배포 시 Sim-to-Real 갭이 생기는 핵심 원인은?',
+    slide_ref: "61쪽",
+    slide_topic: "물리 법칙을 아는 AI · 가상과 현실의 차이",
+    question: "① 데이터만 배운 AI가 측정 범위 밖 하중에서 크게 틀리는 이유는?\n② 시뮬레이션에서 잘 되던 무인선이 실제 바다에서 틀어지는 이유는?",
     options: [
-      { key: 'A', text: 'GPU 메모리가 부족해서 / 모니터 해상도가 낮아서' },
-      { key: 'B', text: '지배방정식·경계조건 제약 없이 데이터에만 과적합해서 / 가상과 실세계의 유체·센서 노이즈·통신 지연 차이 때문' },
-      { key: 'C', text: '파이썬 버전이 낮아서 / Unity 라이선스 문제' },
-      { key: 'D', text: '데이터가 너무 많아서 / 모델 레이어가 너무 얕아서' },
+      { key: 'A', text: "① 컴퓨터 메모리가 부족해서 / ② 모니터 화질이 낮아서" },
+      { key: 'B', text: "① 물리 법칙 없이 데이터에만 맞춰 배워서 / ② 실제 바다의 물결·센서 잡음·통신 지연이 가상과 달라서" },
+      { key: 'C', text: "① 파이썬 버전이 낮아서 / ② 프로그램 라이선스 문제" },
+      { key: 'D', text: "① 데이터가 너무 많아서 / ② AI 모델이 너무 단순해서" },
     ],
     correct_option: 'B',
     predicted_misconception: '딥러닝 레이어와 데이터만 늘리면 물리 문제도 다 풀린다(D)고 단순화하는 경향.',
@@ -1439,17 +1455,19 @@ const POLLS = [
   {
     id: 'poll_8',
     num: 8,
+    page: 69,
+    slide_title: "투표 8. 면접관이 가장 믿는 포트폴리오는?",
     timing: '02:25',
-    session: 'Session 3',
+    session: "3부",
     part: 'Part 5',
-    slide_ref: 'G69',
-    slide_topic: '2026 OpenFAST 예지보전 & 학생 매뉴얼 정리',
-    question: '연구실/산학과제(270H ProDO · OpenFAST 예지보전)를 끝낸 뒤, 채용 면접관(경총 직무경험 67.6% · 5개 기업)에게 가장 신뢰받는 최종 포트폴리오는?',
+    slide_ref: "69쪽",
+    slide_topic: "결과물로 보여 주는 실력",
+    question: "프로젝트를 끝내고 면접에 가져갈 자료로, 면접관이 가장 믿을 만한 것은?",
     options: [
-      { key: 'A', text: '"AI 모델 학습시켰습니다"라는 1장짜리 발표 요약본' },
-      { key: 'B', text: 'GitHub 코드 링크만 있고 실행·검증 방법 설명이 없는 저장소' },
-      { key: 'C', text: '문제정의→물리·데이터 검증→실물/시뮬레이터 폐루프 시연 영상 + 트러블슈팅 매뉴얼북 + 구술 설명 가능 로그' },
-      { key: 'D', text: '상용 툴 기본 예제를 그대로 돌린 스크린샷' },
+      { key: 'A', text: "'AI 모델을 학습시켰습니다'라는 1장짜리 발표 요약" },
+      { key: 'B', text: "코드 링크(GitHub)만 있고 실행·확인 방법 설명이 없는 저장소" },
+      { key: 'C', text: "문제 정하기 → 물리·데이터로 확인 → 시연 영상 + 오류 해결 매뉴얼 + 말로 설명 가능한 기록" },
+      { key: 'D', text: "프로그램 기본 예제를 그대로 돌린 화면 캡처" },
     ],
     correct_option: 'C',
     predicted_misconception: "많은 학생이 '논문 투고(또는 코드 업로드 B)'만으로 취업 준비가 끝났다고 생각함.",
@@ -1467,17 +1485,19 @@ const POLLS = [
   {
     id: 'poll_9',
     num: 9,
+    page: 81,
+    slide_title: "투표 9. 이번 주에 가장 먼저 해 볼 한 가지는?",
     timing: '02:45',
-    session: 'Session 3',
+    session: "3부",
     part: 'Part 6',
-    slide_ref: 'G81',
-    slide_topic: '1-Week Action Plan & 퇴장 서약',
-    question: "특강 후 1주 안에 내 연구실에 먼저 도입할 'Brain-First & 취업 역산' 1가지는?",
+    slide_ref: "81쪽",
+    slide_topic: "이번 주 실행 계획",
+    question: "오늘 특강 후 1주 안에 가장 먼저 해 볼 것은?",
     options: [
-      { key: 'A', text: '[사고 주도권] 코드/논문 작성 전 종이·화이트보드에 내 가설과 지배방정식 먼저 15분 스케치하기' },
-      { key: 'B', text: '[보안·재현성] 프롬프트·모델·검증 근거 로그 남기기 & 기밀 데이터 외부 AI 입력 차단하기' },
-      { key: 'C', text: '[직관 도구] 내 연구 수식·데이터를 인터랙티브 HTML/시뮬레이터 1개로 시각화해 검증하기' },
-      { key: 'D', text: '[취업 역산] 목표 기업 1곳 JD 분해 후 내 연구 산출물 1건을 시연 영상·트러블슈팅 문서로 다시 정리하기' },
+      { key: 'A', text: "[내 생각 먼저] 과제·코드 시작 전 15분, 종이에 내 생각과 공식 먼저 적기" },
+      { key: 'B', text: "[기록·보안] AI에게 한 질문과 확인 내용 기록하기, 비공개 자료는 AI에 올리지 않기" },
+      { key: 'C', text: "[조작해 보기] 배우는 공식 1개를 직접 움직여 보는 시뮬레이터로 만들기" },
+      { key: 'D', text: "[기업에서 거꾸로] 목표 기업 공고 1개를 분석하고, 내 결과물 1개를 시연 영상·오류 해결 기록으로 정리하기" },
     ],
     correct_option: null,
     predicted_misconception: '특강은 듣고 감동으로 끝나기 쉬움 — 그룹별로 당장 필요한 액션이 다름을 자각시키는 클로징 서약.',
@@ -2639,10 +2659,10 @@ function renderPollRow(p) {
       <div class="pr-main">
         <div class="pr-meta">
           <span class="st-pill ${st === 'open' ? 'st-open' : 'st-closed'}">${st === 'open' ? '<span class="live-dot" aria-hidden="true"></span>진행 중' : '마감 · 결과'}</span>
-          <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);font-weight:700;">Poll #${p.num} · ${esc(p.slide_ref)} · ${votes}명</span>
+          <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);font-weight:700;">${p.page}쪽 · ${votes}명</span>
           ${mine ? `<span class="badge mine">선택: ${esc(mine.choice)}</span>` : ''}
         </div>
-        <div class="pr-ttl">${esc(p.question)}</div>
+        <div class="pr-ttl">${esc(p.slide_title)}</div>
       </div>
       <span class="pr-act">${st === 'open' ? (mine ? '변경' : '투표') : '해설'}</span>
     </button>
@@ -2735,7 +2755,7 @@ function renderAudienceBoard() {
     ${activePolls.length ? `
       <section class="polls-sec">
         <div class="sec-lbl">
-          <span>실시간 예측 투표 (Poll #1 ~ #9)</span>
+          <span>실시간 투표 (투표 1~9)</span>
           <span>${activePolls.length} / ${POLLS.length} 활성화</span>
         </div>
         ${activePolls.map(renderPollRow).join('')}
@@ -2877,9 +2897,10 @@ function renderPollModal(pid) {
         <div>
           <div class="poll-submeta">
             <span class="st-pill ${st === 'open' ? 'st-open' : 'st-closed'}">${st === 'open' ? '<span class="live-dot" aria-hidden="true"></span>투표 진행 중' : '투표 마감 · 해설 공개'}</span>
-            <span>Poll #${p.num} · ${esc(p.session)} / ${esc(p.part)} (${esc(p.slide_ref)} · ${esc(p.timing)})</span>
+            <span>${esc(p.session)} · 슬라이드 ${p.page}쪽</span>
           </div>
-          <h3>${esc(p.question)}</h3>
+          <h3>${esc(p.slide_title)}</h3>
+          <div class="poll-q"><b>Q${p.num}. 결과를 보기 전에 골라 보세요</b>${esc(p.question)}</div>
         </div>
         <button class="close-x" type="button" onclick="closeSheet()" aria-label="창 닫기">✕</button>
       </div>
@@ -3000,7 +3021,7 @@ function renderAdmin() {
         ` : ''}
       </section>
 
-      <div class="sec-lbl"><span>9개 예측 투표 제어 (Poll #1 ~ #9)</span><span>1개 오픈 시 타 투표 자동 마감</span></div>
+      <div class="sec-lbl"><span>9개 투표 제어 (투표 1~9)</span><span>1개 오픈 시 타 투표 자동 마감</span></div>
       ${POLLS.map((p) => {
         const st = pollStatus(p.id);
         const vCnt = Object.keys(pollVotes(p.id)).length;
@@ -3008,10 +3029,10 @@ function renderAdmin() {
           <div class="adm-poll" data-poll-id="${p.id}">
             <div class="pr-meta">
               <span class="st-pill ${st === 'open' ? 'st-open' : (st === 'closed' ? 'st-closed' : 'edited')}">${st === 'open' ? '<span class="live-dot" aria-hidden="true"></span>진행 중' : (st === 'closed' ? '마감' : '대기')}</span>
-              <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);font-weight:700;">Poll #${p.num} · ${esc(p.slide_ref)} (${esc(p.timing)}) · ${vCnt}명</span>
+              <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);font-weight:700;">투표 ${p.num} · ${p.page}쪽 (${esc(p.timing)}) · ${vCnt}명</span>
             </div>
-            <div style="font-size:13.5px;font-weight:800;">${esc(p.slide_topic)}</div>
-            <div style="font-size:12px;color:var(--ink-2);">${esc(p.question)}</div>
+            <div style="font-size:13.5px;font-weight:800;">${esc(p.slide_title)}</div>
+            <div style="font-size:12px;color:var(--ink-2);white-space:pre-line;">${esc(p.question)}</div>
             <div class="adm-poll-acts">
               ${st === 'wait' ? `<button class="btn sm" type="button" onclick="setPollStatus('${p.id}','open')">열기</button>` : ''}
               ${st === 'open' ? `<button class="btn sm amber" type="button" onclick="setPollStatus('${p.id}','closed')">마감 · 소속 공개</button>` : ''}
