@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:,">
-<title>ACPS 라이브 강의실 — 대학원생 연구혁신 특강</title>
+<title>ACPS 라이브 강의실 — AI 시대, 공학 공부와 진로</title>
 <style>
   :root {
     --navy: #0C3259;
@@ -1219,8 +1219,8 @@
 
 <script>
 const CONFIG = {
-  EVENT_TITLE: 'AI·디지털 전환(AX) 시대 대학원생 연구혁신 특강',
-  EVENT_SUB: '동명대학교 전기제어학부 자율운항시스템전공 조교수 · ACPS Lab · 3시간 양방향 워크숍',
+  EVENT_TITLE: 'AI 시대, 공학 공부와 진로',
+  EVENT_SUB: '동명대학교 전기제어학부 자율운항시스템전공 조교수 · ACPS Lab · 양방향 특강',
   EVENT_START: Date.parse('2026-12-02T09:00:00+09:00'),
   DEMO_URL: './demo.html',
   LIVE_URL: './live.html',
@@ -1249,7 +1249,7 @@ const POLLS = [
     slide_title: "투표 1. 나는 AI를 어떻게 쓰고 있나?",
     timing: '00:05',
     session: "시작",
-    part: 'Opening Icebreaker',
+    part: '시작',
     slide_ref: "3쪽",
     slide_topic: "나는 AI를 어떻게 쓰고 있나",
     question: "AI를 주로 어떻게 쓰고 있나요?",
@@ -1274,12 +1274,12 @@ const POLLS = [
   {
     id: 'poll_2',
     num: 2,
-    page: 11,
+    page: 14,
     slide_title: "투표 2. 줄어든 청년 일자리 중 AI 영향이 큰 업종은 몇 %일까?",
-    timing: '00:28',
+    timing: '00:34',
     session: "1부",
-    part: 'Part 1',
-    slide_ref: "11쪽",
+    part: '1부',
+    slide_ref: "14쪽",
     slide_topic: "한국은행·세계경제포럼(WEF) 2026 일자리 자료",
     question: "최근 4년간 청년(15~29세) 일자리가 28.5만 개 줄었습니다.\n이 가운데 AI 영향이 큰 업종에서 줄어든 일자리는 몇 %일까요?",
     options: [
@@ -1304,12 +1304,12 @@ const POLLS = [
   {
     id: 'poll_3',
     num: 3,
-    page: 14,
+    page: 16,
     slide_title: "투표 3. 기업은 신입을 뽑을 때 무엇을 가장 중요하게 볼까?",
-    timing: '00:34',
+    timing: '00:39',
     session: "1부",
-    part: 'Part 2',
-    slide_ref: "14쪽",
+    part: '1부',
+    slide_ref: "16쪽",
     slide_topic: "경총·한국바른채용인증원 2026 채용 조사",
     question: "기업 500곳에 물었습니다.\n신입을 뽑을 때 가장 중요하게 보는 것 1위는 무엇일까요?",
     options: [
@@ -1335,12 +1335,12 @@ const POLLS = [
   {
     id: 'poll_4',
     num: 4,
-    page: 25,
+    page: 27,
     slide_title: "투표 4. AI로 연습하면 잘 풀리는데, 시험과 기억은 어떻게 될까?",
-    timing: '01:03',
+    timing: '01:10',
     session: "2부",
-    part: 'Part 3',
-    slide_ref: "25쪽",
+    part: '2부',
+    slide_ref: "27쪽",
     slide_topic: "미국 와튼스쿨·MIT 실험 결과",
     question: "AI를 마음껏 쓰며 공부하면?\n① [와튼스쿨 실험] AI 없이 본 시험 성적은?\n② [MIT 실험] AI로만 글을 쓴 학생이 1시간 뒤 자기 글을 인용한 비율은?",
     options: [
@@ -1366,12 +1366,12 @@ const POLLS = [
   {
     id: 'poll_5',
     num: 5,
-    page: 36,
+    page: 37,
     slide_title: "투표 5. 마감 하루 전, AI를 쓸 때 가장 위험한 행동은?",
-    timing: '01:23',
+    timing: '01:30',
     session: "2부",
-    part: 'Part 4',
-    slide_ref: "36쪽",
+    part: '2부',
+    slide_ref: "37쪽",
     slide_topic: "AI 사용 규칙",
     question: "내일이 과제·논문 마감입니다. AI를 쓸 때 가장 위험한 행동은?",
     options: [
@@ -1396,12 +1396,12 @@ const POLLS = [
   {
     id: 'poll_6',
     num: 6,
-    page: 37,
+    page: 38,
     slide_title: "투표 6. 공부할 때 AI에게 맡기면 가장 좋은 역할은?",
-    timing: '01:26',
+    timing: '01:33',
     session: "2부",
-    part: 'Part 4',
-    slide_ref: "37쪽",
+    part: '2부',
+    slide_ref: "38쪽",
     slide_topic: "하버드 실험 · 조작해 보는 학습",
     question: "하버드 AI 튜터 실험 결과를 볼 때, 공부에 가장 도움이 되는 AI의 역할은?",
     options: [
@@ -1411,7 +1411,7 @@ const POLLS = [
       { key: 'D', text: "오탈자만 고쳐 주는 '맞춤법 검사기'" },
     ],
     correct_option: 'B',
-    predicted_misconception: "대학원생들이 시간을 아끼려고 A·C(요약 대행·코드 생성)를 '가장 효율적'이라고 선택하는 경향.",
+    predicted_misconception: "학생들이 시간을 아끼려고 A·C(요약 대행·코드 생성)를 '가장 효율적'이라고 선택하는 경향.",
     reveal_data: {
       하버드_AI_튜터_점수: '4.5 (중앙값)',
       하버드_교실_수업_점수: '3.5',
@@ -2846,7 +2846,7 @@ function renderSurveyModal() {
       <div class="sheet-hdr">
         <div>
           <div class="poll-submeta"><span class="badge pre">1분 피드백 설문</span><span>익명 저장</span></div>
-          <h3>오늘 3시간 특강은 어떠셨나요?</h3>
+          <h3>오늘 특강은 어떠셨나요?</h3>
         </div>
         <button class="close-x" type="button" onclick="closeSheet()" aria-label="창 닫기">✕</button>
       </div>
