@@ -1240,7 +1240,7 @@ const AFFS = [
 
 const OPT_COLORS = ['var(--o1)', 'var(--o2)', 'var(--o3)', 'var(--o4)'];
 
-// Exact 1:1 parity with acps_build/content_spec.json § polls[0..8]
+// Exact 1:1 parity with acps_build/content_spec.json § polls[0..5]
 const POLLS = [
   {
     id: 'poll_1',
@@ -1335,12 +1335,12 @@ const POLLS = [
   {
     id: 'poll_4',
     num: 4,
-    page: 27,
+    page: 25,
     slide_title: "투표 4. AI로 연습하면 잘 풀리는데, 시험과 기억은 어떻게 될까?",
-    timing: '01:05',
+    timing: '01:03',
     session: "2부",
     part: 'Part 3',
-    slide_ref: "27쪽",
+    slide_ref: "25쪽",
     slide_topic: "미국 와튼스쿨·MIT 실험 결과",
     question: "AI를 마음껏 쓰며 공부하면?\n① [와튼스쿨 실험] AI 없이 본 시험 성적은?\n② [MIT 실험] AI로만 글을 쓴 학생이 1시간 뒤 자기 글을 인용한 비율은?",
     options: [
@@ -1366,12 +1366,12 @@ const POLLS = [
   {
     id: 'poll_5',
     num: 5,
-    page: 40,
+    page: 36,
     slide_title: "투표 5. 마감 하루 전, AI를 쓸 때 가장 위험한 행동은?",
-    timing: '01:25',
+    timing: '01:23',
     session: "2부",
     part: 'Part 4',
-    slide_ref: "40쪽",
+    slide_ref: "36쪽",
     slide_topic: "AI 사용 규칙",
     question: "내일이 과제·논문 마감입니다. AI를 쓸 때 가장 위험한 행동은?",
     options: [
@@ -1396,14 +1396,14 @@ const POLLS = [
   {
     id: 'poll_6',
     num: 6,
-    page: 45,
+    page: 37,
     slide_title: "투표 6. 공부할 때 AI에게 맡기면 가장 좋은 역할은?",
-    timing: '01:45',
+    timing: '01:26',
     session: "2부",
     part: 'Part 4',
-    slide_ref: "45쪽",
+    slide_ref: "37쪽",
     slide_topic: "하버드 실험 · 조작해 보는 학습",
-    question: "하버드 실험과 해외 대학 수업 사례를 볼 때, 공부에 가장 도움이 되는 AI의 역할은?",
+    question: "하버드 AI 튜터 실험 결과를 볼 때, 공부에 가장 도움이 되는 AI의 역할은?",
     options: [
       { key: 'A', text: "자료 10개를 한 번에 요약해 3줄 결론만 알려 주는 '요약 기계'" },
       { key: 'B', text: "문제를 한 단계씩 안내하고, 값을 바꿔 보는 체험 화면으로 내 생각을 확인하게 하는 '안내하는 튜터'" },
@@ -1422,93 +1422,6 @@ const POLLS = [
     group_insight_hint: "오늘 밤부터 '정답 짜줘' 대신 '한 단계씩 안내해 줘 + 슬라이더 HTML로 보여줘'로 바꿔 보기.",
     svg_hint: '2×2 미니 SVG: 정답 제시형(위험) vs 안내하는 튜터 + 체험 화면(하버드 점수 3.5→4.5)',
     simWeights: { ms: [4, 4, 3, 1], phd: [1, 6, 2, 1], ug: [4, 3, 4, 1], res: [0, 7, 1, 0] },
-  },
-  {
-    id: 'poll_7',
-    num: 7,
-    page: 54,
-    slide_title: "투표 7. AI가 처음 보는 조건과 실제 현장에서 틀리는 이유는?",
-    timing: '02:10',
-    session: "3부",
-    part: 'Part 5',
-    slide_ref: "54쪽",
-    slide_topic: "물리 법칙을 아는 AI · 가상과 현실의 차이",
-    question: "① 데이터만 배운 AI가 측정 범위 밖 하중에서 크게 틀리는 이유는?\n② 시뮬레이션에서 잘 되던 무인선이 실제 바다에서 틀어지는 이유는?",
-    options: [
-      { key: 'A', text: "① 컴퓨터 메모리가 부족해서 / ② 모니터 화질이 낮아서" },
-      { key: 'B', text: "① 물리 법칙 없이 데이터에만 맞춰 배워서 / ② 실제 바다의 물결·센서 잡음·통신 지연이 가상과 달라서" },
-      { key: 'C', text: "① 파이썬 버전이 낮아서 / ② 프로그램 라이선스 문제" },
-      { key: 'D', text: "① 데이터가 너무 많아서 / ② AI 모델이 너무 단순해서" },
-    ],
-    correct_option: 'B',
-    predicted_misconception: '딥러닝 레이어와 데이터만 늘리면 물리 문제도 다 풀린다(D)고 단순화하는 경향.',
-    reveal_data: {
-      PINN_Equation: 'EI·d⁴w/dx⁴ - q(x) = 0',
-      Loss_Terms: 'L_data + λ1·L_geo + λ2·L_PDE',
-    },
-    reveal_note: '정답 B: 순수 ML(MSE만 최소화)은 학습 구간 밖에서 물리 법칙을 위배해 발산하지만, PINN(L_data + λ1·L_geo + λ2·L_PDE)은 지배방정식(EI·d⁴w/dx⁴ - q=0) 제약으로 적은 데이터에서도 외삽 정확도를 유지. 실물 배포 시에도 센서 노이즈·파랑 외란·ROS2 통신 지연 때문에 Closed-Loop 디지털 트윈 검증이 필수.',
-    group_insight: '기계/제어 전공자(석·박사)는 B를 빠르게 파악하나, SW 위주 접근자는 D(데이터/레이어 수)에 표를 던지는 경향 확인.',
-    group_insight_hint: "HD현대·아비커스·LIG가 '물리 모델링+AI' 이중 역량을 요구하는 결정적 이유입니다.",
-    svg_hint: '보(Beam) 굽힘 곡선 SVG: Pure ML(외삽 발산 점선) vs PINN(물리 경계조건 일치 실선)',
-    simWeights: { ms: [1, 5, 1, 3], phd: [0, 7, 1, 2], ug: [1, 4, 1, 4], res: [0, 8, 0, 1] },
-  },
-  {
-    id: 'poll_8',
-    num: 8,
-    page: 60,
-    slide_title: "투표 8. 면접관이 가장 믿는 포트폴리오는?",
-    timing: '02:25',
-    session: "3부",
-    part: 'Part 5',
-    slide_ref: "60쪽",
-    slide_topic: "결과물로 보여 주는 실력",
-    question: "프로젝트를 끝내고 면접에 가져갈 자료로, 면접관이 가장 믿을 만한 것은?",
-    options: [
-      { key: 'A', text: "'AI 모델을 학습시켰습니다'라는 1장짜리 발표 요약" },
-      { key: 'B', text: "코드 링크(GitHub)만 있고 실행·확인 방법 설명이 없는 저장소" },
-      { key: 'C', text: "문제 정하기 → 물리·데이터로 확인 → 시연 영상 + 오류 해결 매뉴얼 + 말로 설명 가능한 기록" },
-      { key: 'D', text: "프로그램 기본 예제를 그대로 돌린 화면 캡처" },
-    ],
-    correct_option: 'C',
-    predicted_misconception: "많은 학생이 '논문 투고(또는 코드 업로드 B)'만으로 취업 준비가 끝났다고 생각함.",
-    reveal_data: {
-      KEF_Work_Exp: '67.6%',
-      KRRC_Authenticity: '41%',
-      OpenFAST_RUL: '24.79년 (HI 76.1%)',
-    },
-    reveal_note: "정답 C: 경총 2026 최우선 평가요소 직무 관련 업무경험 67.6%, 한국바른채용인증원 AI 과장·표절 검증 41%. 실제 동명대 학부생들도 OpenFAST 다중물리 RUL(24.79년, HI 76.1%) 대시보드에 더해 '한국어 표준 매뉴얼북 & 오류 해결북'을 직접 정리해 기업 즉각 투입 역량을 입증",
-    group_insight: '박사과정은 논문 중심 사고로 B에 머무르기 쉽고, 취업 실전형 석사·학부는 C의 위력을 실감.',
-    group_insight_hint: '내가 겪은 에러 해결 과정(Debugging Log)과 시연 영상 1분이 자소서 1,000자보다 강력합니다.',
-    svg_hint: '3단 자산 파이프라인 SVG: Code/Model + Closed-Loop 시연 영상 + Troubleshooting 매뉴얼북 → 채용 신뢰',
-    simWeights: { ms: [1, 2, 7, 1], phd: [1, 4, 5, 1], ug: [1, 2, 6, 1], res: [0, 1, 7, 1] },
-  },
-  {
-    id: 'poll_9',
-    num: 9,
-    page: 71,
-    slide_title: "투표 9. 이번 주에 가장 먼저 해 볼 한 가지는?",
-    timing: '02:45',
-    session: "3부",
-    part: 'Part 6',
-    slide_ref: "71쪽",
-    slide_topic: "이번 주 실행 계획",
-    question: "오늘 특강 후 1주 안에 가장 먼저 해 볼 것은?",
-    options: [
-      { key: 'A', text: "[내 생각 먼저] 과제·코드 시작 전 15분, 종이에 내 생각과 공식 먼저 적기" },
-      { key: 'B', text: "[기록·보안] AI에게 한 질문과 확인 내용 기록하기, 비공개 자료는 AI에 올리지 않기" },
-      { key: 'C', text: "[조작해 보기] 배우는 공식 1개를 직접 움직여 보는 시뮬레이터로 만들기" },
-      { key: 'D', text: "[기업에서 거꾸로] 목표 기업 공고 1개를 분석하고, 내 결과물 1개를 시연 영상·오류 해결 기록으로 정리하기" },
-    ],
-    correct_option: null,
-    predicted_misconception: '특강은 듣고 감동으로 끝나기 쉬움 — 그룹별로 당장 필요한 액션이 다름을 자각시키는 클로징 서약.',
-    reveal_data: {
-      All_Actions_Valid: '4개 핵심 실행 서약',
-    },
-    reveal_note: '정답 없음(실행 다짐 투표): 4개 액션 모두 오늘 3시간 특강(OECD 인지 부채 · AI 사용 규칙 · GenUI · 5개 기업 JD 역산)의 핵심 결론. 전체 청중 분포를 프로젝터에 띄우고, 가장 많이 선택된 액션을 연구실 주간 미팅 첫 안건으로 삼도록 독려',
-    group_insight: '학부연구생은 A/C, 석사는 D(취업 역산), 박사/연구원은 B(재현성·보안)/C 선호가 뚜렷하게 갈리는 마무리 인사이트.',
-    group_insight_hint: '오늘 투표 결과를 사진 찍어 두고, 1주일 뒤 연구실 랩미팅에서 실행 여부를 서로 점검해 보세요.',
-    svg_hint: '4분면 액션 배지 SVG: A 가설 먼저 · B 로그/보안 · C 즉석 시뮬레이터 · D JD 역산 시연',
-    simWeights: { ms: [2, 2, 3, 6], phd: [2, 5, 4, 2], ug: [5, 1, 4, 2], res: [2, 5, 4, 1] },
   },
 ];
 
@@ -1737,7 +1650,7 @@ const DB_URL_ACTIVE = (qs.get('mode') === 'local') ? '' : safeDbUrl(qs.get('db')
 const DEMO_URL_RESOLVED = safeUrl(qs.get('demo'), CONFIG.DEMO_URL || './demo.html');
 const LIVE_URL_RESOLVED = safeUrl(qs.get('live'), CONFIG.LIVE_URL || './live.html');
 const _pollParamRaw = (qs.get('poll') || '').trim();
-const INITIAL_POLL_ID = /^[1-9]$/.test(_pollParamRaw) ? ('poll_' + _pollParamRaw) : '';
+const INITIAL_POLL_ID = /^[1-6]$/.test(_pollParamRaw) ? ('poll_' + _pollParamRaw) : '';
 let initialPollConsumed = false;
 
 const LS = {
@@ -2158,7 +2071,7 @@ function onDbUpdate() {
 
   if (!state.admin && state.aff) {
     let targetPoll = null;
-    // 0) Honor ?poll=1..9 deep-link once on initial sync if open or closed
+    // 0) Honor ?poll=1..6 deep-link once on initial sync if open or closed
     if (INITIAL_POLL_ID && !initialPollConsumed) {
       const initSt = pollStatus(INITIAL_POLL_ID);
       if (initSt === 'open' || initSt === 'closed') {
@@ -2476,7 +2389,7 @@ async function simulateAudience(targetPid) {
       if (active) {
         await dbPut(`polls/${active.id}/votes`, buildSimVotes(active));
       } else {
-        // When all polls are waiting, populate realistic simulated votes across Poll #1~#9 without opening prematurely
+        // When all polls are waiting, populate realistic simulated votes across Poll #1~#6 without opening prematurely
         for (const p of POLLS) {
           await dbPut(`polls/${p.id}/votes`, buildSimVotes(p));
         }
@@ -2755,7 +2668,7 @@ function renderAudienceBoard() {
     ${activePolls.length ? `
       <section class="polls-sec">
         <div class="sec-lbl">
-          <span>실시간 투표 (투표 1~9)</span>
+          <span>실시간 투표 (투표 1~6)</span>
           <span>${activePolls.length} / ${POLLS.length} 활성화</span>
         </div>
         ${activePolls.map(renderPollRow).join('')}
@@ -3021,7 +2934,7 @@ function renderAdmin() {
         ` : ''}
       </section>
 
-      <div class="sec-lbl"><span>9개 투표 제어 (투표 1~9)</span><span>1개 오픈 시 타 투표 자동 마감</span></div>
+      <div class="sec-lbl"><span>6개 투표 제어 (투표 1~6)</span><span>1개 오픈 시 타 투표 자동 마감</span></div>
       ${POLLS.map((p) => {
         const st = pollStatus(p.id);
         const vCnt = Object.keys(pollVotes(p.id)).length;
