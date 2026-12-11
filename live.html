@@ -1372,8 +1372,8 @@ const POLLS = [
     session: "2부",
     part: 'Part 4',
     slide_ref: "40쪽",
-    slide_topic: "서울대 2026 AI 사용 지침",
-    question: "내일이 과제·논문 마감입니다. AI 사용 규칙(서울대 2026 지침)을 어긴 가장 위험한 행동은?",
+    slide_topic: "AI 사용 규칙",
+    question: "내일이 과제·논문 마감입니다. AI를 쓸 때 가장 위험한 행동은?",
     options: [
       { key: 'A', text: "공개된 논문 요약을 AI에게 맡기고, 원문 PDF로 다시 확인했다." },
       { key: 'B', text: "기업과 함께하는 과제의 비공개 데이터·도면을 인터넷 AI에 붙여 넣고, 나온 그래프·결론을 확인 없이 냈다." },
@@ -1383,11 +1383,11 @@ const POLLS = [
     correct_option: 'B',
     predicted_misconception: '바쁘면 산학 과제 데이터도 상용 챗봇에 올려 정리할 수 있다는 안일한 보안·재현성 인식.',
     reveal_data: {
-      SNU_Rule_1: '기밀데이터 외부 입력 금지',
-      SNU_Rule_2: '무가공 산출물 제출 금지',
-      SNU_Rule_3: '프롬프트·모델 기록보존',
+      위험_1: '비공개 자료를 인터넷 AI에 입력',
+      위험_2: '확인 없이 결과 제출',
+      서울대_지침_2026: '결과 책임은 사용자 본인',
     },
-    reveal_note: '정답 B: 서울대 AI 가이드라인(2026.01.01, Ch.2) 3개 핵심 금기: ① 민감 연구데이터·기밀정보 외부 서버 입력 금지, ② 교차검증 없는 무가공 산출물 제출 금지, ③ 프롬프트·모델명·버전·범위 기록보존(재현성). (A·C·D는 모범적 Brain-First 활용 사례)',
+    reveal_note: '정답 B: 기업과 함께하는 과제의 비공개 데이터·도면을 인터넷 AI에 넣으면 밖으로 나간 자료를 되돌릴 수 없고, 확인 없이 낸 결과의 책임은 본인이 짐(서울대 AI 가이드라인 2026.01: 결과물 책임은 사용자 본인). A·C·D는 바람직한 사용 예.',
     group_insight: '산학 과제·국방/조선 데이터 보안에 익숙한 박사·연구원은 B를 정확히 짚지만, 학부·석사 초기는 유출 위험을 과소평가하는 경향.',
     group_insight_hint: '방산·조선(한화·HD현대·LIG) 협업 연구실에서는 외부 클라우드 AI에 원천 데이터 입력 1회가 즉시 보안 사고로 직결됩니다.',
     svg_hint: '방패(Security Shield) + 로그(Prompt Log) SVG: 기밀 데이터 차단 × 프롬프트 기록 보존',
@@ -1406,21 +1406,21 @@ const POLLS = [
     question: "하버드 실험과 해외 대학 수업 사례를 볼 때, 공부에 가장 도움이 되는 AI의 역할은?",
     options: [
       { key: 'A', text: "자료 10개를 한 번에 요약해 3줄 결론만 알려 주는 '요약 기계'" },
-      { key: 'B', text: "답 대신 질문을 던지고, 값을 바꿔 보는 체험 화면을 만들어 내 생각을 확인하게 하는 '질문하는 튜터'" },
+      { key: 'B', text: "문제를 한 단계씩 안내하고, 값을 바꿔 보는 체험 화면으로 내 생각을 확인하게 하는 '안내하는 튜터'" },
       { key: 'C', text: "코드를 처음부터 끝까지 대신 짜 주는 '자동 코딩 기계'" },
       { key: 'D', text: "오탈자만 고쳐 주는 '맞춤법 검사기'" },
     ],
     correct_option: 'B',
     predicted_misconception: "대학원생들이 시간을 아끼려고 A·C(요약 대행·코드 생성)를 '가장 효율적'이라고 선택하는 경향.",
     reveal_data: {
-      Harvard_ES: '0.63',
-      Sample_N: '316',
+      하버드_AI_튜터_점수: '4.5 (중앙값)',
+      하버드_교실_수업_점수: '3.5',
       Wharton_Base_Exam: '-17%',
     },
-    reveal_note: '정답 B: Harvard RCT(Kestin et al. 2025, N=316)에서 소크라테스식 교육 설계 AI 튜터는 강의실 능동학습을 ES = 0.63으로 상회. 반면 A·C처럼 사고를 외주화하면 Wharton -17% 함정에 빠짐. GenUI/즉석 시뮬레이터로 변수를 직접 움직여야 내 뇌의 물리 직관이 자람.',
+    reveal_note: '정답 B: 하버드 물리 수업 실험(Kestin 외 2025, 학생 194명)에서 문제를 한 부분씩 안내하는 AI 튜터로 배운 학생의 시험 점수 중앙값이 4.5로, 교실 수업 3.5보다 높았음(공부 시간 49분 vs 60분). 반면 A·C처럼 답을 통째로 받으면 AI 없이 본 시험 점수가 17% 낮아짐(와튼 연구). 체험 화면으로 값을 직접 바꿔 봐야 물리 감각이 생김.',
     group_insight: '(예상) 교원·박사는 B를 많이 고르고, 학부/석사는 A·C의 단기 편의성에 끌리는 양상.',
-    group_insight_hint: "오늘 밤부터 '정답 짜줘' 대신 '내가 놓친 경계조건 3가지만 질문해 줘 + 슬라이더 HTML로 보여줘'로 바꿔보세요.",
-    svg_hint: '2×2 매트릭스 미니 SVG: 정답 제시형(위험) vs 가드레일 튜터 + GenUI 탐색형(ES=0.63)',
+    group_insight_hint: "오늘 밤부터 '정답 짜줘' 대신 '한 단계씩 안내해 줘 + 슬라이더 HTML로 보여줘'로 바꿔 보기.",
+    svg_hint: '2×2 미니 SVG: 정답 제시형(위험) vs 안내하는 튜터 + 체험 화면(하버드 점수 3.5→4.5)',
     simWeights: { ms: [4, 4, 3, 1], phd: [1, 6, 2, 1], ug: [4, 3, 4, 1], res: [0, 7, 1, 0] },
   },
   {
@@ -1504,7 +1504,7 @@ const POLLS = [
     reveal_data: {
       All_Actions_Valid: '4개 핵심 실행 서약',
     },
-    reveal_note: '정답 없음(실행 다짐 투표): 4개 액션 모두 오늘 3시간 특강(OECD 인지 부채 · 서울대 AI 윤리 · GenUI · 5개 기업 JD 역산)의 핵심 결론. 전체 청중 분포를 프로젝터에 띄우고, 가장 많이 선택된 액션을 연구실 주간 미팅 첫 안건으로 삼도록 독려',
+    reveal_note: '정답 없음(실행 다짐 투표): 4개 액션 모두 오늘 3시간 특강(OECD 인지 부채 · AI 사용 규칙 · GenUI · 5개 기업 JD 역산)의 핵심 결론. 전체 청중 분포를 프로젝터에 띄우고, 가장 많이 선택된 액션을 연구실 주간 미팅 첫 안건으로 삼도록 독려',
     group_insight: '학부연구생은 A/C, 석사는 D(취업 역산), 박사/연구원은 B(재현성·보안)/C 선호가 뚜렷하게 갈리는 마무리 인사이트.',
     group_insight_hint: '오늘 투표 결과를 사진 찍어 두고, 1주일 뒤 연구실 랩미팅에서 실행 여부를 서로 점검해 보세요.',
     svg_hint: '4분면 액션 배지 SVG: A 가설 먼저 · B 로그/보안 · C 즉석 시뮬레이터 · D JD 역산 시연',
@@ -1558,14 +1558,14 @@ const POLL_SVGS = {
     <text x="484" y="88" text-anchor="middle" fill="var(--ink-2)" font-size="11">자력 · 검색</text>
   </svg>`,
 
-  poll_5: `<svg viewBox="0 0 560 122" role="img" aria-label="서울대 2026 연구 윤리 딜레마 판단">
+  poll_5: `<svg viewBox="0 0 560 122" role="img" aria-label="AI 사용 규칙 판단">
     <path d="M88 18 L138 32 V68 C138 92 114 106 88 114 C62 106 38 92 38 68 V32 Z" fill="#0C3259" stroke="#93C5FD" stroke-width="2"/>
     <text x="88" y="64" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">윤리 딜레마</text>
-    <text x="88" y="82" text-anchor="middle" fill="#93C5FD" font-size="10">서울대 '26</text>
+    <text x="88" y="82" text-anchor="middle" fill="#93C5FD" font-size="10">AI 규칙</text>
     <rect x="166" y="18" width="380" height="88" rx="12" fill="var(--surface)" stroke="var(--line)"/>
     <text x="184" y="42" fill="var(--ink)" font-size="11.5" font-weight="700">?  공개 문헌 요약+원문 검증 vs 미공개 데이터 외부 LLM 입력</text>
     <text x="184" y="66" fill="var(--ink)" font-size="11.5" font-weight="700">?  수식 반례 탐색 프롬프트 vs 프롬프트·모델 로그 기록</text>
-    <text x="184" y="91" fill="var(--accent)" font-size="11.5" font-weight="800">가장 위험한 가이드라인 위반 행동 1가지를 고르세요</text>
+    <text x="184" y="91" fill="var(--accent)" font-size="11.5" font-weight="800">가장 위험한 행동 1가지를 고르세요</text>
   </svg>`,
 
   poll_6: `<svg viewBox="0 0 560 122" role="img" aria-label="연구실 AI 역할 비교 블라인드 도식">
@@ -1575,7 +1575,7 @@ const POLL_SVGS = {
     <text x="140" y="89" text-anchor="middle" fill="var(--ink-3)" font-size="11" font-weight="700">단기 작업 속도 중심?</text>
     <rect x="294" y="16" width="252" height="90" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
     <text x="420" y="44" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="800">유형 B</text>
-    <text x="420" y="67" text-anchor="middle" fill="var(--ink-2)" font-size="11.5">소크라테스 역질문 · GenUI 슬라이더</text>
+    <text x="420" y="67" text-anchor="middle" fill="var(--ink-2)" font-size="11.5">한 단계씩 안내 · GenUI 슬라이더</text>
     <text x="420" y="89" text-anchor="middle" fill="var(--ink-3)" font-size="11" font-weight="700">직관 검증·탐색 중심?</text>
   </svg>`,
 
@@ -1654,7 +1654,7 @@ const POLL_SVGS_REVEAL = {
     <text x="484" y="88" text-anchor="middle" fill="var(--ink-2)" font-size="11">자력 · 검색</text>
   </svg>`,
 
-  poll_5: `<svg viewBox="0 0 560 122" role="img" aria-label="서울대 2026 연구 윤리 보안 방패와 프롬프트 로그 공개">
+  poll_5: `<svg viewBox="0 0 560 122" role="img" aria-label="비공개 자료 차단과 사용 기록 공개">
     <path d="M88 18 L138 32 V68 C138 92 114 106 88 114 C62 106 38 92 38 68 V32 Z" fill="#0C3259" stroke="#5EEAD4" stroke-width="2"/>
     <text x="88" y="64" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">보안 방패</text>
     <text x="88" y="82" text-anchor="middle" fill="#5EEAD4" font-size="10">기밀 차단</text>
@@ -1664,15 +1664,15 @@ const POLL_SVGS_REVEAL = {
     <text x="184" y="92" fill="var(--accent)" font-size="12" font-weight="800">✓ PROMPT_LOG.md (모델명·버전·범위 기록보존)</text>
   </svg>`,
 
-  poll_6: `<svg viewBox="0 0 560 122" role="img" aria-label="정답 제시형 대 소크라테스 튜터와 GenUI 탐색형 공개">
+  poll_6: `<svg viewBox="0 0 560 122" role="img" aria-label="정답 제시형 대 안내하는 튜터와 체험 화면 공개">
     <rect x="14" y="16" width="242" height="90" rx="12" fill="var(--live-bg)" stroke="#DC2626" stroke-dasharray="4 3"/>
     <text x="135" y="44" text-anchor="middle" fill="var(--live-fg)" font-size="13" font-weight="800">정답 제시형 (요약 · 자동코딩)</text>
     <text x="135" y="68" text-anchor="middle" fill="var(--ink-2)" font-size="11.5">단기 편리함 → 시험 -17% AI 의존 효과</text>
     <text x="135" y="90" text-anchor="middle" fill="var(--live-fg)" font-size="11" font-weight="700">인지 부채 위험</text>
     <rect x="276" y="16" width="270" height="90" rx="12" fill="var(--good-bg)" stroke="#0D9488" stroke-width="1.6"/>
-    <text x="411" y="44" text-anchor="middle" fill="var(--good-fg)" font-size="13" font-weight="800">소크라테스 튜터 + GenUI</text>
-    <text x="411" y="68" text-anchor="middle" fill="var(--ink)" font-size="11.5">역질문 + 슬라이더 즉석 시뮬레이터</text>
-    <text x="411" y="90" text-anchor="middle" fill="var(--good-fg)" font-size="12" font-weight="800">Harvard RCT: ES = 0.63</text>
+    <text x="411" y="44" text-anchor="middle" fill="var(--good-fg)" font-size="13" font-weight="800">안내하는 튜터 + 체험 화면</text>
+    <text x="411" y="68" text-anchor="middle" fill="var(--ink)" font-size="11.5">한 단계씩 안내 + 슬라이더 시뮬레이터</text>
+    <text x="411" y="90" text-anchor="middle" fill="var(--good-fg)" font-size="12" font-weight="800">하버드 실험: 점수 3.5 → 4.5</text>
   </svg>`,
 
   poll_8: `<svg viewBox="0 0 560 120" role="img" aria-label="3단 자산 파이프라인 코드 시연영상 매뉴얼북 공개">
@@ -2493,7 +2493,7 @@ async function simulateQuestions() {
     { aff: 'ms', phase: 'pre', text: '석사 1년차입니다. 조선·방산 분야 공고에서 ROS2와 Python/C++ 중 실제로 무엇을 더 깊게 보는지 궁금합니다.' },
     { aff: 'phd', phase: 'live', text: 'PINN에서 지배방정식 항의 가중치(λ_PDE) 튜닝이 불안정할 때 실험 데이터와 균형을 맞추는 실전 팁이 있을까요?' },
     { aff: 'ug', phase: 'live', text: '학부연구생도 OpenFAST 매뉴얼북처럼 트러블슈팅 문서를 GitHub에 정리하면 수시채용 포트폴리오로 인정받나요?' },
-    { aff: 'res', phase: 'live', text: '서울대 2026 AI 가이드라인처럼 프롬프트 로그를 연구노트 부록에 남길 때 권장하는 최소 기록 포맷이 있나요?' },
+    { aff: 'res', phase: 'live', text: 'AI를 쓴 과제에서 질문 기록을 연구노트 부록에 남길 때 권장하는 최소 기록 포맷이 있나요?' },
   ];
   try {
     for (const s of samples) {
