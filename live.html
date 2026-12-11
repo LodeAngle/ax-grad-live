@@ -1366,12 +1366,42 @@ const POLLS = [
   {
     id: 'poll_5',
     num: 5,
-    page: 37,
-    slide_title: "투표 5. 마감 하루 전, AI를 쓸 때 가장 위험한 행동은?",
-    timing: '01:30',
+    page: 31,
+    slide_title: "투표 5. 공부할 때 AI에게 맡기면 가장 좋은 역할은?",
+    timing: '01:17',
     session: "2부",
     part: '2부',
-    slide_ref: "37쪽",
+    slide_ref: "31쪽",
+    slide_topic: "하버드 실험 · 조작해 보는 학습",
+    question: "공부에 가장 도움이 되는 AI의 역할은?",
+    options: [
+      { key: 'A', text: "자료 10개를 한 번에 요약해 3줄 결론만 알려 주는 '요약 기계'" },
+      { key: 'B', text: "문제를 한 단계씩 안내하고, 값을 바꿔 보는 체험 화면으로 내 생각을 확인하게 하는 '안내하는 튜터'" },
+      { key: 'C', text: "코드를 처음부터 끝까지 대신 짜 주는 '자동 코딩 기계'" },
+      { key: 'D', text: "오탈자만 고쳐 주는 '맞춤법 검사기'" },
+    ],
+    correct_option: 'B',
+    predicted_misconception: "학생들이 시간을 아끼려고 A·C(요약 대행·코드 생성)를 '가장 효율적'이라고 선택하는 경향.",
+    reveal_data: {
+      하버드_AI_튜터_점수: '4.5 (중앙값)',
+      하버드_교실_수업_점수: '3.5',
+      Wharton_Base_Exam: '-17%',
+    },
+    reveal_note: '정답 B: 하버드 물리 수업 실험(Kestin 외 2025, 학생 194명)에서 문제를 한 부분씩 안내하는 AI 튜터로 배운 학생의 시험 점수 중앙값이 4.5로, 교실 수업 3.5보다 높았음(공부 시간 49분 vs 60분). 반면 A·C처럼 답을 통째로 받으면 AI 없이 본 시험 점수가 17% 낮아짐(와튼 연구). 체험 화면으로 값을 직접 바꿔 봐야 물리 감각이 생김.',
+    group_insight: '(예상) 교원·박사는 B를 많이 고르고, 학부/석사는 A·C의 단기 편의성에 끌리는 양상.',
+    group_insight_hint: "오늘 밤부터 '정답 짜줘' 대신 '한 단계씩 안내해 줘 + 슬라이더 HTML로 보여줘'로 바꿔 보기.",
+    svg_hint: '2×2 미니 SVG: 정답 제시형(위험) vs 안내하는 튜터 + 체험 화면(하버드 점수 3.5→4.5)',
+    simWeights: { ms: [4, 4, 3, 1], phd: [1, 6, 2, 1], ug: [4, 3, 4, 1], res: [0, 7, 1, 0] },
+  },
+  {
+    id: 'poll_6',
+    num: 6,
+    page: 35,
+    slide_title: "투표 6. 마감 하루 전, AI를 쓸 때 가장 위험한 행동은?",
+    timing: '01:29',
+    session: "2부",
+    part: '2부',
+    slide_ref: "35쪽",
     slide_topic: "AI 사용 규칙",
     question: "내일이 과제·논문 마감입니다. AI를 쓸 때 가장 위험한 행동은?",
     options: [
@@ -1392,36 +1422,6 @@ const POLLS = [
     group_insight_hint: '방산·조선(한화·HD현대·LIG) 협업 연구실에서는 외부 클라우드 AI에 원천 데이터 입력 1회가 즉시 보안 사고로 직결됩니다.',
     svg_hint: '방패(Security Shield) + 로그(Prompt Log) SVG: 기밀 데이터 차단 × 프롬프트 기록 보존',
     simWeights: { ms: [2, 5, 2, 1], phd: [1, 7, 1, 1], ug: [3, 4, 2, 1], res: [0, 8, 1, 0] },
-  },
-  {
-    id: 'poll_6',
-    num: 6,
-    page: 38,
-    slide_title: "투표 6. 공부할 때 AI에게 맡기면 가장 좋은 역할은?",
-    timing: '01:33',
-    session: "2부",
-    part: '2부',
-    slide_ref: "38쪽",
-    slide_topic: "하버드 실험 · 조작해 보는 학습",
-    question: "하버드 AI 튜터 실험 결과를 볼 때, 공부에 가장 도움이 되는 AI의 역할은?",
-    options: [
-      { key: 'A', text: "자료 10개를 한 번에 요약해 3줄 결론만 알려 주는 '요약 기계'" },
-      { key: 'B', text: "문제를 한 단계씩 안내하고, 값을 바꿔 보는 체험 화면으로 내 생각을 확인하게 하는 '안내하는 튜터'" },
-      { key: 'C', text: "코드를 처음부터 끝까지 대신 짜 주는 '자동 코딩 기계'" },
-      { key: 'D', text: "오탈자만 고쳐 주는 '맞춤법 검사기'" },
-    ],
-    correct_option: 'B',
-    predicted_misconception: "학생들이 시간을 아끼려고 A·C(요약 대행·코드 생성)를 '가장 효율적'이라고 선택하는 경향.",
-    reveal_data: {
-      하버드_AI_튜터_점수: '4.5 (중앙값)',
-      하버드_교실_수업_점수: '3.5',
-      Wharton_Base_Exam: '-17%',
-    },
-    reveal_note: '정답 B: 하버드 물리 수업 실험(Kestin 외 2025, 학생 194명)에서 문제를 한 부분씩 안내하는 AI 튜터로 배운 학생의 시험 점수 중앙값이 4.5로, 교실 수업 3.5보다 높았음(공부 시간 49분 vs 60분). 반면 A·C처럼 답을 통째로 받으면 AI 없이 본 시험 점수가 17% 낮아짐(와튼 연구). 체험 화면으로 값을 직접 바꿔 봐야 물리 감각이 생김.',
-    group_insight: '(예상) 교원·박사는 B를 많이 고르고, 학부/석사는 A·C의 단기 편의성에 끌리는 양상.',
-    group_insight_hint: "오늘 밤부터 '정답 짜줘' 대신 '한 단계씩 안내해 줘 + 슬라이더 HTML로 보여줘'로 바꿔 보기.",
-    svg_hint: '2×2 미니 SVG: 정답 제시형(위험) vs 안내하는 튜터 + 체험 화면(하버드 점수 3.5→4.5)',
-    simWeights: { ms: [4, 4, 3, 1], phd: [1, 6, 2, 1], ug: [4, 3, 4, 1], res: [0, 7, 1, 0] },
   },
 ];
 
@@ -1471,7 +1471,7 @@ const POLL_SVGS = {
     <text x="484" y="88" text-anchor="middle" fill="var(--ink-2)" font-size="11">자력 · 검색</text>
   </svg>`,
 
-  poll_5: `<svg viewBox="0 0 560 122" role="img" aria-label="AI 사용 규칙 판단">
+  poll_6: `<svg viewBox="0 0 560 122" role="img" aria-label="AI 사용 규칙 판단">
     <path d="M88 18 L138 32 V68 C138 92 114 106 88 114 C62 106 38 92 38 68 V32 Z" fill="#0C3259" stroke="#93C5FD" stroke-width="2"/>
     <text x="88" y="64" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">윤리 딜레마</text>
     <text x="88" y="82" text-anchor="middle" fill="#93C5FD" font-size="10">AI 규칙</text>
@@ -1481,7 +1481,7 @@ const POLL_SVGS = {
     <text x="184" y="91" fill="var(--accent)" font-size="11.5" font-weight="800">가장 위험한 행동 1가지를 고르세요</text>
   </svg>`,
 
-  poll_6: `<svg viewBox="0 0 560 122" role="img" aria-label="연구실 AI 역할 비교 블라인드 도식">
+  poll_5: `<svg viewBox="0 0 560 122" role="img" aria-label="연구실 AI 역할 비교 블라인드 도식">
     <rect x="14" y="16" width="252" height="90" rx="12" fill="var(--surface)" stroke="var(--line)" stroke-width="1.5"/>
     <text x="140" y="44" text-anchor="middle" fill="var(--ink)" font-size="13" font-weight="800">유형 A · C · D</text>
     <text x="140" y="67" text-anchor="middle" fill="var(--ink-2)" font-size="11.5">요약 대행 · 자동 코딩 · 맞춤법</text>
@@ -1567,7 +1567,7 @@ const POLL_SVGS_REVEAL = {
     <text x="484" y="88" text-anchor="middle" fill="var(--ink-2)" font-size="11">자력 · 검색</text>
   </svg>`,
 
-  poll_5: `<svg viewBox="0 0 560 122" role="img" aria-label="비공개 자료 차단과 사용 기록 공개">
+  poll_6: `<svg viewBox="0 0 560 122" role="img" aria-label="비공개 자료 차단과 사용 기록 공개">
     <path d="M88 18 L138 32 V68 C138 92 114 106 88 114 C62 106 38 92 38 68 V32 Z" fill="#0C3259" stroke="#5EEAD4" stroke-width="2"/>
     <text x="88" y="64" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">보안 방패</text>
     <text x="88" y="82" text-anchor="middle" fill="#5EEAD4" font-size="10">기밀 차단</text>
@@ -1577,7 +1577,7 @@ const POLL_SVGS_REVEAL = {
     <text x="184" y="92" fill="var(--accent)" font-size="12" font-weight="800">✓ PROMPT_LOG.md (모델명·버전·범위 기록보존)</text>
   </svg>`,
 
-  poll_6: `<svg viewBox="0 0 560 122" role="img" aria-label="정답 제시형 대 안내하는 튜터와 체험 화면 공개">
+  poll_5: `<svg viewBox="0 0 560 122" role="img" aria-label="정답 제시형 대 안내하는 튜터와 체험 화면 공개">
     <rect x="14" y="16" width="242" height="90" rx="12" fill="var(--live-bg)" stroke="#DC2626" stroke-dasharray="4 3"/>
     <text x="135" y="44" text-anchor="middle" fill="var(--live-fg)" font-size="13" font-weight="800">정답 제시형 (요약 · 자동코딩)</text>
     <text x="135" y="68" text-anchor="middle" fill="var(--ink-2)" font-size="11.5">단기 편리함 → 시험 -17% AI 의존 효과</text>
