@@ -2016,6 +2016,10 @@ function pollStatus(pid) {
   return st === 'open' || st === 'closed' ? st : 'wait';
 }
 
+function multiOpen() {
+  return !!(state.db.meta && state.db.meta.multiOpen);
+}
+
 function pollVotes(pid) {
   return pollNode(pid).votes || {};
 }
@@ -2095,7 +2099,8 @@ function onDbUpdate() {
     }
     if (!targetPoll) {
       // 1) Prioritize any currently active 'open' poll over past 'closed' polls
-      for (const p of POLLS) {
+      //    (동시 열기 모드에서는 자동으로 띄우지 않음: 각 투표 QR(?poll=N) 또는 목록에서 직접 선택)
+      for (const p of (multiOpen() ? [] : POLLS)) {
         if (pollStatus(p.id) === 'open' && state.seen[p.id] !== 'open') {
           state.seen[p.id] = 'open';
           seenDirty = true;
@@ -2105,7 +2110,7 @@ function onDbUpdate() {
       }
       // 2) Only when no poll is open, auto-open most recent newly 'closed' poll
       const hasOpenPoll = POLLS.some((p) => pollStatus(p.id) === 'open');
-      if (!targetPoll && !hasOpenPoll) {
+      if (!targetPoll && (multiOpen() ? !state.openSheet : !hasOpenPoll)) {
         for (let i = POLLS.length - 1; i >= 0; i--) {
           const p = POLLS[i];
           if (pollStatus(p.id) === 'closed' && state.seen[p.id] !== 'closed') {
@@ -2319,7 +2324,7 @@ function exitAdmin() {
 
 async function setPollStatus(pid, nextStatus) {
   try {
-    if (nextStatus === 'open') {
+    if (nextStatus === 'open' && !multiOpen()) {
       for (const p of POLLS) {
         if (p.id !== pid && pollStatus(p.id) === 'open') {
           await dbPatch(`polls/${p.id}`, { status: 'closed' });
@@ -2332,6 +2337,27 @@ async function setPollStatus(pid, nextStatus) {
   } catch (e) {
     handleWriteErr('투표 상태 변경에 실패했습니다.');
     return false;
+  }
+}
+
+async function openAllPolls() {
+  try {
+    await dbPatch('meta', { multiOpen: true });
+    for (const p of POLLS) {
+      if (pollStatus(p.id) === 'wait') await dbPatch(`polls/${p.id}`, { status: 'open' });
+    }
+    clearWriteErr();
+  } catch (e) {
+    handleWriteErr('전체 투표 열기에 실패했습니다.');
+  }
+}
+
+async function setMultiOpen(on) {
+  try {
+    await dbPatch('meta', { multiOpen: !!on });
+    clearWriteErr();
+  } catch (e) {
+    handleWriteErr('투표 열기 방식 변경에 실패했습니다.');
   }
 }
 
@@ -2483,6 +2509,7 @@ async function resetPollsOnly() {
   clearTimeout(state.armedTimer);
   try {
     await dbClear('polls');
+    await dbPatch('meta', { multiOpen: false });
     clearWriteErr(true);
   } catch (e) {
     handleWriteErr('투표 초기화에 실패했습니다.');
@@ -2497,7 +2524,7 @@ async function resetAll() {
     await dbClear('questions');
     await dbClear('polls');
     await dbClear('surveys');
-    await dbPut('meta', { phase: 'pre', survey: false, surveyAt: 0 });
+    await dbPut('meta', { phase: 'pre', survey: false, surveyAt: 0, multiOpen: false });
     clearWriteErr(true);
   } catch (e) {
     handleWriteErr('전체 초기화에 실패했습니다.');
@@ -2937,7 +2964,14 @@ function renderAdmin() {
         ` : ''}
       </section>
 
-      <div class="sec-lbl"><span>6개 투표 제어 (투표 1~6)</span><span>1개 오픈 시 타 투표 자동 마감</span></div>
+      <div class="sec-lbl"><span>6개 투표 제어 (투표 1~6)</span><span>${multiOpen() ? '동시 열기 모드: 여러 투표 함께 진행' : '1개 오픈 시 타 투표 자동 마감'}</span></div>
+      <section class="card" style="display:flex;flex-direction:column;gap:8px;">
+        <div style="display:flex;flex-wrap:wrap;gap:7px;">
+          ${POLLS.some((p) => pollStatus(p.id) === 'wait') ? `<button class="btn sm teal" type="button" onclick="openAllPolls()">모든 투표 한 번에 열기</button>` : ''}
+          ${multiOpen() ? `<button class="btn sm sec" type="button" onclick="setMultiOpen(false)">한 개씩 여는 방식으로 돌아가기</button>` : ''}
+        </div>
+        <div style="font-size:12.5px;color:var(--ink-2);">학생이 각 투표 슬라이드의 QR로 들어오면 그 투표가 바로 열립니다. 결과는 해당 투표의 [마감 · 소속 공개]를 누르면 공개됩니다.</div>
+      </section>
       ${POLLS.map((p) => {
         const st = pollStatus(p.id);
         const vCnt = Object.keys(pollVotes(p.id)).length;
