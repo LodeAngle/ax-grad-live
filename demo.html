@@ -789,7 +789,7 @@
         </svg>
         <p class="viz-cap">
           <span>Physical Reality ↔ Digital Twin ↔ Verified Researcher</span>
-          <span>총 8장 · Poll #1~#9 연계</span>
+          <span>총 8장 · 투표 6번 연계</span>
         </p>
       </div>
 
@@ -1082,87 +1082,72 @@
         </svg>
         <p class="viz-cap">
           <span>출처: Kestin 외, Scientific Reports (2025, 학생 194명)</span>
-          <span>Poll #5 · #6 연동</span>
+          <span>투표 5 연동</span>
         </p>
       </div>
     </div>
   </section>
 
-  <!-- CARD 6: PIPELINE -->
+  <!-- CARD 6: SECURITY (투표 6) -->
   <section class="card" data-card="6" aria-label="카드 6">
     <div class="inner">
-      <span class="eyebrow">실전 · 구조DT · 국제해사기구(IMO) 강화학습 · 무인수상정(USV) · 물리정보신경망(PINN) · 가상현실(VR) · 잔존유효수명(RUL)</span>
-      <h2>실전: 도메인 물리 × AI(PINN) × 디지털 트윈</h2>
+      <span class="eyebrow">보안 · 투표 6 결과 · 삼성전자 사례(2023) · 서울대학교 AI 가이드라인(2026.01)</span>
+      <h2>보안: 비공개 자료는 인터넷 AI에 넣지 않기</h2>
       <p class="lead">
-        지배방정식(EI·d⁴w/dx⁴)을 학습한 물리정보신경망(PINN), 실물 USV ↔ ROS2 ↔ Unity VR 폐루프, OpenFAST 다중물리 잔존유효수명(24.79년)까지 — 가상과 실물을 끝까지 연결하고 매뉴얼로 정리하는 실전 파이프라인.
+        기업과 함께하는 과제의 데이터·도면을 인터넷 AI에 붙여 넣으면 자료가 회사 밖 서버로 나가 다시 거둬들일 수 없습니다. 확인 없이 낸 결과의 책임도 쓴 사람에게 있습니다.
       </p>
       <div class="pills">
-        <span class="pill">PINN 손실 <strong style="font-family: var(--font-math);">EI·d⁴w/dx⁴</strong></span>
-        <span class="pill teal">Unity–ROS2–USV <strong>폐루프</strong></span>
-        <span class="pill amber">OpenFAST RUL <strong>24.79년</strong> (건전성 지수 76.1%)</span>
+        <span class="pill red">비공개 자료 → 인터넷 AI <strong>되돌릴 수 없음</strong></span>
+        <span class="pill">삼성전자 2023 <strong>회사 기기에서 사용 금지</strong></span>
+        <span class="pill teal">결과는 <strong>원문·손계산으로 확인</strong></span>
       </div>
 
-      <div class="viz" aria-label="4단계 폐루프 파이프라인 도식">
-        <svg viewBox="0 0 640 210" role="img" aria-label="IoT 센서에서 물리AI, Unity-ROS2/XR, 블라인드 테스트 및 정리로 이어지는 4단계 순환 루프">
-          <!-- Stage 1 -->
-          <g transform="translate(14,32)">
+      <div class="viz" aria-label="비공개 자료 유출 위험, 실제 사례, 지키는 법 3단 도식">
+        <svg viewBox="0 0 640 210" role="img" aria-label="비공개 자료를 인터넷 AI에 넣으면 되돌릴 수 없고, 삼성전자 사례가 있으며, 공개 자료만 넣고 결과를 확인하는 방법">
+          <!-- Left: risk -->
+          <g transform="translate(14,16)">
             <g class="pop-in">
-              <rect x="0" y="0" width="132" height="92" rx="12" fill="#0C3259"/>
-              <text x="66" y="24" text-anchor="middle" fill="#5EEAD4" font-size="11" font-weight="800">STAGE 1</text>
-              <text x="66" y="45" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">IoT 센서·실물</text>
-              <text x="66" y="65" text-anchor="middle" fill="#CBD5E1" font-size="10">스트레인·ESP8266</text>
-              <text x="66" y="80" text-anchor="middle" fill="#CBD5E1" font-size="10">RTK-GPS · IMU</text>
+              <rect x="0" y="0" width="190" height="178" rx="12" fill="rgba(220,38,38,0.07)" stroke="#FCA5A5" stroke-dasharray="5 4"/>
+              <text x="95" y="26" text-anchor="middle" fill="#DC2626" font-size="12.5" font-weight="800">✗ 인터넷 AI에 붙여 넣기</text>
+              <rect x="16" y="42" width="158" height="44" rx="8" class="svg-box"/>
+              <text x="95" y="60" text-anchor="middle" class="svg-ink" font-size="11.5">비공개 데이터 · 도면</text>
+              <text x="95" y="77" text-anchor="middle" class="svg-ink" font-size="11.5">소스코드</text>
+              <path d="M95 92 V116" stroke="#DC2626" stroke-width="2.4" class="draw-line d2"/>
+              <polygon points="89,112 95,122 101,112" fill="#DC2626" class="pop-in d2"/>
+              <text x="95" y="142" text-anchor="middle" fill="#EF4444" font-size="12" font-weight="800">회사 밖 서버로 나감</text>
+              <text x="95" y="162" text-anchor="middle" fill="#EF4444" font-size="12" font-weight="800">다시 거둬들일 수 없음</text>
             </g>
           </g>
-          <path d="M148 78 H168" stroke="#0F4C81" stroke-width="2.5" class="draw-line"/>
-          <polygon points="166,73 175,78 166,83" fill="#0F4C81"/>
 
-          <!-- Stage 2 -->
-          <g transform="translate(176,32)">
+          <!-- Middle: real case -->
+          <g transform="translate(218,16)">
             <g class="pop-in d2">
-              <rect x="0" y="0" width="136" height="92" rx="12" fill="#0F4C81"/>
-              <text x="68" y="24" text-anchor="middle" fill="#FCD34D" font-size="11" font-weight="800">STAGE 2</text>
-              <text x="68" y="45" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">물리 × AI (PINN)</text>
-              <text x="68" y="64" text-anchor="middle" fill="#E0F2FE" font-size="9.5" font-family="Cambria Math, serif">L_data + λ₁L_geo + λ₂L_PDE</text>
-              <text x="68" y="80" text-anchor="middle" fill="#BFDBFE" font-size="10">미지 하중 외삽 정밀도</text>
+              <rect x="0" y="0" width="196" height="178" rx="12" fill="#0C3259"/>
+              <text x="98" y="26" text-anchor="middle" fill="#FCD34D" font-size="12.5" font-weight="800">실제 사례 · 삼성전자 2023</text>
+              <text x="16" y="56" fill="#FFFFFF" font-size="11.5">엔지니어가 오류를 고치려고</text>
+              <text x="16" y="76" fill="#FFFFFF" font-size="11.5">사내 소스코드를 ChatGPT에</text>
+              <text x="16" y="96" fill="#FFFFFF" font-size="11.5">붙여 넣음</text>
+              <text x="16" y="128" fill="#BFDBFE" font-size="11.5">→ 2023년 5월, 회사 기기에서</text>
+              <text x="16" y="148" fill="#BFDBFE" font-size="11.5">    생성형 AI 사용 금지</text>
             </g>
           </g>
-          <path d="M314 78 H334" stroke="#0D9488" stroke-width="2.5" class="draw-line d2"/>
-          <polygon points="332,73 341,78 332,83" fill="#0D9488"/>
 
-          <!-- Stage 3 -->
-          <g transform="translate(342,32)">
+          <!-- Right: how to protect -->
+          <g transform="translate(428,16)">
             <g class="pop-in d3">
-              <rect x="0" y="0" width="136" height="92" rx="12" fill="#0D9488"/>
-              <text x="68" y="24" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">STAGE 3</text>
-              <text x="68" y="45" text-anchor="middle" fill="#FFFFFF" font-size="12.5" font-weight="800">Unity-ROS2 / XR</text>
-              <text x="68" y="65" text-anchor="middle" fill="#CCFBF1" font-size="10">양방향 디지털 트윈</text>
-              <text x="68" y="80" text-anchor="middle" fill="#CCFBF1" font-size="10">Quest Pro VR 관제</text>
+              <rect x="0" y="0" width="198" height="178" rx="12" fill="rgba(13,148,136,0.08)" stroke="#0D9488" stroke-width="1.6"/>
+              <text x="99" y="26" text-anchor="middle" fill="#0D9488" font-size="12.5" font-weight="800">✓ 지키는 법</text>
+              <text x="14" y="56" class="svg-ink" font-size="11.5">① 공개된 자료만 넣기</text>
+              <text x="14" y="82" class="svg-ink" font-size="11.5">② 비공개 자료는 학교·회사가</text>
+              <text x="14" y="100" class="svg-ink" font-size="11.5">    허락한 AI에서만</text>
+              <text x="14" y="126" class="svg-ink" font-size="11.5">③ 결과는 원문·손계산으로 확인</text>
+              <text x="14" y="152" class="svg-ink" font-size="11.5">④ AI 사용 사실 밝히기</text>
             </g>
           </g>
-          <path d="M480 78 H500" stroke="#D97706" stroke-width="2.5" class="draw-line d3"/>
-          <polygon points="498,73 507,78 498,83" fill="#D97706"/>
-
-          <!-- Stage 4 -->
-          <g transform="translate(508,32)">
-            <g class="pop-in d4">
-              <rect x="0" y="0" width="118" height="92" rx="12" fill="#D97706"/>
-              <text x="59" y="24" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="800">STAGE 4</text>
-              <text x="59" y="45" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">블라인드 · 정리</text>
-              <text x="59" y="65" text-anchor="middle" fill="#FEF3C7" font-size="10">임의하중 현장 검증</text>
-              <text x="59" y="80" text-anchor="middle" fill="#FEF3C7" font-size="10">매뉴얼북 · RUL</text>
-            </g>
-          </g>
-
-          <!-- Closed-loop return -->
-          <path d="M567 126 V164 H80 V128" fill="none" stroke="#0C3259" stroke-width="2.4" stroke-dasharray="6 4" class="draw-line d3"/>
-          <polygon points="75,132 80,122 85,132" fill="#0C3259" class="pop-in d4"/>
-          <rect x="195" y="150" width="250" height="26" rx="13" fill="#FFFFFF" stroke="#0C3259" stroke-width="1.4"/>
-          <text x="320" y="167" text-anchor="middle" fill="#0C3259" font-size="11" font-weight="800">Sim-to-Real Closed-Loop 오차 보정</text>
         </svg>
         <p class="viz-cap">
-          <span>동명대학교 자율운항시스템전공 · 제품개발학기제(ProDO) &amp; RISE Open UIC 실증</span>
-          <span>Poll #7 · #8 연동</span>
+          <span>출처: Bloomberg 2023-05-02 · 서울대학교 AI 가이드라인(2026.01)</span>
+          <span>투표 6 연동</span>
         </p>
       </div>
     </div>
@@ -1174,12 +1159,12 @@
       <span class="eyebrow">전략 · 직무기술서(JD) 역산 포트폴리오 &amp; 1-Week Action</span>
       <h2>전략: AI 활용 과장(41%)에 대비한 1인 구술 디펜스</h2>
       <p class="lead">
-        논문 1편·코드 뭉치 대신 ① 문제정의 근거 → ② 물리/가정 선택 → ③ 에러 디버깅 로그 → ④ 시연 영상 1분 + 매뉴얼북으로 검증받는 연구자가 시장을 지배합니다. 특강 중 6번의 실시간 예측 투표(Poll #1~#6)로 내 직관을 시험해 보세요
+        논문 1편·코드 뭉치 대신 ① 문제정의 근거 → ② 물리/가정 선택 → ③ 에러 디버깅 로그 → ④ 시연 영상 1분 + 매뉴얼북으로 검증받는 연구자가 시장을 지배합니다. 특강 중 6번의 실시간 예측 투표(투표 1~6)로 내 직관을 시험해 보세요
       </p>
       <div class="pills">
         <span class="pill">4단계 <strong>구술 디펜스</strong></span>
         <span class="pill teal"><strong>시연 영상 1분</strong> + 매뉴얼북</span>
-        <span class="pill amber">특강 실시간 <strong>Poll #1 ~ #9</strong></span>
+        <span class="pill amber">특강 실시간 <strong>투표 1~6</strong></span>
       </div>
 
       <div class="viz" aria-label="4-Step 방패 및 체크리스트 도식">
@@ -1231,13 +1216,13 @@
               <text x="78" y="54" text-anchor="middle" fill="#5EEAD4" font-size="11.5" font-weight="800">STEP 4 PASS</text>
               <text x="78" y="78" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">1인 구술</text>
               <text x="78" y="98" text-anchor="middle" fill="#FFFFFF" font-size="14" font-weight="800">디펜스 통과</text>
-              <text x="78" y="124" text-anchor="middle" fill="#FCD34D" font-size="10.5" font-weight="700">Poll #1 ~ #9</text>
+              <text x="78" y="124" text-anchor="middle" fill="#FCD34D" font-size="10.5" font-weight="700">투표 1~6</text>
             </g>
           </g>
         </svg>
         <p class="viz-cap">
           <span>Why(문제정의) · How(물리·코드) · Debug(실패해결) · Limit(외삽한계)</span>
-          <span>Poll #9 실행 서약 연계</span>
+          <span>오늘 기억할 다섯 가지 연계</span>
         </p>
       </div>
     </div>
@@ -1250,7 +1235,7 @@
       <path d="M0 540 Q 360 440, 720 540 T 1200 500 V700 H0 Z" fill="#0F4C81"/>
     </svg>
     <div class="inner">
-      <span class="eyebrow"><span class="dot-ping"></span>익명 그룹 선택 · 사전 질문 등록 · Poll #1~#9 실시간 참여</span>
+      <span class="eyebrow"><span class="dot-ping"></span>익명 그룹 선택 · 사전 질문 등록 · 투표 1~6 실시간 참여</span>
       <h2>지금, 라이브 강의실에 입장하세요</h2>
       <p class="lead">
         소속(석사/박사·통합/학부연구생/연구원·교원)만 선택하면 10초 만에 참여 완료. 특강 전 궁금한 점을 사전 질문판에 남기고, 현장에서는 프로젝터와 함께 블라인드 예측 투표에 참여하세요.
