@@ -7,7 +7,7 @@
 > - **발표자 제어실 (`#admin`)**: https://lodeangle.github.io/ax-grad-live/live.html#admin
 > *(기존 홈페이지 저장소 `acps-lab-cwnu.github.io`와 완전 분리되어 독립 운영됩니다.)*
 
-- **발표자 · 소속**: 박성주 · 동명대학교 전기제어학부 자율운항시스템전공 조교수 | ACPS Lab (Applied Cyber-Physical Systems Laboratory) · `parksj0314@gmail.com`
+- **발표자 · 소속**: 박성주 · 동명대학교 전기제어학부 자율운항시스템전공 조교수 | ACPS Lab (Advanced Cyber-Physical Systems Laboratory) · `parksj0314@gmail.com`
 - **향후 로드맵**: `2027.03~` 국립창원대학교 임용 예정 연계(G77 슬라이드 맥락 전용)
 - **연동 슬라이드**: `AI_디지털전환시대_대학원생_연구혁신_특강_2026_ACPS.pptx` (`G01–G84`, 3시간/180분)
 
