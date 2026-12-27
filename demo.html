@@ -50,7 +50,7 @@
 
   .body { flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 16px; padding: 14px 0 12px; }
   .fig svg, .fig img { width: 100%; height: auto; } .fig svg { overflow: visible; }
-  .fig img { aspect-ratio: 720 / 466; object-fit: cover; object-position: bottom; background: #FFFFFF; }
+  .fig img { aspect-ratio: 720 / 440; object-fit: cover; object-position: bottom; background: #FFFFFF; }
   figcaption { margin-bottom: 10px; color: var(--gray); font-size: 14.5px; }
   .fig svg text { fill: var(--ink); }
   .fig svg .n { fill: var(--navy); } .fig svg .r { fill: var(--red); } .fig svg .g { fill: var(--gray); }
@@ -62,7 +62,7 @@
   .txt b { color: var(--navy); } .txt .g { color: var(--gray); font-size: 14.5px; }
   .rows { display: grid; grid-template-columns: 62px 1fr; gap: 8px 12px; }
   .rows dt, .more h3 { color: var(--gray); font-size: 14.5px; font-weight: 400; line-height: 24px; }
-  .rows small { display: block; color: var(--gray); font-size: 14px; }
+  .rows small, .steps small { display: block; color: var(--gray); font-size: 14px; }
   h3.g { margin-bottom: 5px; font-weight: 400; }
   .steps li { display: flex; align-items: center; gap: 12px; padding: 4px 0; border-top: 1px solid var(--edge); }
   .steps li b { flex: 0 0 34px; height: 24px; border: 1px solid var(--f1); font-size: 14px; line-height: 22px; text-align: center; }
@@ -129,7 +129,7 @@
     .end h2 { margin-bottom: 10px; } .lc-btn { margin-top: 14px; padding: 12px 16px; }
   }
   @media (max-width: 859px) and (max-height: 700px) {
-    header { padding-bottom: 8px; } .body { gap: 8px; padding: 9px 0 6px; } figcaption { margin-bottom: 5px; } .txt { gap: 7px; } .more { padding-top: 6px; } h3.g { margin-bottom: 2px; }
+    header { padding-bottom: 8px; } .body { gap: 8px; padding: 9px 0 6px; } figcaption { margin-bottom: 5px; } .txt { gap: 7px; } .more { padding-top: 6px; } h3.g { margin-bottom: 2px; } .steps small { display: inline; margin-left: 8px; }
   }
   @media (max-height: 700px) {
     .toc button { padding: 6px 0; } h1 { margin: 16px 0 8px; padding-top: 14px; } .cover .inner { gap: 12px; padding-top: 18px; }
@@ -137,7 +137,7 @@
   }
   @media (min-width: 600px) and (max-width: 859px) and (min-height: 761px) {
     .inner { max-width: 38rem; padding-top: 32px; } .eyebrow { font-size: 16px; } .mark { height: 26px; } h2 { font-size: 30px; }
-    .txt { font-size: 18px; } .rows, .more { grid-template-columns: 78px 1fr; } .rows dt, .more h3, .more li b, .rows small, .txt .g, figcaption { font-size: 16px; line-height: 27px; } .steps li { padding: 7px 0; } .src { font-size: 13px; }
+    .txt { font-size: 18px; } .rows, .more { grid-template-columns: 78px 1fr; } .rows dt, .more h3, .more li b, .rows small, .steps small, .txt .g, figcaption { font-size: 16px; line-height: 27px; } .steps li { padding: 7px 0; } .src { font-size: 13px; }
     .toc button { padding: 13px 0; } .toc b { flex-basis: 96px; font-size: 18px; } .toc span { font-size: 20px; } .lead p { font-size: 18px; } .who { font-size: 15px; } .qr svg { width: 260px; height: 260px; }
   }
   @media (min-width: 860px) {
@@ -146,7 +146,7 @@
     .body { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); align-items: center; align-content: center; gap: 56px; padding: 18px 0 10px; }
     .fig { width: 100%; max-width: min(41rem, calc((100vh - 285px) * 1.2)); } figcaption { font-size: 18px; }
     .txt { gap: 26px; font-size: 20px; line-height: 1.6; } .rows, .more { grid-template-columns: 96px 1fr; gap: 14px 20px; } .more { padding-top: 18px; }
-    .rows dt, .txt .g, .rows small, .more h3, .more li b { font-size: 18px; line-height: 32px; } .steps li { padding: 8px 0; gap: 16px; } .steps li b { flex-basis: 42px; height: 30px; font-size: 17px; line-height: 28px; } .src { font-size: 14px; }
+    .rows dt, .txt .g, .rows small, .steps small, .more h3, .more li b { font-size: 18px; line-height: 32px; } .steps li { padding: 8px 0; gap: 16px; } .steps li b { flex-basis: 42px; height: 30px; font-size: 17px; line-height: 28px; } .src { font-size: 14px; }
     .cover .inner { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr auto; align-items: center; column-gap: 80px; }
     .cover .who { grid-column: 1 / -1; font-size: 17px; } .who b { font-size: 19px; } .logo { height: 64px; }
     h1 { margin: 40px 0 18px; padding-top: 26px; font-size: 60px; } h1::before { width: 72px; height: 4px; } .lead p { font-size: 20px; }
@@ -154,7 +154,7 @@
     .end h2 { font-size: 42px; } .lc-btn { font-size: 22px; padding: 18px; } .qr svg { width: 320px; height: 320px; } .qr figcaption { font-size: 18px; } .qr p { font-size: 15px; }
   }
   @media (min-width: 860px) and (max-height: 760px) {
-    .inner { padding-top: 24px; } h2 { font-size: 30px; } .txt { gap: 18px; font-size: 18px; } .steps li { padding: 5px 0; } .rows dt, .txt .g, .rows small, .more h3, .more li b { font-size: 16px; line-height: 29px; }
+    .inner { padding-top: 24px; } h2 { font-size: 30px; } .txt { gap: 18px; font-size: 18px; } .steps li { padding: 5px 0; } .rows dt, .txt .g, .rows small, .steps small, .more h3, .more li b { font-size: 16px; line-height: 29px; }
     h1 { margin: 24px 0 12px; padding-top: 20px; font-size: 48px; } .logo { height: 50px; } .toc button { padding: 9px 0; } .toc span { font-size: 20px; } .toc b { font-size: 18px; } .qr svg { width: 250px; height: 250px; }
   }
 </style>
@@ -165,18 +165,18 @@
   <section class="card cover" data-card="1" aria-label="카드 1. 표지">
     <div class="inner">
       <div class="lead"><img class="logo" src="cards/logo_white.png" width="151" height="42" alt="ACPS LAB"><h1>AI에게 맡길 것,<br>내가 할 것</h1><p>강의 내용을 여덟 장으로 줄인 사전 카드. 옆으로 넘기거나 항목을 눌러 보기</p></div>
-      <ol class="toc"><li><button type="button" data-go="1"><b>시작하며</b><span>예시 과제, 벽 선반 하나</span></button></li><li><button type="button" data-go="2"><b>1부</b><span>사회와 기술 변화</span></button></li><li><button type="button" data-go="3"><b>2부</b><span>취업 동향</span></button></li><li><button type="button" data-go="4"><b>3부</b><span>필요 역량</span></button></li><li><button type="button" data-go="5"><b>4부</b><span>기업과 대학의 대응 사례</span></button></li><li><button type="button" data-go="6"><b>5부</b><span>앞으로 할 일</span></button></li><li><button type="button" data-go="7"><b>참여방</b><span>투표와 익명 질문</span></button></li></ol>
+      <ol class="toc"><li><button type="button" data-go="1"><b>시작하며</b><span>예시 과제, 섬으로 가는 드론</span></button></li><li><button type="button" data-go="2"><b>1부</b><span>사회와 기술 변화</span></button></li><li><button type="button" data-go="3"><b>2부</b><span>취업 동향</span></button></li><li><button type="button" data-go="4"><b>3부</b><span>필요 역량</span></button></li><li><button type="button" data-go="5"><b>4부</b><span>기업과 대학의 대응 사례</span></button></li><li><button type="button" data-go="6"><b>5부</b><span>앞으로 할 일</span></button></li><li><button type="button" data-go="7"><b>참여방</b><span>투표와 익명 질문</span></button></li></ol>
       <p class="who"><b>박성주</b><br>동명대학교 전기제어학부 자율운항시스템전공 조교수<br>parksj0314@tu.ac.kr</p>
     </div>
   </section>
   <section class="card" data-card="2" aria-label="카드 2. 시작하며 예시 과제">
     <div class="inner">
-      <header><p class="eyebrow"><span>시작하며<i></i>예시 과제</span><picture><source media="(prefers-color-scheme: dark)" srcset="cards/logo_white.png"><img class="mark" src="cards/logo_navy.png" width="72" height="20" alt="ACPS LAB"></picture></p><h2><span class="nb">강의 끝까지 가져갈 과제,</span> <span class="nb">벽 선반 하나</span></h2></header>
+      <header><p class="eyebrow"><span>시작하며<i></i>예시 과제</span><picture><source media="(prefers-color-scheme: dark)" srcset="cards/logo_white.png"><img class="mark" src="cards/logo_navy.png" width="72" height="20" alt="ACPS LAB"></picture></p><h2><span class="nb">강의 끝까지 가져갈 과제,</span> <span class="nb">섬으로 가는 드론</span></h2></header>
       <div class="body">
-        <figure class="fig"><picture><source media="(prefers-reduced-motion: reduce)" srcset="cards/shelf30_still.webp"><img class="shot" src="cards/shelf30.webp" width="720" height="500" alt="벽에 고정한 1 m 선반 끝에 20 kg 추를 올리면 30×30×2 mm 각관이 11.1 mm 처지는 그림. 기준은 5 mm"></picture></figure>
-        <div class="txt"><dl class="rows"><dt>과제</dt><dd>1 m 선반 끝에 20 kg을 올려도 <b>5 mm 넘게 처지지 않을 것</b></dd><dt>AI가 고른 재료</dt><dd>30×30×2 mm 각관 <span class="nb">(설명용 가정)</span><small>한 변 30 mm, 두께 2 mm 네모 쇠파이프</small></dd></dl><div class="more"><h3>강의에서</h3><ul><li><span>AI를 쓰는 방식</span><b>투표 1</b></li><li><span>5부에서 이 선반을 다시 계산</span></li></ul></div></div>
+        <figure class="fig"><picture><source media="(prefers-reduced-motion: reduce)" srcset="cards/drone12_still.webp"><img class="shot" src="cards/drone12.webp" width="720" height="440" alt="한 번 충전으로 12 km를 나는 드론이 8 km 떨어진 섬에 구급약을 내려놓고 돌아오다 항구 4 km 앞에서 배터리가 0%가 되는 그림. 섬에는 충전할 곳이 없음"></picture></figure>
+        <div class="txt"><dl class="rows"><dt>과제</dt><dd>항구에서 8 km 떨어진 섬에 드론으로 <b>구급약 1 kg 보내기</b></dd><dt>AI가 고른 드론</dt><dd>한 번 충전으로 12 km를 나는 드론 <span class="nb">(설명용 가정)</span><small><span class="nb">왕복은 16 km라 돌아오지 못함</span></small></dd></dl><div class="more"><h3>강의에서</h3><ul><li><span>AI를 쓰는 방식</span><b>투표 1</b></li><li><span>5부에서 이 과제를 다시 풀기</span></li></ul></div></div>
       </div>
-      <p class="src">강재(E = 200 GPa)로 계산, 선반 무게는 뺌. 처짐은 15배로 그림</p>
+      <p class="src">드론의 거리는 설명용 가정. 갈 때와 올 때 배터리를 같은 양 쓴다고 봄</p>
     </div>
   </section>
   <section class="card" data-card="3" aria-label="카드 3. 1부 사회와 기술 변화">
@@ -221,12 +221,12 @@
   </section>
   <section class="card" data-card="7" aria-label="카드 7. 5부 앞으로 할 일">
     <div class="inner">
-      <header><p class="eyebrow"><span>5부<i></i>앞으로 할 일</span><picture><source media="(prefers-color-scheme: dark)" srcset="cards/logo_white.png"><img class="mark" src="cards/logo_navy.png" width="72" height="20" alt="ACPS LAB"></picture></p><h2><span class="nb">각관을 40×40×2로 바꾸면</span> <span class="nb">처짐 4.5 mm</span></h2></header>
+      <header><p class="eyebrow"><span>5부<i></i>앞으로 할 일</span><picture><source media="(prefers-color-scheme: dark)" srcset="cards/logo_white.png"><img class="mark" src="cards/logo_navy.png" width="72" height="20" alt="ACPS LAB"></picture></p><h2><span class="nb">왕복으로 다시 계산하면</span> <span class="nb">20 km 이상 나는 드론</span></h2></header>
       <div class="body">
-        <figure class="fig"><picture><source media="(prefers-reduced-motion: reduce)" srcset="cards/shelf40_still.webp"><img class="shot" src="cards/shelf40.webp" width="720" height="500" alt="같은 선반을 40×40×2 mm 각관으로 바꾸면 4.5 mm 처져 기준 5 mm를 통과하는 그림" loading="lazy"></picture></figure>
-        <div class="txt"><div><h3 class="g">선반 과제를 다시 한다면</h3><ol class="steps"><li class="me"><b>나</b><span>그림과 조건, 기준 5 mm 적기</span></li><li class="me"><b>나</b><span>필요한 굽힘 강성(EI) 계산</span></li><li class="ai"><b>AI</b><span>규격표에서 후보 찾기</span></li><li class="me"><b>나</b><span>후보의 처짐 확인</span></li><li class="me"><b>나</b><span>고른 이유 기록</span></li></ol></div><div class="more"><h3>강의에서</h3><ul><li><span>AI가 맞히는 것과 놓치는 것</span></li><li><span>마감 하루 전의 AI 사용</span><b>투표 6</b></li></ul></div></div>
+        <figure class="fig"><picture><source media="(prefers-reduced-motion: reduce)" srcset="cards/drone24_still.webp"><img class="shot" src="cards/drone24.webp" width="720" height="440" alt="한 번 충전으로 24 km를 나는 드론이 섬에 구급약을 내려놓고 항구로 돌아와 배터리가 33% 남는 그림" loading="lazy"></picture></figure>
+        <div class="txt"><div><h3 class="g">드론 과제를 다시 한다면</h3><ol class="steps"><li class="me"><b>나</b><span>거리와 조건, 충전할 곳 적기</span></li><li class="me"><b>나</b><span>필요한 거리 계산<small><span class="nb">16 km ÷ 80% = 20 km</span></small></span></li><li class="ai"><b>AI</b><span>규격표에서 후보 찾기</span></li><li class="me"><b>나</b><span>짐을 실은 거리인지 확인</span></li><li class="me"><b>나</b><span>고른 이유 기록</span></li></ol></div><div class="more"><h3>강의에서</h3><ul><li><span>AI가 놓치는 것</span></li><li><span>마감 하루 전의 AI 사용</span><b>투표 6</b></li></ul></div></div>
       </div>
-      <p class="src">강재(E = 200 GPa)로 계산, 선반 무게는 뺌. 처짐은 15배로 그림</p>
+      <p class="src">드론의 거리는 설명용 가정. 배터리 20%는 남겨 두는 것으로 계산</p>
     </div>
   </section>
   <section class="card cover end" data-card="8" aria-label="카드 8. 참여방">

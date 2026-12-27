@@ -2,1683 +2,382 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="color-scheme" content="light dark">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="AI에게 맡길 것, 내가 할 것. 투표와 익명 질문">
 <link rel="icon" href="data:,">
-<title>ACPS 라이브 강의실 — AI에게 맡길 것, 내가 할 것</title>
+<title>AI에게 맡길 것, 내가 할 것 | 실시간 참여방</title>
 <style>
+  /* 색과 모양은 사전 카드(demo.html)와 같음 */
   :root {
-    --navy: #0C3259;
-    --blue: #0F4C81;
-    --teal: #0D9488;
-    --amber: #D97706;
-    --red: #DC2626;
-    --bg: #F4F7FA;
-    --surface: #FFFFFF;
-    --sheet-bg: #FFFFFF;
-    --sheet-card: #F8FAFC;
-    --field: #F8FAFC;
-    --line: #CBD5E1;
-    --line-2: #E2E8F0;
-    --ink: #1E293B;
-    --ink-2: #475569;
-    --ink-3: #64748B;
-    --accent: #0F4C81;
-    --btn-bg: #0F4C81;
-    --btn-fg: #FFFFFF;
-    --hdr-1: #0C3259;
-    --hdr-2: #0F4C81;
-    --adm-1: #091E36;
-    --adm-2: #1E293B;
-    --track: #E2E8F0;
-    --picked: #EFF6FF;
-    --chip-bg: #EFF6FF;
-    --chip-fg: #0F4C81;
-    --chip-on: #0F4C81;
-    --live-bg: #FEF2F2;
-    --live-fg: #DC2626;
-    --good-bg: #ECFDF5;
-    --good-fg: #047857;
-    --warn-bg: #FFFBEB;
-    --warn-line: #F59E0B;
-    --warn-fg: #92400E;
-    --info-bg: #EFF6FF;
-    --info-fg: #1E40AF;
-    --danger: #DC2626;
-    --o1: #0F4C81;
-    --o2: #0D9488;
-    --o3: #D97706;
-    --o4: #6D28D9;
-    --shadow: 0 10px 28px rgba(12, 50, 89, 0.09);
-    --radius: 16px;
-    --font-sans: "Malgun Gothic", "맑은 고딕", "Segoe UI", "Apple SD Gothic Neo", sans-serif;
-    --font-mono: "Consolas", "SFMono-Regular", ui-monospace, monospace;
-    --font-math: "Cambria Math", "Cambria", "Times New Roman", serif;
+    color-scheme: light;
+    --navy: #0C3259; --teal: #0D9488; --teal-t: #0B766D; --btn: #0B766D; --red: #DC2626; --amber: #B45309;
+    --ink: #1E293B; --gray: #475569; --edge: #CBD5E1; --paper: #FFFFFF; --soft: #EEF2F7;
+    --s1: #0C3259; --s2: #4A739C; --s3: #9DB4CC; --s4: #D5DDE7; --on-dark: #FFFFFF; --on-light: #0C3259;
   }
-
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #081220;
-      --surface: #0F1E33;
-      --sheet-bg: #0F1E33;
-      --sheet-card: #162944;
-      --field: #162944;
-      --line: #294161;
-      --line-2: #1E3452;
-      --ink: #F1F5F9;
-      --ink-2: #CBD5E1;
-      --ink-3: #94A3B8;
-      --accent: #38BDF8;
-      --btn-bg: #0D9488;
-      --btn-fg: #FFFFFF;
-      --track: #1E3452;
-      --picked: rgba(15, 76, 129, 0.36);
-      --chip-bg: rgba(15, 76, 129, 0.32);
-      --chip-fg: #93C5FD;
-      --chip-on: #0D9488;
-      --live-bg: rgba(220, 38, 38, 0.2);
-      --live-fg: #FCA5A5;
-      --good-bg: rgba(13, 148, 136, 0.22);
-      --good-fg: #5EEAD4;
-      --warn-bg: rgba(217, 119, 6, 0.18);
-      --warn-line: #F59E0B;
-      --warn-fg: #FCD34D;
-      --info-bg: rgba(56, 189, 248, 0.16);
-      --info-fg: #93C5FD;
-      --o1: #3B82F6;
-      --o2: #14B8A6;
-      --o3: #F59E0B;
-      --o4: #A78BFA;
-      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      color-scheme: dark;
+      --navy: #E3EDF7; --teal-t: #4FD1C1; --red: #FF7B72; --amber: #F5B461;
+      --ink: #E2E8F0; --gray: #A9B8CA; --edge: #2D4461; --paper: #0A1B2F; --soft: #13263D;
+      --s1: #8DBBE8; --s2: #3F628A; --s3: #2F4B69; --s4: #24394F; --on-dark: #0A1B2F; --on-light: #FFFFFF;
     }
   }
-
   :root[data-theme="dark"] {
-    --bg: #081220;
-    --surface: #0F1E33;
-    --sheet-bg: #0F1E33;
-    --sheet-card: #162944;
-    --field: #162944;
-    --line: #294161;
-    --line-2: #1E3452;
-    --ink: #F1F5F9;
-    --ink-2: #CBD5E1;
-    --ink-3: #94A3B8;
-    --accent: #38BDF8;
-    --btn-bg: #0D9488;
-    --btn-fg: #FFFFFF;
-    --track: #1E3452;
-    --picked: rgba(15, 76, 129, 0.36);
-    --chip-bg: rgba(15, 76, 129, 0.32);
-    --chip-fg: #93C5FD;
-    --chip-on: #0D9488;
-    --live-bg: rgba(220, 38, 38, 0.2);
-    --live-fg: #FCA5A5;
-    --good-bg: rgba(13, 148, 136, 0.22);
-    --good-fg: #5EEAD4;
-    --warn-bg: rgba(217, 119, 6, 0.18);
-    --warn-line: #F59E0B;
-    --warn-fg: #FCD34D;
-    --info-bg: rgba(56, 189, 248, 0.16);
-    --info-fg: #93C5FD;
-    --o1: #3B82F6;
-    --o2: #14B8A6;
-    --o3: #F59E0B;
-    --o4: #A78BFA;
-    --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    color-scheme: dark;
+    --navy: #E3EDF7; --teal-t: #4FD1C1; --red: #FF7B72; --amber: #F5B461;
+    --ink: #E2E8F0; --gray: #A9B8CA; --edge: #2D4461; --paper: #0A1B2F; --soft: #13263D;
+    --s1: #8DBBE8; --s2: #3F628A; --s3: #2F4B69; --s4: #24394F; --on-dark: #0A1B2F; --on-light: #FFFFFF;
   }
-
   * { box-sizing: border-box; }
-
-  html, body {
-    margin: 0;
-    padding: 0;
-    min-height: 100%;
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--font-sans);
-    font-size: 15px;
-    line-height: 1.55;
-    word-break: keep-all;
-    overflow-wrap: break-word;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  button, input, textarea {
-    font-family: inherit;
-    word-break: keep-all;
-  }
-
-  .app {
-    max-width: 520px;
-    margin: 0 auto;
-    min-height: 100dvh;
-    padding-bottom: calc(36px + env(safe-area-inset-bottom, 0px));
-  }
-
-  /* Header */
-  .hdr {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 13px 16px;
-    background: linear-gradient(135deg, var(--hdr-1) 0%, var(--hdr-2) 100%);
-    color: #FFFFFF;
-    box-shadow: 0 4px 18px rgba(12, 50, 89, 0.18);
-  }
-
-  .hdr.adm {
-    background: linear-gradient(135deg, var(--adm-1) 0%, var(--adm-2) 100%);
-  }
-
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    min-width: 0;
-    flex: 1 1 auto;
-    cursor: pointer;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
-  }
-
-  .mark {
-    width: 34px;
-    height: 34px;
-    flex: 0 0 auto;
-    border-radius: 10px;
-    background: rgba(255, 255, 255, 0.14);
-    border: 1px solid rgba(94, 234, 212, 0.45);
-    display: grid;
-    place-items: center;
-    font-weight: 900;
-    font-size: 12px;
-    color: #5EEAD4;
-    letter-spacing: -0.02em;
-  }
-
-  .logo {
-    min-width: 0;
-    flex: 1 1 auto;
-  }
-
-  .logo .ttl {
-    font-size: 14.5px;
-    font-weight: 800;
-    line-height: 1.2;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .logo .sub {
-    font-size: 11.5px;
-    color: rgba(226, 232, 240, 0.85);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    margin-top: 2px;
-  }
-
-  .hdr-acts {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    flex: 0 0 auto;
-  }
-
-  .theme-btn,
-  .mybadge,
-  .adm-exit {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 6px 10px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.25);
-    background: rgba(255, 255, 255, 0.12);
-    color: #FFFFFF;
-    font-size: 12px;
-    font-weight: 700;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-
-  .mybadge .dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    flex: 0 0 auto;
-  }
-
-  .adm-tag {
-    padding: 4px 8px;
-    border-radius: 999px;
-    background: #0D9488;
-    color: #FFFFFF;
-    font-size: 11px;
-    font-weight: 800;
-    white-space: nowrap;
-  }
-
-  @media (max-width: 520px) {
-    .hdr { padding: 11px 12px; gap: 6px; }
-    .mark { width: 30px; height: 30px; font-size: 11px; }
-    .logo .ttl { font-size: 13px; }
-    .logo .sub { font-size: 10.5px; }
-    .theme-btn, .adm-exit { padding: 5px 7px; font-size: 11px; }
-    .mybadge { padding: 4px 7px; font-size: 10.5px; flex-shrink: 0; }
-  }
-
-  /* Connection / Sync Banner */
-  .conn {
-    margin: 10px 14px 0;
-    padding: 9px 12px;
-    border-radius: 12px;
-    font-size: 12.5px;
-    font-weight: 700;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-  }
-
-  .conn.local {
-    background: var(--info-bg);
-    color: var(--info-fg);
-    border: 1px solid color-mix(in srgb, var(--info-fg) 24%, transparent);
-  }
-
-  .conn.err {
-    background: var(--live-bg);
-    color: var(--live-fg);
-    border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent);
-  }
-
-  .conn[hidden] { display: none; }
-
-  .main {
-    padding: 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 14px;
-  }
-
-  /* Onboarding Group Gate */
-  .onb {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 20px 18px;
-    box-shadow: var(--shadow);
-  }
-
-  .onb-eyebrow {
-    display: inline-block;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: var(--chip-bg);
-    color: var(--chip-fg);
-    font-size: 12px;
-    font-weight: 800;
-    margin-bottom: 8px;
-  }
-
-  .onb h2 {
-    margin: 0 0 6px;
-    font-size: 20px;
-    font-weight: 800;
-    color: var(--ink);
-  }
-
-  .onb p {
-    margin: 0 0 14px;
-    font-size: 13.5px;
-    color: var(--ink-2);
-  }
-
-  .affs {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .aff {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    width: 100%;
-    padding: 14px 15px;
-    border-radius: 14px;
-    border: 1.5px solid var(--line);
-    background: var(--sheet-card);
-    color: var(--ink);
-    font-size: 15px;
-    font-weight: 800;
-    cursor: pointer;
-    text-align: left;
-    transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
-  }
-
-  .aff:hover {
-    transform: translateY(-1px);
-    border-color: var(--accent);
-    background: var(--picked);
-  }
-
-  .aff-l {
-    display: flex;
-    align-items: center;
-    gap: 11px;
-  }
-
-  .aff .dot {
-    width: 13px;
-    height: 13px;
-    border-radius: 50%;
-    flex: 0 0 auto;
-  }
-
-  .aff small {
-    display: block;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--ink-3);
-    margin-top: 2px;
-  }
-
-  .priv {
-    margin-top: 14px;
-    padding-top: 12px;
-    border-top: 1px solid var(--line-2);
-    font-size: 12px;
-    color: var(--ink-3);
-  }
-
-  /* Survey Prompt Banner */
-  .srv-banner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 12px 14px;
-    border-radius: 14px;
-    background: linear-gradient(135deg, #0D9488 0%, #0F4C81 100%);
-    color: #FFFFFF;
-    box-shadow: var(--shadow);
-  }
-
-  .srv-banner button {
-    padding: 7px 13px;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.45);
-    background: rgba(255, 255, 255, 0.18);
-    color: #FFFFFF;
-    font-size: 12.5px;
-    font-weight: 800;
-    cursor: pointer;
-    white-space: nowrap;
-  }
-
-  /* Poll Row Cards */
-  .polls-sec {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-  }
-
-  .sec-lbl {
-    font-size: 12px;
-    font-weight: 800;
-    color: var(--ink-3);
-    letter-spacing: 0.02em;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .pollrow {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-    width: 100%;
-    padding: 13px 14px;
-    border-radius: 14px;
-    border: 1.5px solid var(--line);
-    background: var(--surface);
-    color: var(--ink);
-    cursor: pointer;
-    text-align: left;
-    box-shadow: var(--shadow);
-    transition: transform 0.12s ease, border-color 0.15s ease;
-  }
-
-  .pollrow.is-open {
-    border-color: var(--red);
-    background: color-mix(in srgb, var(--live-bg) 42%, var(--surface));
-  }
-
-  .pollrow:hover { transform: translateY(-1px); }
-
-  .pr-main {
-    min-width: 0;
-    flex: 1 1 auto;
-  }
-
-  .pr-meta {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 4px;
-  }
-
-  .st-pill {
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 800;
-  }
-
-  .st-open {
-    background: var(--live-bg);
-    color: var(--live-fg);
-  }
-
-  .live-dot {
-    display: inline-block;
-    width: 7px;
-    height: 7px;
-    border-radius: 50%;
-    background: var(--red);
-    animation: pulseRed 1.3s ease-in-out infinite;
-    flex: 0 0 auto;
-  }
-
-  @keyframes pulseRed {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.4; transform: scale(1.25); }
-  }
-
-  .st-closed {
-    background: var(--good-bg);
-    color: var(--good-fg);
-  }
-
-  .pr-ttl {
-    font-size: 14px;
-    font-weight: 800;
-    color: var(--ink);
-    line-height: 1.35;
-  }
-
-  .pr-act {
-    flex: 0 0 auto;
-    padding: 6px 11px;
-    border-radius: 10px;
-    background: var(--btn-bg);
-    color: var(--btn-fg);
-    font-size: 12px;
-    font-weight: 800;
-  }
-
-  .pollrow.is-closed .pr-act {
-    background: var(--chip-bg);
-    color: var(--chip-fg);
-  }
-
-  /* Q&A Composer & List */
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 16px;
-    box-shadow: var(--shadow);
-  }
-
-  .qcomp-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
-
-  .qcomp-top h3 {
-    margin: 0;
-    font-size: 15.5px;
-    font-weight: 800;
-  }
-
-  .phase-tag {
-    padding: 3px 8px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 800;
-    background: var(--chip-bg);
-    color: var(--chip-fg);
-  }
-
-  .phase-tag.live {
-    background: var(--good-bg);
-    color: var(--good-fg);
-  }
-
-  textarea.qin {
-    width: 100%;
-    min-height: 82px;
-    padding: 11px 12px;
-    border-radius: 12px;
-    border: 1.5px solid var(--line);
-    background: var(--field);
-    color: var(--ink);
-    font-size: 14.5px;
-    line-height: 1.5;
-    resize: vertical;
-  }
-
-  textarea.qin:focus {
-    outline: none;
-    border-color: var(--accent);
+  html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  html.lock, html.lock body { overflow: hidden; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", "맑은 고딕", sans-serif;
+    font-size: 16px; line-height: 1.5; word-break: keep-all; overflow-wrap: anywhere;
+  }
+  h1, h2, h3, p, ul, li { margin: 0; padding: 0; }
+  ul { list-style: none; }
+  img, svg { display: block; }
+  button, textarea { font: inherit; color: inherit; border-radius: 0; }
+  button { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  button:disabled { cursor: default; opacity: .45; }
+  a { color: var(--teal-t); text-underline-offset: 4px; }
+  :focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* 단추 */
+  .btn { min-height: 44px; padding: 8px 16px; border: 1px solid var(--navy); background: none; color: var(--navy); font-weight: 700; }
+  .btn.go { border-color: var(--btn); background: var(--btn); color: #FFFFFF; }
+  .btn.sm { min-height: 40px; padding: 6px 13px; font-size: 14.5px; }
+  .btn.sub { border-color: var(--edge); font-weight: 400; }
+  .btn.warn { border-color: #B91C1C; background: #B91C1C; color: #FFFFFF; }
+
+  /* 머리줄 */
+  .app { display: flex; flex-direction: column; min-height: 100vh; }
+  .hdr { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 56px; padding: 6px max(20px, env(safe-area-inset-right)) 6px max(20px, env(safe-area-inset-left)); border-bottom: 1px solid var(--edge); background: var(--paper); }
+  .brand { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 44px; user-select: none; -webkit-user-select: none; }
+  .brand img { width: auto; height: 22px; }
+  .brand span { color: var(--teal-t); font-size: 14.5px; font-weight: 700; white-space: nowrap; }
+  .brand .dk { display: none; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .brand .dk { display: block; } :root:not([data-theme="light"]) .brand .lt { display: none; } }
+  :root[data-theme="dark"] .brand .dk { display: block; }
+  :root[data-theme="dark"] .brand .lt { display: none; }
+  .hdr-acts { display: flex; align-items: center; gap: 8px; }
+  .mybadge { min-height: 40px; padding: 4px 12px; border: 1px solid var(--edge); background: none; color: var(--navy); font-size: 14.5px; font-weight: 700; white-space: nowrap; }
+  .adm .hdr { background: #0C3259; border-bottom-color: #0C3259; }
+  .adm .brand img.dk { display: block; } .adm .brand img.lt { display: none; }
+  .adm .brand span { color: #FFFFFF; }
+  .adm .hdr .btn { border-color: rgba(255, 255, 255, .45); color: #FFFFFF; }
+
+  .conn { padding: 9px 20px; border-bottom: 1px solid var(--edge); background: var(--soft); color: var(--gray); font-size: 14px; text-align: center; }
+  .conn.err { background: #B91C1C; color: #FFFFFF; }
+  .conn a { margin-left: 10px; }
+
+  .main { flex: 1; width: 100%; max-width: 36rem; margin: 0 auto; padding: 20px 20px 28px; }
+  .foot { width: 100%; max-width: 36rem; margin: 0 auto; padding: 16px 20px calc(20px + env(safe-area-inset-bottom)); color: var(--gray); font-size: 13.5px; }
+  .foot p + p { margin-top: 6px; }
+  .foot .lnk { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-top: 12px; border-top: 1px solid var(--edge); }
+  .theme-btn { min-height: 40px; padding: 4px 0; border: 0; background: none; color: var(--gray); font-size: 13.5px; text-decoration: underline; text-underline-offset: 4px; }
+
+  h2 { color: var(--navy); font-size: 19px; line-height: 1.35; }
+  .blk + .blk { margin-top: 26px; }
+  .blk > h2 { margin-bottom: 10px; }
+  .left + .blk { margin-top: 28px; }
+  .g { color: var(--gray); font-size: 14.5px; text-wrap: pretty; }
+
+  /* 첫 화면: 그룹 고르기 */
+  .gate h1 { position: relative; margin: 6px 0 10px; padding-top: 16px; color: var(--navy); font-size: clamp(26px, 7.6vw, 34px); line-height: 1.3; text-wrap: balance; }
+  .gate h1::before { content: ""; position: absolute; left: 0; top: 0; width: 44px; height: 3px; background: var(--teal); }
+  .gate h2 { margin: 24px 0 12px; }
+  .affs { display: grid; gap: 10px; }
+  .aff { display: flex; align-items: center; justify-content: space-between; min-height: 58px; padding: 8px 18px; border: 1px solid var(--navy); background: none; color: var(--navy); font-size: 18px; font-weight: 700; text-align: left; }
+  .aff::after { content: ""; width: 9px; height: 9px; border: solid var(--teal-t); border-width: 2px 2px 0 0; transform: rotate(45deg); }
+  .aff small { margin-left: auto; margin-right: 14px; color: var(--teal-t); font-size: 14px; font-weight: 400; }
+  .gate .g { margin-top: 16px; }
+
+  /* 투표 목록 */
+  .pollrow { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 2px 14px; width: 100%; padding: 12px 0; border: 0; border-top: 1px solid var(--edge); background: none; text-align: left; }
+  .rows > .pollrow:last-child { border-bottom: 1px solid var(--edge); }
+  .pollrow p { color: var(--gray); font-size: 14px; }
+  .pollrow b { color: var(--navy); font-size: 17px; line-height: 1.4; }
+  .pollrow em { grid-row: 1 / 3; grid-column: 2; color: var(--teal-t); font-size: 15px; font-style: normal; font-weight: 700; white-space: nowrap; }
+  .pollrow.is-open { padding: 14px 16px; border: 2px solid var(--btn); }
+  .pollrow.is-open + .pollrow { border-top: 0; }
+  .pollrow.is-open + .pollrow.is-open { margin-top: 10px; border: 2px solid var(--btn); }
+  .pollrow.is-open em { padding: 9px 14px; background: var(--btn); color: #FFFFFF; }
+  .live-dot { display: inline-block; width: .62em; height: .62em; margin-right: .48em; border-radius: 50%; background: var(--red); }
+  .notice { margin-bottom: 20px; padding: 14px 16px; border: 1px solid var(--navy); color: var(--navy); font-weight: 700; }
+  .srv-banner { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 20px; padding: 12px 16px; border: 1px solid var(--navy); color: var(--navy); font-weight: 700; }
+
+  /* 질문 */
+  .qin { display: block; width: 100%; min-height: 92px; padding: 12px 14px; border: 1px solid var(--gray); background: var(--paper); color: var(--ink); font-size: 16px; line-height: 1.5; resize: vertical; }
+  .qin::placeholder { color: var(--gray); opacity: 1; }
+  .qfoot { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+  .chk { display: flex; align-items: center; gap: 9px; min-height: 40px; color: var(--gray); font-size: 14.5px; cursor: pointer; }
+  .chk input { width: 19px; height: 19px; margin: 0; accent-color: var(--btn); }
+  .cnt { color: var(--gray); font-size: 14px; }
+  .qsend { display: flex; align-items: center; gap: 12px; }
+  .qcard { padding: 13px 0; border-top: 1px solid var(--edge); }
+  .qlist .qcard:last-child { border-bottom: 1px solid var(--edge); }
+  .qmeta { display: flex; flex-wrap: wrap; gap: 0 12px; color: var(--gray); font-size: 13.5px; }
+  .qmeta b { color: var(--teal-t); }
+  .qtxt { margin-top: 3px; white-space: pre-wrap; }
+  .ans { margin-top: 9px; padding-left: 13px; border-left: 3px solid var(--teal); white-space: pre-wrap; }
+  .ans b { display: block; color: var(--teal-t); font-size: 13.5px; }
+  .qacts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .qcard .qin { margin-top: 8px; min-height: 76px; }
+
+  /* 투표 창. 휴대폰은 화면 전체, 넓은 화면은 가운데 */
+  .overlay { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 20; background: rgba(8, 20, 36, .55); }
+  .sheet { position: relative; height: 100%; overflow-y: auto; overscroll-behavior: contain; padding: 0 20px calc(28px + env(safe-area-inset-bottom)); background: var(--paper); outline: none; }
+  .sh-top { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 -20px; padding: 8px 20px; background: var(--paper); }
+  .poll-submeta { color: var(--teal-t); font-size: 14.5px; font-weight: 700; }
+  .poll-submeta i { display: inline-block; width: 1px; height: .76em; margin: 0 .62em; background: currentColor; opacity: .5; }
+  .close-x { min-height: 40px; padding: 4px 14px; border: 1px solid var(--edge); background: none; color: var(--navy); font-size: 14.5px; font-weight: 700; }
+  .sheet h2 { font-size: clamp(20px, 5.6vw, 24px); text-wrap: balance; }
+  .poll-q { margin-top: 6px; font-size: 17px; line-height: 1.5; text-wrap: pretty; }
+  .sheet .help { margin-top: 6px; }
+  .opts { display: grid; gap: 9px; margin-top: 16px; }
+  .poll-opt { display: grid; grid-template-columns: 34px 1fr; align-items: center; gap: 14px; width: 100%; min-height: 56px; padding: 11px 14px; border: 1px solid var(--gray); background: none; font-size: 16.5px; line-height: 1.42; text-align: left; }
+  .k { display: block; width: 34px; height: 26px; border: 1px solid var(--navy); color: var(--navy); font-size: 15px; font-weight: 700; line-height: 24px; text-align: center; }
+  .poll-opt.picked { border-color: var(--btn); box-shadow: inset 0 0 0 2px var(--btn); }
+  .poll-opt.picked .k { border-color: var(--btn); background: var(--btn); color: #FFFFFF; }
+  .say { margin-top: 14px; }
+  .say b { color: var(--teal-t); }
+  .errline { margin-top: 12px; color: var(--red); font-weight: 700; }
+
+  /* 결과 */
+  .res { margin-top: 20px; }
+  .res h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 10px; padding-bottom: 7px; border-bottom: 1px solid var(--edge); color: var(--navy); font-size: 16px; }
+  .res h3 small { color: var(--gray); font-size: 14px; font-weight: 400; }
+  .rrow { display: grid; grid-template-columns: 34px 1fr 46px; gap: 4px 12px; align-items: start; }
+  .rrow + .rrow { margin-top: 13px; }
+  .rrow p { grid-column: 2 / 4; line-height: 1.42; }
+  .rrow .k { grid-row: 1 / 3; }
+  .tags { display: inline-block; margin-left: 2px; white-space: nowrap; }
+  .tag { margin-right: 8px; color: var(--teal-t); font-size: 14px; font-weight: 700; white-space: nowrap; }
+  .tag.me { color: var(--gray); }
+  .track { height: 13px; margin-top: 5px; background: var(--soft); }
+  .track i { display: block; height: 100%; background: var(--s3); transition: width .5s; }
+  .rrow .pct { color: var(--navy); text-align: right; }
+  .rrow.ok .track i { background: var(--btn); } .rrow.ok .k { border-color: var(--btn); background: var(--btn); color: #FFFFFF; } .rrow.ok p { font-weight: 700; }
+  .rrow.any .track i { background: var(--s2); }
+  .grow + .grow { margin-top: 12px; }
+  .grow p { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; }
+  .grow small { color: var(--gray); font-size: 14px; }
+  .seg { display: flex; gap: 2px; margin-top: 4px; }
+  .seg i { flex: 1 1 0; min-width: 0; height: 28px; overflow: hidden; background: var(--s4); color: var(--on-light); font-size: 13.5px; font-style: normal; font-weight: 700; line-height: 28px; text-align: center; white-space: nowrap; }
+  .seg .ok { background: var(--btn); color: #FFFFFF; }
+  .seg .s1 { background: var(--s1); color: var(--on-dark); } .seg .s2 { background: var(--s2); color: #FFFFFF; } .seg .s3 { background: var(--s3); }
+  .seg .none { background: none; border: 1px solid var(--edge); color: var(--gray); font-weight: 400; line-height: 26px; }
+
+  /* 근거 자료 */
+  .reveal-note .lead { color: var(--navy); font-size: 17px; font-weight: 700; text-wrap: pretty; }
+  .evi { margin-top: 14px; }
+  .evi .cap { margin-bottom: 8px; color: var(--gray); font-size: 14px; line-height: 1.45; text-wrap: pretty; }
+  .er { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; font-size: 15px; }
+  .er + .er { margin-top: 9px; }
+  .er b { color: var(--navy); } .er.hi b { color: var(--red); }
+  .eb { position: relative; flex: 0 0 100%; height: 15px; margin-top: 2px; }
+  .eb i { position: absolute; top: 0; bottom: 0; background: var(--s3); } .er.hi .eb i { background: var(--red); }
+  .eb.dv::after { content: ""; position: absolute; top: -3px; bottom: -3px; left: var(--z); width: 1px; background: var(--gray); }
+  .flow { display: grid; grid-template-columns: 1fr 62px 1fr; align-items: center; margin-top: 14px; font-size: 15px; text-align: center; }
+  .flow div { padding: 14px 6px; border: 1px solid var(--navy); color: var(--navy); }
+  .flow div b { display: block; } .flow .out { border-color: var(--red); color: var(--red); }
+  .flow span { position: relative; padding-bottom: 14px; color: var(--gray); font-size: 13px; }
+  .flow span::after { content: ""; position: absolute; left: 6px; right: 11px; bottom: 6px; height: 2px; background: var(--red); }
+  .flow span::before { content: ""; position: absolute; right: 7px; bottom: 2px; border: solid transparent; border-width: 5px 0 5px 9px; border-left-color: var(--red); }
+  .reveal-note p.n { margin-top: 12px; font-size: 15.5px; text-wrap: pretty; }
+  .src { margin-top: 10px; color: var(--gray); font-size: 12.5px; line-height: 1.45; }
+
+  /* 설문 */
+  .sq { margin-top: 20px; } .sq h3 { margin-bottom: 8px; color: var(--navy); font-size: 16px; }
+  .picks { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .picks.w button { min-height: 54px; font-size: 14.5px; line-height: 1.3; }
+  .picks button { min-height: 46px; padding: 4px 2px; border: 1px solid var(--gray); background: none; font-size: 15px; }
+  .picks .on { border-color: var(--btn); background: var(--btn); color: #FFFFFF; font-weight: 700; }
+  .ends { display: flex; justify-content: space-between; margin-top: 4px; color: var(--gray); font-size: 13.5px; }
+
+  /* 발표자 화면 */
+  .admin-panel { max-width: 1180px; }
+  .tabs { display: flex; border-bottom: 1px solid var(--edge); }
+  .tab { min-height: 46px; margin-bottom: -1px; padding: 6px 18px; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--gray); font-size: 16px; }
+  .tab.on { border-bottom-color: var(--teal); color: var(--navy); font-weight: 700; }
+  .stats { display: flex; flex-wrap: wrap; gap: 4px 30px; padding: 14px 0; border-bottom: 1px solid var(--edge); }
+  .stat { display: flex; align-items: baseline; gap: 8px; } .stat .v { color: var(--navy); font-size: 22px; font-weight: 700; } .stat .l { color: var(--gray); font-size: 14px; }
+  .ops { display: grid; gap: 28px; margin-top: 18px; }
+  .adm-poll { display: grid; gap: 8px; padding: 13px 0; border-top: 1px solid var(--edge); }
+  .adm-poll:last-child { border-bottom: 1px solid var(--edge); }
+  .adm-poll h3 { color: var(--navy); font-size: 17px; line-height: 1.4; } .adm-poll .st { color: var(--gray); font-size: 14.5px; }
+  .adm-poll.is-open { padding: 13px 14px; border: 2px solid var(--btn); } .adm-poll.is-open + .adm-poll { border-top: 0; }
+  .acts { display: flex; flex-wrap: wrap; gap: 8px; }
+  .side section + section { margin-top: 24px; } .side h2 { margin-bottom: 8px; font-size: 17px; } .side .g { margin-bottom: 10px; }
+  .more summary { min-height: 40px; color: var(--gray); font-size: 14.5px; line-height: 40px; cursor: pointer; }
+  .late { color: var(--red); font-weight: 700; }
+
+  @media (min-width: 520px) {
+    .overlay:not(.big) { display: grid; place-items: center; padding: 24px; }
+    .overlay:not(.big) .sheet { width: 100%; max-width: 560px; height: auto; max-height: calc(100vh - 48px); padding: 0 28px 28px; }
+    .overlay:not(.big) .sh-top { margin: 0 -28px; padding: 14px 28px 8px; }
   }
-
-  .qcomp-foot {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    margin-top: 9px;
-  }
-
-  .cnt {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--ink-3);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .cnt.near { color: var(--amber); font-weight: 700; }
-
-  .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 9px 16px;
-    border-radius: 11px;
-    border: 1px solid transparent;
-    background: var(--btn-bg);
-    color: var(--btn-fg);
-    font-size: 13.5px;
-    font-weight: 800;
-    cursor: pointer;
-    transition: opacity 0.15s ease, transform 0.1s ease;
-  }
-
-  .btn:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-  }
-
-  .btn.sec {
-    background: var(--sheet-card);
-    color: var(--ink);
-    border-color: var(--line);
-  }
-
-  .btn.teal { background: var(--teal); color: #FFFFFF; }
-  .btn.amber { background: var(--amber); color: #FFFFFF; }
-  .btn.danger { background: var(--danger); color: #FFFFFF; }
-  .btn.sm { padding: 6px 11px; font-size: 12px; border-radius: 9px; }
-
-  .qhead {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 8px;
-    padding: 2px 2px 4px;
-    font-size: 13px;
-    font-weight: 800;
-    color: var(--ink-2);
-  }
-
-  .qhead-counts {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--ink-3);
-    font-weight: 700;
-  }
-
-  .qlist {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .qcard {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 13px 14px;
-    box-shadow: 0 4px 12px rgba(12, 50, 89, 0.04);
-  }
-
-  .qcard-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 7px;
-  }
-
-  .qbadges {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 5px;
-  }
-
-  .badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 2px 8px;
-    border-radius: 999px;
-    font-size: 11px;
-    font-weight: 800;
-  }
-
-  .badge.g { color: #FFFFFF; }
-  .badge.pre { background: var(--info-bg); color: var(--info-fg); }
-  .badge.live { background: var(--good-bg); color: var(--good-fg); }
-  .badge.mine { background: var(--warn-bg); color: var(--warn-fg); border: 1px solid var(--warn-line); }
-  .badge.edited { background: var(--line-2); color: var(--ink-2); }
-  .badge.done { background: var(--good-bg); color: var(--good-fg); }
-
-  .qtime {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--ink-3);
-  }
-
-  .qtxt {
-    font-size: 14.5px;
-    color: var(--ink);
-    line-height: 1.55;
-    white-space: pre-wrap;
-  }
-
-  .qacts {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 9px;
-  }
-
-  .ans {
-    margin-top: 10px;
-    padding: 10px 12px;
-    border-radius: 11px;
-    background: var(--picked);
-    border-left: 3.5px solid var(--accent);
-    font-size: 13.5px;
-  }
-
-  .ans-lbl {
-    font-size: 11.5px;
-    font-weight: 800;
-    color: var(--accent);
-    margin-bottom: 3px;
-  }
-
-  .empty {
-    text-align: center;
-    padding: 28px 16px;
-    border: 1.5px dashed var(--line);
-    border-radius: 14px;
-    color: var(--ink-3);
-    font-size: 13.5px;
-  }
-
-  /* Overlay & Sheet Modal (Mobile Bottom-Sheet vs Projector Centered) */
-  .overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 50;
-    background: rgba(6, 18, 34, 0.62);
-    backdrop-filter: blur(4px);
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    padding: 0;
-  }
-
-  .overlay[hidden] { display: none; }
-
-  .sheet {
-    width: 100%;
-    max-width: 520px;
-    max-height: 92dvh;
-    overflow-y: auto;
-    background: var(--sheet-bg);
-    color: var(--ink);
-    border-radius: 20px 20px 0 0;
-    padding: 12px 18px calc(22px + env(safe-area-inset-bottom, 0px));
-    box-shadow: 0 -10px 36px rgba(0, 0, 0, 0.35);
-  }
-
-  .grip {
-    width: 44px;
-    height: 5px;
-    border-radius: 999px;
-    background: var(--line);
-    margin: 0 auto 12px;
-  }
-
-  .sheet-hdr {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 8px;
-  }
-
-  .sheet h3 {
-    margin: 0;
-    font-size: 18.5px;
-    font-weight: 800;
-    line-height: 1.35;
-    color: var(--ink);
-  }
-
-  .close-x {
-    width: 34px;
-    height: 34px;
-    border-radius: 10px;
-    border: 1px solid var(--line);
-    background: var(--sheet-card);
-    color: var(--ink);
-    font-size: 18px;
-    font-weight: 700;
-    cursor: pointer;
-    flex: 0 0 auto;
-  }
-
-  .poll-q { margin-top:6px; font-size:13.5px; line-height:1.5; color:var(--ink-2); white-space:pre-line; }
-  .poll-q b { display:block; font-size:12px; color:var(--teal, #0F7B7B); margin-bottom:2px; }
-  .poll-submeta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 10px;
-    font-size: 12px;
-    color: var(--ink-2);
-  }
-
-  .poll-svg {
-    margin: 10px 0 12px;
-    padding: 10px;
-    border-radius: 13px;
-    background: var(--sheet-card);
-    border: 1px solid var(--line-2);
-  }
-
-  .poll-svg svg {
-    display: block;
-    width: 100%;
-    height: auto;
-    max-height: 170px;
-  }
-
-  .poll-svg svg text { font-family: var(--font-sans); }
-
-  .opts {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    margin: 12px 0;
-  }
-
-  .opt {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    width: 100%;
-    padding: 12px 13px;
-    border-radius: 12px;
-    border: 1.5px solid var(--line);
-    background: var(--sheet-card);
-    color: var(--ink);
-    font-size: 14px;
-    font-weight: 700;
-    text-align: left;
-    cursor: pointer;
-    transition: border-color 0.15s ease, background 0.15s ease;
-  }
-
-  .opt:hover:not(:disabled) {
-    border-color: var(--accent);
-  }
-
-  .opt.picked {
-    border-color: var(--accent);
-    background: var(--picked);
-  }
-
-  .opt .k {
-    width: 24px;
-    height: 24px;
-    border-radius: 7px;
-    display: grid;
-    place-items: center;
-    background: var(--line-2);
-    color: var(--ink);
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    font-weight: 800;
-    flex: 0 0 auto;
-  }
-
-  .opt.picked .k {
-    background: var(--accent);
-    color: #FFFFFF;
-  }
-
-  /* Results Section */
-  .res-sec {
-    margin-top: 14px;
-    padding-top: 14px;
-    border-top: 1px solid var(--line-2);
-  }
-
-  .res-ttl {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: var(--ink-2);
-    margin: 0 0 9px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-  }
-
-  .gcards {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 8px;
-    margin-bottom: 14px;
-  }
-
-  .gcard {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    padding: 11px 13px;
-    border-radius: 12px;
-    background: var(--sheet-card);
-    border: 1px solid var(--line-2);
-  }
-
-  .gcard .ga {
-    font-family: var(--font-mono);
-    font-size: 19px;
-    font-weight: 800;
-    color: var(--accent);
-    min-width: 58px;
-  }
-
-  .gcard .gp {
-    flex: 1 1 auto;
-    min-width: 0;
-  }
-
-  .gcard .gn {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: var(--ink);
-  }
-
-  .gcard .gt {
-    font-size: 12px;
-    color: var(--ink-2);
-    margin-top: 2px;
-  }
-
-  .rrows {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    margin-bottom: 12px;
-  }
-
-  .rrow-top {
-    display: flex;
-    justify-content: space-between;
-    gap: 8px;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-
-  .rrow-top .ans-tag {
-    display: inline-block;
-    margin-left: 6px;
-    padding: 1px 6px;
-    border-radius: 6px;
-    background: var(--good-bg);
-    color: var(--good-fg);
-    font-size: 11px;
-    font-weight: 800;
-  }
-
-  .track {
-    height: 11px;
-    border-radius: 999px;
-    background: var(--track);
-    overflow: hidden;
-  }
-
-  .fill {
-    height: 100%;
-    border-radius: 999px;
-    transition: width 0.35s ease;
-  }
-
-  .reveal-note {
-    padding: 12px 14px;
-    border-radius: 12px;
-    background: var(--warn-bg);
-    border: 1px solid var(--warn-line);
-    color: var(--warn-fg);
-    font-size: 13px;
-    line-height: 1.55;
-  }
-
-  .reveal-note.done {
-    background: var(--good-bg);
-    border-color: color-mix(in srgb, var(--teal) 45%, transparent);
-    color: var(--ink);
-  }
-
-  .rdata-pills {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-top: 8px;
-  }
-
-  .rdata-pill {
-    padding: 3px 9px;
-    border-radius: 999px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    font-weight: 700;
-    color: var(--ink);
-  }
-
-  .hint-line {
-    margin-top: 8px;
-    padding-top: 8px;
-    border-top: 1px dashed var(--line);
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--accent);
-  }
-
-  /* Projector / Desktop >= 900px */
   @media (min-width: 900px) {
-    body { font-size: 18px; }
-    .app { max-width: 760px; }
-    .overlay {
-      align-items: center;
-      padding: 28px;
-    }
-    .sheet {
-      max-width: 820px;
-      max-height: 88dvh;
-      border-radius: 20px;
-      padding: 24px 28px 26px;
-    }
-    .sheet .grip { display: none; }
-    .sheet h3 { font-size: 27px; }
-    .opt { font-size: 16.5px; padding: 14px 16px; }
-    .gcards {
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-    }
-    .gcard {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: baseline;
-    }
-    .gcard .ga {
-      font-size: 26px;
-      min-width: 74px;
-    }
-    .gcard .gp {
-      font-size: 22px;
-    }
-    .gcard .gn { font-size: 15.5px; }
-    .gcard .gt { font-size: 13.5px; }
+    .board { display: grid; grid-template-columns: 5fr 6fr; gap: 0 48px; max-width: 1080px; }
+    .board .top { grid-column: 1 / 3; } .board .left + .blk { margin-top: 0; } .board .left > .blk + .blk { margin-top: 30px; }
+    .board + .foot { max-width: 1080px; }
+    .ops { grid-template-columns: 1fr 330px; gap: 48px; }
+    .adm-poll { grid-template-columns: 1fr auto; align-items: center; }
+    .adm-poll h3, .adm-poll .st { grid-column: 1; } .adm-poll .acts { grid-column: 2; grid-row: 1 / 3; justify-content: flex-end; }
   }
 
-  /* Admin Panel */
-  .tabs {
-    display: flex;
-    gap: 8px;
-  }
-
-  .tab {
-    flex: 1 1 0;
-    padding: 10px;
-    border-radius: 12px;
-    border: 1.5px solid var(--line);
-    background: var(--surface);
-    color: var(--ink-2);
-    font-size: 13.5px;
-    font-weight: 800;
-    cursor: pointer;
-  }
-
-  .tab.on {
-    background: var(--btn-bg);
-    color: var(--btn-fg);
-    border-color: var(--btn-bg);
-  }
-
-  .stats {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 9px;
-  }
-
-  @media (min-width: 640px) {
-    .stats { grid-template-columns: repeat(4, 1fr); }
-  }
-
-  .stat {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 13px;
-    padding: 12px;
-    text-align: center;
-  }
-
-  .stat .v {
-    font-family: var(--font-mono);
-    font-size: 22px;
-    font-weight: 800;
-    color: var(--accent);
-    line-height: 1.15;
-  }
-
-  .stat .l {
-    font-size: 11.5px;
-    color: var(--ink-3);
-    font-weight: 700;
-    margin-top: 4px;
-  }
-
-  .adm-poll {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 13px 14px;
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-  }
-
-  .adm-poll-acts {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-  }
-
-  .dz {
-    border: 1.5px solid color-mix(in srgb, var(--danger) 45%, transparent);
-    border-radius: 14px;
-    padding: 12px 14px;
-    background: color-mix(in srgb, var(--live-bg) 35%, var(--surface));
-  }
-
-  .dz summary {
-    cursor: pointer;
-    font-weight: 800;
-    color: var(--danger);
-    font-size: 13.5px;
-  }
-
-  .stars {
-    display: flex;
-    gap: 8px;
-    margin: 8px 0 12px;
-  }
-
-  .star-btn {
-    flex: 1 1 0;
-    padding: 10px 6px;
-    border-radius: 11px;
-    border: 1.5px solid var(--line);
-    background: var(--sheet-card);
-    color: var(--ink);
-    font-size: 14px;
-    font-weight: 800;
-    cursor: pointer;
-  }
-
-  .star-btn.on {
-    border-color: var(--amber);
-    background: var(--warn-bg);
-    color: var(--warn-fg);
-  }
-
-  .help-picks {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin: 8px 0 12px;
-  }
-
-  .help-btn {
-    flex: 1 1 0;
-    padding: 9px 10px;
-    border-radius: 10px;
-    border: 1.5px solid var(--line);
-    background: var(--sheet-card);
-    color: var(--ink);
-    font-size: 13px;
-    font-weight: 800;
-    cursor: pointer;
-  }
-
-  .help-btn.on {
-    border-color: var(--teal);
-    background: var(--good-bg);
-    color: var(--good-fg);
-  }
+  /* 발표자가 띄우는 큰 화면. 강의실 뒤에서도 읽히는 크기 */
+  .big .sheet { display: flex; flex-direction: column; padding: 0 max(20px, 4.4vw) 3vh; font-size: clamp(16px, 1.55vw, 34px); }
+  .big .sh-top { margin: 0; padding: 2vh 0 1.4vh; }
+  .big .sh-top .acts { flex-wrap: nowrap; }
+  .big .poll-submeta { font-size: 1em; } .big .btn, .big .close-x { min-height: 2.5em; padding: .3em 1em; font-size: .8em; }
+  .big .sheet h2 { font-size: 1.62em; } .big .poll-q { font-size: 1.14em; } .big .help { font-size: .8em; }
+  .big .cols { flex: 1; display: grid; gap: 3vh 4.4vw; align-content: center; padding-top: 2vh; }
+  .big .opts { gap: 1.8vh; margin: 0; align-content: center; }
+  .big .poll-opt { min-height: 3.1em; padding: .5em .8em; border-color: var(--edge); font-size: 1.12em; grid-template-columns: 2.1em 1fr; gap: .9em; }
+  .big .k { width: 2.1em; height: 1.65em; font-size: .92em; line-height: 1.55em; }
+  .big .cntbox { text-align: center; } .big .cntbox .qr { width: min(100%, 13em); margin: 0 auto; background: #FFFFFF; } .big .cntbox .qr svg { width: 100%; height: auto; }
+  .big .cntbox strong { display: block; color: var(--navy); font-size: 3em; line-height: 1.15; } .big .cntbox .u { color: var(--gray); font-size: .84em; line-height: 1.5; }
+  .big .cntbox .per { display: grid; grid-template-columns: auto auto; justify-content: center; gap: 0 1.6em; margin-top: .3em; text-align: left; } .big .cntbox .per b { color: var(--navy); }
+  .big .res { margin: 0; } .big .res h3 { font-size: .92em; } .big .res h3 small { font-size: .84em; }
+  .big .rrow { grid-template-columns: 2.1em 1fr 3.2em; gap: .2em .9em; } .big .rrow + .rrow { margin-top: 1.9vh; } .big .track { height: .95em; margin-top: .3em; } .big .tag { font-size: .84em; }
+  .big .rrow .pct { font-size: 1.1em; }
+  .big .grow p { font-size: .94em; } .big .grow small { font-size: .84em; } .big .grow + .grow { margin-top: 2vh; } .big .seg i { height: 2.05em; font-size: .84em; line-height: 2.05em; } .big .seg .none { line-height: 1.95em; }
+  .big .lead { margin-top: 2.4vh; padding-top: 1.8vh; border-top: 1px solid var(--edge); color: var(--navy); font-size: 1.1em; font-weight: 700; }
+  @media (min-width: 900px) { .big .cols { grid-template-columns: 7fr 4fr; align-items: center; } .big .cols.done { grid-template-columns: 1fr 1fr; align-items: start; align-content: center; } }
+  @media (prefers-reduced-motion: reduce) { .track i { transition: none; } }
 </style>
 </head>
 <body>
 <div class="app" id="app"></div>
 <div class="overlay" id="overlay" hidden></div>
-
+<noscript>자바스크립트를 켜야 투표와 질문을 할 수 있습니다.</noscript>
 <script>
 const CONFIG = {
-  EVENT_TITLE: 'AI에게 맡길 것, 내가 할 것',
-  EVENT_SUB: '동명대학교 전기제어학부 자율운항시스템전공 조교수 · ACPS Lab · 양방향 특강',
-  EVENT_START: Date.parse('2026-12-02T09:00:00+09:00'),
+  TITLE: 'AI에게 맡길 것, 내가 할 것',
+  WHO: '박성주',
+  ORG: '동명대학교 전기제어학부 자율운항시스템전공 조교수',
   DEMO_URL: './demo.html',
-  LIVE_URL: './live.html',
-  // Firebase RTDB(싱가포르). 아래 DB_AUTO_HOSTS 배포 도메인에서만 자동 연결 → 청중 QR(live.html?poll=N)만으로 실시간 동기화.
-  // localhost·file:// (리허설·E2E)에서는 로컬 리허설 모드 유지, 필요 시 ?db=<URL> 로 명시 연결. ?mode=local 은 항상 로컬 강제.
+  // 아래 주소에 올린 페이지에서만 저장소에 자동으로 연결됨. 내 컴퓨터에서 열거나 ?mode=local 을 붙이면 연습 모드(이 브라우저 안에만 저장)
   DB_URL: 'https://acps-grad-live-default-rtdb.asia-southeast1.firebasedatabase.app',
   DB_AUTO_HOSTS: ['lodeangle.github.io'],
-  BUILD: '2026-12-02-acps1',
 };
 
 const AFFS = [
-  { id: 'ms',  name: '석사과정',       short: '석사',     desc: '석사 학위과정 · 연구/취업 실전', color: 'var(--o1)', hex: '#0F4C81' },
-  { id: 'phd', name: '박사·통합과정',  short: '박사·통합', desc: '박사/석·박사 통합 · 심화 연구/디펜스', color: 'var(--o2)', hex: '#0D9488' },
-  { id: 'ug',  name: '학부연구생',     short: '학부연구', desc: '연구실 참여 학부생 · 진학/프로젝트', color: 'var(--o3)', hex: '#D97706' },
-  { id: 'res', name: '연구원·교원',    short: '연구원·교원', desc: '박사후연구원 · 전임/연구교원 · 멘토', color: 'var(--o4)', hex: '#6D28D9' },
+  { id: 'ms', name: '석사과정' },
+  { id: 'phd', name: '박사·통합과정' },
+  { id: 'ug', name: '학부연구생' },
+  { id: 'res', name: '연구원·교원' },
 ];
+const KEYS = ['A', 'B', 'C', 'D'];
+const SMALL = 3; // 응답이 이보다 적은 그룹은 누가 골랐는지 드러날 수 있어 결과에 표시하지 않음
 
-const OPT_COLORS = ['var(--o1)', 'var(--o2)', 'var(--o3)', 'var(--o4)'];
-
-// Exact 1:1 parity with acps_build/content_spec.json § polls[0..5]
+/* 투표 문항. 제목, 질문, 보기는 발표자료와 같은 문장. 바꿀 때는 발표자료와 함께 바꿈
+   ans 정답(없으면 null), lead 결과 첫 줄, ev 근거 도표, note 덧붙이는 말, src 출처, sim 연습용 응답의 그룹별 비율 */
 const POLLS = [
   {
-    id: 'poll_1',
-    num: 1,
-    page: 3,
-    slide_title: "투표 1. AI를 쓰는 방식",
-    timing: '00:02',
-    session: "시작",
-    part: '시작',
-    slide_ref: "3쪽",
-    slide_topic: "나는 AI를 어떻게 쓰고 있나",
-    question: "AI를 주로 어떻게 쓰고 있나요?",
-    options: [
-      { key: 'A', text: "코드·글 초안을 AI가 대신 씀" },
-      { key: 'B', text: "오류 찾기·자료 요약에 도움받음" },
-      { key: 'C', text: "내가 먼저 풀고 AI로 확인함" },
-      { key: 'D', text: "거의 쓰지 않음" },
-    ],
-    correct_option: null,
-    predicted_misconception: "다수 연구생이 '초안 작성/디버깅 보조(A·B)'에 머물며 AI 사용 빈도를 'AI 활용 역량'으로 착각함.",
-    reveal_data: {
-      OECD_DE_Student: '94%',
-      OECD_FR_Student: '82%',
-      KR_20s_use: '92.6%',
-      KRIVET_KR_search: '91.7%',
-      KEDI_KR_ai_training: '37.7%',
-      KEDI_KR_explore: '8.1%',
-    },
-    reveal_note: "정답 없음. 해외와 비교: 생성형 AI 사용 비율은 독일 대학생 94%·프랑스 82%(OECD 2026), 한국 20대 92.6%(과기정통부 2025). 한국 대학생은 91.7%가 과제 자료 검색, 77.8%가 글쓰기 과제에 AI를 써 봤고(KRIVET 2025), 대학원생은 아이디어 구상·문헌 정리·논문 교정·코딩 순으로 씀(성균관대 2024). 하지만 학교에서 AI 교육·지원을 받은 대학생은 37.7%, 더 깊이 탐구하는 데 쓰는 학생은 8.1%(KEDI 2026). 많이 쓰는 것과 잘 쓰는 것은 다름 — A·B가 많은 그룹은 3부에서 그 결과를 숫자로 확인.",
-    group_insight: '학부·초기 석사는 A/B 비율이 높고, 연차가 높거나 교원/연구원은 C(교차검증) 또는 D 비율이 높게 나타나는 경향 확인.',
-    group_insight_hint: "내가 고른 방식이 A/B라면 오늘 3부의 '인지 부채' 데이터를 주목하세요",
-    svg_hint: '2축 스펙트럼 SVG: 좌측 AI 주도(Offloading) ↔ 우측 연구자 주도(Brain-First) 저울 게이지',
-    simWeights: { ms: [4, 5, 2, 1], phd: [2, 4, 5, 1], ug: [5, 4, 1, 2], res: [1, 3, 6, 2] },
+    id: 'poll_1', num: 1, page: 3, title: 'AI를 쓰는 방식',
+    q: 'AI를 주로 어떻게 쓰고 있나요?', help: [],
+    opts: ['코드나 글 초안을 AI가 대신 씀', '오류 찾기, 자료 요약에 도움받음', '내가 먼저 풀고 AI로 확인함', '거의 쓰지 않음'],
+    ans: null, lead: '정답 없음. 그룹마다 AI를 쓰는 방식이 얼마나 다른지 보는 투표',
+    ev: [], note: '이 방식이 실력에 주는 영향은 3부에서 실험 결과로 봅니다.', src: '',
+    sim: { ms: [4, 5, 2, 1], phd: [2, 4, 5, 1], ug: [5, 4, 1, 2], res: [1, 3, 6, 2] },
   },
   {
-    id: 'poll_2',
-    num: 2,
-    page: 15,
-    slide_title: "투표 2. 줄어든 청년 일자리와 AI",
-    timing: '00:22',
-    session: "2부",
-    part: '2부',
-    slide_ref: "15쪽",
-    slide_topic: "한국은행·세계경제포럼(WEF) 2026 일자리 자료",
-    question: "최근 4년간 청년(15~29세) 일자리가 28.5만 개 줄었습니다.\n이 가운데 AI 영향이 큰 업종에서 줄어든 일자리는 몇 %일까요?",
-    options: [
-      { key: 'A', text: "약 40% (10개 중 4개)" },
-      { key: 'B', text: "약 65% (10개 중 6~7개)" },
-      { key: 'C', text: "약 94% (거의 전부)" },
-      { key: 'D', text: "약 25% (4개 중 1개)" },
-    ],
-    correct_option: 'C',
-    predicted_misconception: '이공계·SW 분야는 안전하거나 절반 이하(A·B)일 것이라는 낙관적 편향.',
-    reveal_data: {
-      BOK_Youth_AI_Share: '94.0%',
-      WEF_EastAsia: '75%',
-      Age_50s_Change: '+23.0만',
-    },
-    reveal_note: "정답 C: BOK('26.08) 청년 -28.5만 개 중 94.0%(26.8만)가 AI 고노출 업종 집중(정보서비스 -31.4%, 출판업 -27.4%, 컴퓨터 프로그래밍 -16.6%) 반면 50대는 +23.0만 증가. WEF('26) 동아시아 청년 노출 75%(글로벌 37%의 2배 이상).",
-    group_insight: '취업을 앞둔 석사·학부생일수록 체감 불안은 크지만 실제 94%·75% 수치에는 놀라는 경향.',
-    group_insight_hint: "매뉴얼 기반 초급 업무가 사라지고 경험·맥락 기반 시니어 업무(+23만)만 남는 '신입 불리·경력자 유리 현상'의 증거입니다.",
-    svg_hint: '한국은행 청년(-28.5만) vs 50대(+23.0만) 양방향 화살표 + 동아시아 75% vs 글로벌 37% 비교 SVG',
-    simWeights: { ms: [3, 5, 3, 1], phd: [2, 4, 4, 1], ug: [4, 4, 2, 2], res: [1, 3, 6, 1] },
+    id: 'poll_2', num: 2, page: 15, title: '줄어든 청년 일자리와 AI',
+    q: '최근 4년 사이 청년(15~29세) 일자리가 28.5만 개 줄었습니다. 이 가운데 AI 영향이 큰 업종의 비율은 몇 %일까요?',
+    help: ['AI 영향이 큰 업종은 한국은행이 나눈 네 등급 가운데 AI가 할 수 있는 일이 많은 위 두 등급'],
+    opts: ['약 40% (10개 중 4개)', '약 65% (10개 중 6~7개)', '약 94% (거의 전부)', '약 25% (4개 중 1개)'],
+    ans: 'C', lead: '줄어든 28.5만 개 가운데 26.8만 개, 94%가 AI 영향이 큰 업종',
+    ev: [{ cap: 'AI 영향이 큰 업종에서 늘거나 줄어든 일자리 (2022년 6월과 2026년 6월 비교)', rows: [['15~29세', -26.8, '26.8만 개 감소', 1], ['50대', 17.3, '17.3만 개 증가']] }],
+    note: '업종이 줄었다기보다 청년을 덜 뽑은 것에 가깝습니다. 한국은행은 AI만의 효과로 보지 않고, 크게 늘렸던 채용이 줄고 기업이 경력직을 먼저 뽑은 것도 원인으로 봅니다.',
+    src: '한국은행, BOK 이슈노트 제2026-19호 (2026.8.18)',
+    sim: { ms: [3, 5, 3, 1], phd: [2, 4, 4, 1], ug: [4, 4, 2, 2], res: [1, 3, 6, 1] },
   },
   {
-    id: 'poll_3',
-    num: 3,
-    page: 18,
-    slide_title: "투표 3. 신입 채용의 평가 기준",
-    timing: '00:28',
-    session: "2부",
-    part: '2부',
-    slide_ref: "18쪽",
-    slide_topic: "경총·한국바른채용인증원 2026 채용 조사",
-    question: "기업 500곳에 물었습니다.\n신입을 뽑을 때 가장 중요하게 보는 것 1위는 무엇일까요?",
-    options: [
-      { key: 'A', text: "학력 (출신 학교)" },
-      { key: 'B', text: "자격증" },
-      { key: 'C', text: "직무와 관련된 일을 해 본 경험" },
-      { key: 'D', text: "인성 · 리더십 (소프트 스킬)" },
-    ],
-    correct_option: 'C',
-    predicted_misconception: "학력 · 자격증(A·B)을 1순위로 오해하는 경향.",
-    reveal_data: {
-      Rolling_Hiring: '89.8%',
-      Work_Experience: '67.6%',
-      Education: '5.8%',
-      AI_Authenticity: '41%',
-    },
-    reveal_note: "정답 C: 수시채용 89.8%, 최우선 평가요소 직무 관련 업무경험 67.6%(학력 5.8%, 자격증 3.8%에 불과). 한국바른채용인증원(KRRC '26): 조직적합성 67%, 질적 채용 전환 63%, 실무 AI 리터러시 46%, AI 과장·표절 검증 41%.",
-    group_insight: '학부/석사 초기는 A/B 오답률이 높은 경향.',
-    group_insight_hint: "HD현대의 온라인 'AI활용역량검사'처럼 AI를 잘 쓰는 만큼 '직접 검증 가능한 직무경험'이 핵심입니다.",
-    svg_hint: '역피라미드 SVG: 학력(5.8%)·자격증(3.8%) 하단 vs 직무경험(67.6%)·AI 과장·표절 검증(41%) 최상단 강조',
-    simWeights: { ms: [4, 3, 4, 2], phd: [1, 1, 4, 5], ug: [4, 4, 2, 1], res: [1, 1, 6, 3] },
+    id: 'poll_3', num: 3, page: 18, title: '신입 채용의 평가 기준',
+    q: '기업 500곳에 물었습니다. 신입을 뽑을 때 가장 중요하게 보는 것은 무엇일까요?', help: [],
+    opts: ['학력 (출신 학교)', '자격증', '직무와 관련된 일을 해 본 경험', '인성, 리더십 (소프트 스킬)'],
+    ans: 'C', lead: '기업 500곳 가운데 67.6%가 직무 경험을 가장 중요하게 봄',
+    ev: [{ cap: '신입 채용에서 가장 중요한 평가 요소 (100인 이상 기업 500곳)', rows: [['직무와 관련된 업무 경험', 67.6, '67.6%', 1], ['소프트 스킬', 9.2, '9.2%'], ['학력', 5.8, '5.8%'], ['자격증', 3.8, '3.8%']] }],
+    note: '이 밖에 대외활동 7.0%, 함께 일할 팀과 맞는지 6.0%가 있습니다.',
+    src: '한국경영자총협회, 2026년 신규채용 실태조사 결과 (2026.3)',
+    sim: { ms: [4, 3, 4, 2], phd: [1, 1, 4, 5], ug: [4, 4, 2, 1], res: [1, 1, 6, 3] },
   },
   {
-    id: 'poll_4',
-    num: 4,
-    page: 26,
-    slide_title: "투표 4. AI로 공부한 뒤의 시험과 기억",
-    timing: '00:51',
-    session: "3부",
-    part: '3부',
-    slide_ref: "26쪽",
-    slide_topic: "미국 와튼스쿨·MIT 실험 결과",
-    question: "AI를 마음껏 쓰며 공부하면?\n① [와튼스쿨 실험] AI 없이 본 시험 성적은?\n② [MIT 실험] AI로만 글을 쓴 학생이 1시간 안에 자기 글을 인용한 비율은?",
-    options: [
-      { key: 'A', text: "① 15% 오름 / ② 75%" },
-      { key: 'B', text: "① 5% 조금 내림 / ② 50%" },
-      { key: 'C', text: "① 17% 내림 / ② 12%" },
-      { key: 'D', text: "① 변화 없음 / ② 89%" },
+    id: 'poll_4', num: 4, page: 26, title: 'AI로 공부한 뒤의 시험과 기억',
+    q: 'AI를 마음껏 쓰며 공부한 학생의 결과는?',
+    help: ['시험: AI 없이 본 성적, AI 없이 연습한 학생과 비교 (와튼스쿨)', '인용: 방금 쓴 자기 글을 1시간 안에 맞게 인용한 비율 (MIT)'],
+    opts: ['시험 15% 오름, 인용 75%', '시험 5% 조금 내림, 인용 50%', '시험 17% 내림, 인용 12%', '시험 변화 없음, 인용 89%'],
+    ans: 'C', lead: 'AI 없이 본 시험은 17% 낮고, 방금 쓴 자기 글을 맞게 인용한 비율은 12%',
+    ev: [
+      { cap: 'AI 없이 연습한 학생과 비교한 점수 (튀르키예 고교 수학, 약 1,000명)', rows: [['답을 바로 주는 AI로 연습할 때', 48, '48% 높음'], ['AI 없이 본 시험', -17, '17% 낮음', 1]] },
+      { cap: '방금 쓴 자기 글을 맞게 인용한 비율 (집단마다 18명)', rows: [['직접 쓴 학생', 89, '89%'], ['AI로만 쓴 학생', 12, '12%', 1]] },
     ],
-    correct_option: 'C',
-    predicted_misconception: '연습 때 잘 풀렸으니(+48%) 시험도 오르거나 최소 0%일 것(A·D)이라는 착각 — Performance ≠ Learning.',
-    reveal_data: {
-      Wharton_Practice: '+48%',
-      Wharton_Exam: '-17%',
-      MIT_LLM_Recall: '12%',
-      MIT_Brain_Recall: '89%',
-    },
-    reveal_note: '정답 C: Wharton RCT(Bastani et al. 2024): 연습은 +48% 올랐지만 AI 제거 시험에서 -17% 하락(AI 의존 효과). MIT Media Lab(Kosmyna et al. 2025, OECD p.24): LLM 그룹 1시간 안에 정확 인용 12% vs 검색/자력 89% (원논문 Session 1 인용 실패율 83.3% [15/18] vs 11.1% [2/18]).',
-    group_insight: '특히 평소에 AI로 논문·코드를 빠르게 작성하던 석·박사 그룹에서 A/B 예측 비율이 높게 나타나며 높은 각성 유발.',
-    group_insight_hint: "연습 성과(+48%)가 내 뇌의 학습으로 착각되는 순간 '인지 부채(Cognitive Debt)'가 쌓입니다.",
-    svg_hint: '뇌파(EEG) 연결선 대비 SVG: Brain-Only(89% 기억) 강한 연결 vs LLM-Only(12% 기억) 희미한 연결 + -17% 화살표',
-    simWeights: { ms: [3, 5, 3, 2], phd: [2, 5, 4, 2], ug: [3, 4, 2, 2], res: [1, 3, 5, 1] },
+    note: '답을 바로 주지 않고 힌트만 주는 AI로 연습한 학생은 시험 점수에 차이가 없었습니다.',
+    src: 'Bastani 외, Generative AI Can Harm Learning (2024) | Kosmyna 외, arXiv:2506.08872 (2025), 동료 평가 전 논문 | OECD Digital Education Outlook 2026',
+    sim: { ms: [3, 5, 3, 2], phd: [2, 5, 4, 2], ug: [3, 4, 2, 2], res: [1, 3, 5, 1] },
   },
   {
-    id: 'poll_5',
-    num: 5,
-    page: 28,
-    slide_title: "투표 5. 공부할 때 AI의 역할",
-    timing: '00:55',
-    session: "3부",
-    part: '3부',
-    slide_ref: "28쪽",
-    slide_topic: "하버드 실험 · 조작해 보는 학습",
-    question: "공부에 가장 도움이 되는 AI의 역할은?",
-    options: [
-      { key: 'A', text: "자료 10개를 한 번에 요약해 3줄 결론만 알려 주는 '요약 기계'" },
-      { key: 'B', text: "문제를 한 단계씩 안내하고 답은 바로 주지 않는 '안내하는 튜터'" },
-      { key: 'C', text: "코드를 처음부터 끝까지 대신 짜 주는 '자동 코딩 기계'" },
-      { key: 'D', text: "오탈자만 고쳐 주는 '맞춤법 검사기'" },
-    ],
-    correct_option: 'B',
-    predicted_misconception: "학생들이 시간을 아끼려고 A·C(요약 대행·코드 생성)를 '가장 효율적'이라고 선택하는 경향.",
-    reveal_data: {
-      하버드_AI_튜터_점수: '4.5 (중앙값)',
-      하버드_참여형_수업_점수: '3.5',
-      Wharton_Base_Exam: '-17%',
-    },
-    reveal_note: '정답 B: 하버드 물리 수업 실험(Kestin 외 2025, 학생 194명)에서 문제를 한 부분씩 안내하는 AI 튜터로 배운 학생의 시험 점수 중앙값이 4.5로, 참여형 수업 3.5보다 높았음(공부 시간 49분 vs 60분). 반면 A·C처럼 답을 통째로 받으면 AI 없이 본 시험 점수가 17% 낮아짐(와튼 연구). 체험 화면으로 값을 직접 바꿔 봐야 물리 감각이 생김.',
-    group_insight: '(예상) 교원·박사는 B를 많이 고르고, 학부/석사는 A·C의 단기 편의성에 끌리는 양상.',
-    group_insight_hint: "오늘 밤부터 '정답 짜줘' 대신 '한 단계씩 안내해 줘 + 슬라이더 HTML로 보여줘'로 바꿔 보기.",
-    svg_hint: '2×2 미니 SVG: 정답 제시형(위험) vs 안내하는 튜터 + 체험 화면(하버드 점수 3.5→4.5)',
-    simWeights: { ms: [4, 4, 3, 1], phd: [1, 6, 2, 1], ug: [4, 3, 4, 1], res: [0, 7, 1, 0] },
+    id: 'poll_5', num: 5, page: 28, title: '공부할 때 AI의 역할',
+    q: '공부에 가장 도움이 되는 AI의 역할은 무엇일까요?', help: [],
+    opts: ["자료 10개를 한 번에 요약해 3줄 결론만 알려 주는 '요약 기계'", "문제를 한 단계씩 안내하고 답은 바로 주지 않는 '안내하는 튜터'", "코드를 처음부터 끝까지 대신 짜 주는 '자동 코딩 기계'", "오탈자만 고쳐 주는 '맞춤법 검사기'"],
+    ans: 'B', lead: '한 단계씩 안내하는 AI 튜터로 배운 학생이 참여형 수업보다 높은 점수',
+    ev: [{ cap: '수업 전과 후의 시험 점수 (중앙값, 하버드 물리 수업 학생 194명)', max: 5, rows: [['배우기 전', 2.75, '2.75'], ['참여형 수업', 3.5, '3.5'], ['AI 튜터', 4.5, '4.5', 1]] }],
+    note: '참여형 수업은 교실에서 토론하고 문제를 푸는 수업입니다. 보기 A, C, D와 직접 견준 실험은 아닙니다.',
+    src: 'Kestin 외, Scientific Reports 15:17458 (2025)',
+    sim: { ms: [4, 4, 3, 1], phd: [1, 6, 2, 1], ug: [4, 3, 4, 1], res: [0, 7, 1, 0] },
   },
   {
-    id: 'poll_6',
-    num: 6,
-    page: 41,
-    slide_title: "투표 6. 마감 하루 전의 AI 사용",
-    timing: '01:17',
-    session: "5부",
-    part: '5부',
-    slide_ref: "41쪽",
-    slide_topic: "AI 사용 규칙",
-    question: "내일이 과제·논문 마감입니다. AI를 쓸 때 가장 위험한 행동은?",
-    options: [
-      { key: 'A', text: "공개된 논문 요약을 AI에게 맡기고, 원문 PDF로 다시 확인했다." },
-      { key: 'B', text: "기업과 함께하는 과제의 비공개 데이터·도면을 인터넷 AI에 붙여 넣고, 나온 그래프·결론을 확인 없이 냈다." },
-      { key: 'C', text: "내가 유도한 식의 부호 실수를 찾으려고 AI에게 틀릴 수 있는 경우를 물었다." },
-      { key: 'D', text: "사용한 AI 이름·버전과 질문 내용을 연구노트에 기록했다." },
-    ],
-    correct_option: 'B',
-    predicted_misconception: '바쁘면 산학 과제 데이터도 상용 챗봇에 올려 정리할 수 있다는 안일한 보안·재현성 인식.',
-    reveal_data: {
-      위험_1: '비공개 자료를 인터넷 AI에 입력',
-      위험_2: '확인 없이 결과 제출',
-      서울대_지침_2026: '결과 책임은 사용자 본인',
-    },
-    reveal_note: '정답 B: 기업과 함께하는 과제의 비공개 데이터·도면을 인터넷 AI에 넣으면 밖으로 나간 자료를 되돌릴 수 없고, 확인 없이 낸 결과의 책임은 본인이 짐(서울대 AI 가이드라인 2026.01: 결과물 책임은 사용자 본인). A·C·D는 바람직한 사용 예.',
-    group_insight: '산학 과제·국방/조선 데이터 보안에 익숙한 박사·연구원은 B를 정확히 짚지만, 학부·석사 초기는 유출 위험을 과소평가하는 경향.',
-    group_insight_hint: '방산·조선(한화·HD현대·LIG) 협업 연구실에서는 외부 클라우드 AI에 원천 데이터 입력 1회가 즉시 보안 사고로 직결됩니다.',
-    svg_hint: '방패(Security Shield) + 로그(Prompt Log) SVG: 기밀 데이터 차단 × 프롬프트 기록 보존',
-    simWeights: { ms: [2, 5, 2, 1], phd: [1, 7, 1, 1], ug: [3, 4, 2, 1], res: [0, 8, 1, 0] },
+    id: 'poll_6', num: 6, page: 41, title: '마감 하루 전의 AI 사용',
+    q: '내일이 과제나 논문 마감입니다. AI를 쓸 때 가장 위험한 행동은 무엇일까요?', help: [],
+    opts: ['공개된 논문 요약을 AI에게 맡기고, 원문 PDF로 다시 확인했다.', '기업과 함께하는 과제의 비공개 데이터나 도면을 인터넷 AI에 붙여 넣고, 나온 그래프와 결론을 확인 없이 냈다.', '내가 쓴 글과 계산에 틀린 곳이 있는지 AI에게 물었다.', '사용한 AI 이름, 버전과 질문 내용을 연구노트에 기록했다.'],
+    ans: 'B', lead: '회사 밖으로 나간 자료는 되돌릴 수 없음',
+    ev: [], flow: true,
+    note: '확인 없이 낸 결과의 책임은 쓴 사람에게 있습니다. 보기 A, C, D는 모두 바람직한 사용입니다.',
+    src: '서울대학교 AI 가이드라인 (2026.1)',
+    sim: { ms: [2, 5, 2, 1], phd: [1, 7, 1, 1], ug: [3, 4, 2, 1], res: [0, 8, 1, 0] },
   },
 ];
 
-// 9 Theme-Adaptive Inline SVG Diagrams (POLL_SVGS['poll_1'..'poll_9'])
-const POLL_SVGS = {
-  poll_1: `<svg viewBox="0 0 560 120" role="img" aria-label="AI 주도 대 연구자 주도 2축 스펙트럼">
-    <rect x="8" y="16" width="544" height="88" rx="12" fill="none" stroke="var(--line)"/>
-    <defs><linearGradient id="p1g" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#DC2626"/><stop offset="50%" stop-color="#D97706"/><stop offset="100%" stop-color="#0D9488"/></linearGradient></defs>
-    <rect x="44" y="54" width="472" height="14" rx="7" fill="url(#p1g)"/>
-    <circle cx="110" cy="61" r="9" fill="#FFFFFF" stroke="#DC2626" stroke-width="3"/>
-    <circle cx="450" cy="61" r="9" fill="#FFFFFF" stroke="#0D9488" stroke-width="3"/>
-    <text x="44" y="40" fill="#DC2626" font-size="12" font-weight="800">← AI 주도 (Offloading · 인지 부채)</text>
-    <text x="516" y="40" text-anchor="end" fill="#0D9488" font-size="12" font-weight="800">연구자 주도 (Brain-First · 교차검증) →</text>
-    <text x="280" y="92" text-anchor="middle" fill="var(--ink-2)" font-size="11.5" font-weight="700">빈도(Usage)가 아니라 사고 주도권(Agency)의 위치가 5년 뒤 경쟁력을 결정</text>
-  </svg>`,
-
-  poll_2: `<svg viewBox="0 0 560 128" role="img" aria-label="청년 감소 대 50대 증가 양방향 차트 및 WEF 비교">
-    <line x1="250" y1="14" x2="250" y2="112" stroke="var(--line)" stroke-dasharray="4 3"/>
-    <rect x="115" y="24" width="135" height="22" rx="5" fill="#DC2626"/>
-    <text x="108" y="39" text-anchor="end" fill="#DC2626" font-size="12" font-weight="800">청년 -28.5만 (??%)</text>
-    <rect x="250" y="54" width="110" height="22" rx="5" fill="#0D9488"/>
-    <text x="368" y="69" fill="#0D9488" font-size="12" font-weight="800">50대 +23.0만</text>
-    <rect x="360" y="18" width="188" height="32" rx="8" fill="var(--surface)" stroke="var(--line)"/>
-    <text x="454" y="38" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="800">동아시아 ??% vs 글로벌 37%</text>
-    <text x="250" y="104" text-anchor="middle" fill="var(--ink-2)" font-size="11" font-weight="700">한국은행 BOK '26.08 · WEF '26 데이터 공개 직전 직관 예측</text>
-  </svg>`,
-
-  poll_3: `<svg viewBox="0 0 440 104" role="img" aria-label="기업 열 곳 가운데 일곱 곳이 같은 것을 고름">
-    <circle cx="40" cy="30" r="14" fill="#0D9488"/>
-    <circle cx="80" cy="30" r="14" fill="#0D9488"/>
-    <circle cx="120" cy="30" r="14" fill="#0D9488"/>
-    <circle cx="160" cy="30" r="14" fill="#0D9488"/>
-    <circle cx="200" cy="30" r="14" fill="#0D9488"/>
-    <circle cx="240" cy="30" r="14" fill="#0D9488"/>
-    <circle cx="280" cy="30" r="14" fill="#0D9488"/>
-    <circle cx="320" cy="30" r="14" fill="none" stroke="var(--line)" stroke-width="3"/>
-    <circle cx="360" cy="30" r="14" fill="none" stroke="var(--line)" stroke-width="3"/>
-    <circle cx="400" cy="30" r="14" fill="none" stroke="var(--line)" stroke-width="3"/>
-    <text x="220" y="72" text-anchor="middle" fill="var(--ink)" font-size="17" font-weight="800">기업 열 곳 중 약 일곱 곳이 같은 것을 골랐습니다</text>
-    <text x="220" y="95" text-anchor="middle" fill="var(--ink-2)" font-size="14" font-weight="700">비율은 마감 뒤 공개</text>
-  </svg>`,
-
-  poll_4: `<svg viewBox="0 0 440 134" role="img" aria-label="와튼스쿨 시험 점수와 MIT 인용 비율, 결과 공개 전">
-    <rect x="4" y="6" width="210" height="122" rx="10" fill="var(--surface)" stroke="var(--line)"/>
-    <text x="109" y="30" text-anchor="middle" fill="var(--ink)" font-size="16" font-weight="800">① 와튼스쿨 실험</text>
-    <text x="109" y="70" text-anchor="middle" fill="var(--ink)" font-size="34" font-weight="800">?</text>
-    <text x="109" y="95" text-anchor="middle" fill="var(--ink-2)" font-size="14" font-weight="700">AI 없이 본 시험</text>
-    <text x="109" y="114" text-anchor="middle" fill="var(--ink-2)" font-size="14" font-weight="700">성적의 변화</text>
-    <rect x="226" y="6" width="210" height="122" rx="10" fill="var(--surface)" stroke="var(--line)"/>
-    <text x="331" y="30" text-anchor="middle" fill="var(--ink)" font-size="16" font-weight="800">② MIT 실험</text>
-    <text x="331" y="70" text-anchor="middle" fill="var(--ink)" font-size="34" font-weight="800">?</text>
-    <text x="331" y="95" text-anchor="middle" fill="var(--ink-2)" font-size="14" font-weight="700">AI로만 쓴 학생이</text>
-    <text x="331" y="114" text-anchor="middle" fill="var(--ink-2)" font-size="14" font-weight="700">자기 글을 인용한 비율</text>
-  </svg>`,
-
-  poll_6: `<svg viewBox="0 0 560 122" role="img" aria-label="AI 사용 규칙 판단">
-    <path d="M88 18 L138 32 V68 C138 92 114 106 88 114 C62 106 38 92 38 68 V32 Z" fill="#0C3259" stroke="#93C5FD" stroke-width="2"/>
-    <text x="88" y="64" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">윤리 딜레마</text>
-    <text x="88" y="82" text-anchor="middle" fill="#93C5FD" font-size="10">AI 규칙</text>
-    <rect x="166" y="18" width="380" height="88" rx="12" fill="var(--surface)" stroke="var(--line)"/>
-    <text x="184" y="42" fill="var(--ink)" font-size="11.5" font-weight="700">?  공개 문헌 요약+원문 검증 vs 미공개 데이터 외부 LLM 입력</text>
-    <text x="184" y="66" fill="var(--ink)" font-size="11.5" font-weight="700">?  수식 반례 탐색 프롬프트 vs 프롬프트·모델 로그 기록</text>
-    <text x="184" y="91" fill="var(--accent)" font-size="11.5" font-weight="800">가장 위험한 행동 1가지를 고르세요</text>
-  </svg>`,
-
-  poll_5: `<svg viewBox="0 0 440 96" role="img" aria-label="문제가 막혔을 때 AI에게 시킬 일 고르기">
-    <rect x="4" y="10" width="116" height="50" rx="10" fill="var(--surface)" stroke="var(--line)"/>
-    <text x="62" y="42" text-anchor="middle" fill="var(--ink)" font-size="17" font-weight="800">막힌 문제</text>
-    <rect x="320" y="10" width="116" height="50" rx="10" fill="var(--surface)" stroke="var(--line)"/>
-    <text x="378" y="42" text-anchor="middle" fill="var(--ink)" font-size="17" font-weight="800">내 공부</text>
-    <rect x="174" y="10" width="92" height="50" rx="10" fill="var(--surface)" stroke="var(--line)"/>
-    <text x="220" y="42" text-anchor="middle" fill="var(--ink)" font-size="19" font-weight="800">AI</text>
-    <path d="M124 35H164M158 29L166 35L158 41M270 35H310M304 29L312 35L304 41" fill="none" stroke="#0D9488" stroke-width="3"/>
-    <text x="220" y="86" text-anchor="middle" fill="var(--ink-2)" font-size="16" font-weight="700">AI에게 어떤 일을 시킬 때 공부가 될까요?</text>
-  </svg>`,
-
-  poll_7: `<svg viewBox="0 0 560 128" role="img" aria-label="보 굽힘 곡선 Pure ML 외삽 발산 대 PINN 물리 일치">
-    <rect x="14" y="14" width="532" height="100" rx="12" fill="var(--surface)" stroke="var(--line)"/>
-    <line x1="46" y1="36" x2="46" y2="92" stroke="var(--ink)" stroke-width="4"/>
-    <line x1="46" y1="42" x2="290" y2="42" stroke="var(--ink-3)" stroke-dasharray="4 3"/>
-    <path d="M46 42 Q 160 46, 260 74 Q 320 90, 420 94" fill="none" stroke="#0D9488" stroke-width="3"/>
-    <path d="M46 42 Q 160 46, 260 74 Q 330 62, 420 28" fill="none" stroke="#DC2626" stroke-width="2.5" stroke-dasharray="6 4"/>
-    <line x1="260" y1="22" x2="260" y2="104" stroke="#D97706" stroke-dasharray="3 3"/>
-    <text x="252" y="33" text-anchor="end" fill="#D97706" font-size="10.5" font-weight="800">외삽 경계 (Extrapolation)</text>
-    <text x="534" y="35" text-anchor="end" fill="#DC2626" font-size="11" font-weight="800">Pure ML 발산</text>
-    <text x="534" y="98" text-anchor="end" fill="#0D9488" font-size="11" font-weight="800">PINN 물리 일치</text>
-  </svg>`,
-
-  poll_8: `<svg viewBox="0 0 560 120" role="img" aria-label="산학 프로젝트 포트폴리오 신뢰 기준 질문">
-    <rect x="14" y="22" width="150" height="76" rx="10" fill="var(--surface)" stroke="var(--line)"/>
-    <text x="89" y="53" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="800">연구 · 산학 과제</text>
-    <text x="89" y="73" text-anchor="middle" fill="var(--ink-2)" font-size="10.5">270H ProDO · OpenFAST</text>
-    <text x="180" y="65" text-anchor="middle" fill="var(--ink-3)" font-size="16" font-weight="800">→</text>
-    <rect x="196" y="22" width="150" height="76" rx="10" fill="var(--surface)" stroke="var(--line)"/>
-    <text x="271" y="53" text-anchor="middle" fill="var(--accent)" font-size="12" font-weight="800">면접관 신뢰 기준?</text>
-    <text x="271" y="73" text-anchor="middle" fill="var(--ink-2)" font-size="10.5">경총 '26 · AI 과장·표절 검증</text>
-    <text x="362" y="65" text-anchor="middle" fill="var(--ink-3)" font-size="16" font-weight="800">→</text>
-    <rect x="378" y="18" width="168" height="84" rx="10" fill="var(--surface)" stroke="var(--line)"/>
-    <text x="392" y="38" fill="var(--ink)" font-size="10.5" font-weight="700">A. 1장 요약본</text>
-    <text x="392" y="55" fill="var(--ink)" font-size="10.5" font-weight="700">B. 코드 링크만</text>
-    <text x="392" y="72" fill="var(--ink)" font-size="10.5" font-weight="700">C. 시연 + 매뉴얼 + 로그</text>
-    <text x="392" y="89" fill="var(--ink)" font-size="10.5" font-weight="700">D. 기본 툴 스크린샷</text>
-  </svg>`,
-
-  poll_9: `<svg viewBox="0 0 560 124" role="img" aria-label="1-Week 4분면 실행 서약 배지">
-    <rect x="14" y="14" width="258" height="44" rx="10" fill="var(--picked)" stroke="var(--o1)"/>
-    <text x="143" y="41" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="800">A. 가설·지배방정식 15분 먼저 쓰기</text>
-    <rect x="288" y="14" width="258" height="44" rx="10" fill="var(--good-bg)" stroke="var(--o2)"/>
-    <text x="417" y="41" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="800">B. 프롬프트 로그 · 기밀 입력 차단</text>
-    <rect x="14" y="68" width="258" height="44" rx="10" fill="var(--warn-bg)" stroke="var(--o3)"/>
-    <text x="143" y="95" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="800">C. 즉석 HTML 시뮬레이터 1개 제작</text>
-    <rect x="288" y="68" width="258" height="44" rx="10" fill="var(--sheet-card)" stroke="var(--o4)"/>
-    <text x="417" y="95" text-anchor="middle" fill="var(--ink)" font-size="12" font-weight="800">D. 목표 기업 JD 역산 · 시연 정리</text>
-  </svg>`,
-};
-
-// Closed-state reveal SVGs (shown ONLY after status === 'closed')
-const POLL_SVGS_REVEAL = {
-  poll_2: `<svg viewBox="0 0 560 128" role="img" aria-label="청년 감소 94% 집중 대 50대 증가 및 WEF 75% 공개">
-    <line x1="250" y1="14" x2="250" y2="112" stroke="var(--line)" stroke-dasharray="4 3"/>
-    <rect x="115" y="24" width="135" height="22" rx="5" fill="#DC2626"/>
-    <text x="108" y="39" text-anchor="end" fill="#DC2626" font-size="12" font-weight="800">청년 -28.5만 (94%)</text>
-    <rect x="250" y="54" width="110" height="22" rx="5" fill="#0D9488"/>
-    <text x="368" y="69" fill="#0D9488" font-size="12" font-weight="800">50대 +23.0만</text>
-    <rect x="360" y="18" width="188" height="32" rx="8" fill="var(--surface)" stroke="var(--line)"/>
-    <text x="454" y="38" text-anchor="middle" fill="var(--ink)" font-size="11.5" font-weight="800">동아시아 75% vs 글로벌 37%</text>
-    <text x="250" y="104" text-anchor="middle" fill="var(--ink-2)" font-size="11" font-weight="700">한국은행 BOK '26.08 · WEF '26 실제 데이터 공개</text>
-  </svg>`,
-
-  poll_3: `<svg viewBox="0 0 560 128" role="img" aria-label="채용 평가요소 역피라미드 결과 공개">
-    <polygon points="50,14 510,14 480,48 80,48" fill="#0F4C81"/>
-    <text x="280" y="36" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">최상위 평가: 직무 경험 (67.6%) · AI 과장·표절 검증 (41%)</text>
-    <polygon points="95,54 465,54 435,84 125,84" fill="#0D9488"/>
-    <text x="280" y="74" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="700">조직 적합성 · 문제 해결력</text>
-    <polygon points="140,90 420,90 398,120 162,120" fill="var(--line)"/>
-    <text x="280" y="109" text-anchor="middle" fill="var(--ink)" font-size="10.5" font-weight="700">하단 보조: 학력 (5.8%) · 자격증 (3.8%)</text>
-  </svg>`,
-
-  poll_4: `<svg viewBox="0 0 440 146" role="img" aria-label="와튼스쿨 시험 점수와 MIT 인용 비율 결과">
-    <rect x="4" y="6" width="210" height="134" rx="10" fill="var(--surface)" stroke="var(--line)"/>
-    <text x="109" y="30" text-anchor="middle" fill="var(--ink)" font-size="14.5" font-weight="800">답을 바로 받은 학생 (와튼)</text>
-    <text x="58" y="74" text-anchor="middle" fill="#0D9488" font-size="27" font-weight="800">+48%</text>
-    <text x="58" y="101" text-anchor="middle" fill="var(--ink-2)" font-size="13.5" font-weight="700">AI로</text>
-    <text x="58" y="119" text-anchor="middle" fill="var(--ink-2)" font-size="13.5" font-weight="700">연습할 때</text>
-    <text x="160" y="74" text-anchor="middle" fill="#DC2626" font-size="27" font-weight="800">−17%</text>
-    <text x="160" y="101" text-anchor="middle" fill="var(--ink-2)" font-size="13.5" font-weight="700">AI 없이</text>
-    <text x="160" y="119" text-anchor="middle" fill="var(--ink-2)" font-size="13.5" font-weight="700">본 시험</text>
-    <rect x="226" y="6" width="210" height="134" rx="10" fill="var(--surface)" stroke="var(--line)"/>
-    <text x="331" y="30" text-anchor="middle" fill="var(--ink)" font-size="14.5" font-weight="800">자기 글 인용 비율 (MIT)</text>
-    <text x="280" y="74" text-anchor="middle" fill="#DC2626" font-size="27" font-weight="800">12%</text>
-    <text x="280" y="101" text-anchor="middle" fill="var(--ink-2)" font-size="13.5" font-weight="700">AI로만</text>
-    <text x="280" y="119" text-anchor="middle" fill="var(--ink-2)" font-size="13.5" font-weight="700">쓴 학생</text>
-    <text x="382" y="74" text-anchor="middle" fill="#0D9488" font-size="27" font-weight="800">89%</text>
-    <text x="382" y="101" text-anchor="middle" fill="var(--ink-2)" font-size="13.5" font-weight="700">직접 쓰거나</text>
-    <text x="382" y="119" text-anchor="middle" fill="var(--ink-2)" font-size="13.5" font-weight="700">검색한 학생</text>
-  </svg>`,
-
-  poll_6: `<svg viewBox="0 0 560 122" role="img" aria-label="비공개 자료 차단과 사용 기록 공개">
-    <path d="M88 18 L138 32 V68 C138 92 114 106 88 114 C62 106 38 92 38 68 V32 Z" fill="#0C3259" stroke="#5EEAD4" stroke-width="2"/>
-    <text x="88" y="64" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">보안 방패</text>
-    <text x="88" y="82" text-anchor="middle" fill="#5EEAD4" font-size="10">기밀 차단</text>
-    <rect x="166" y="20" width="380" height="86" rx="12" fill="var(--surface)" stroke="var(--line)"/>
-    <text x="184" y="44" fill="#DC2626" font-size="12" font-weight="800">✗ 산학 원천 데이터·도면 외부 상용 LLM 입력</text>
-    <text x="184" y="68" fill="#0D9488" font-size="12" font-weight="800">✓ 반례 탐색 · 원문 교차검증 · 무가공 제출 금지</text>
-    <text x="184" y="92" fill="var(--accent)" font-size="12" font-weight="800">✓ PROMPT_LOG.md (모델명·버전·범위 기록보존)</text>
-  </svg>`,
-
-  poll_5: `<svg viewBox="0 0 560 122" role="img" aria-label="정답 제시형 대 안내하는 튜터와 체험 화면 공개">
-    <rect x="14" y="16" width="242" height="90" rx="12" fill="var(--live-bg)" stroke="#DC2626" stroke-dasharray="4 3"/>
-    <text x="135" y="44" text-anchor="middle" fill="var(--live-fg)" font-size="13" font-weight="800">정답 제시형 (요약 · 자동코딩)</text>
-    <text x="135" y="68" text-anchor="middle" fill="var(--ink-2)" font-size="11.5">단기 편리함 → 시험 -17% AI 의존 효과</text>
-    <text x="135" y="90" text-anchor="middle" fill="var(--live-fg)" font-size="11" font-weight="700">인지 부채 위험</text>
-    <rect x="276" y="16" width="270" height="90" rx="12" fill="var(--good-bg)" stroke="#0D9488" stroke-width="1.6"/>
-    <text x="411" y="44" text-anchor="middle" fill="var(--good-fg)" font-size="13" font-weight="800">안내하는 튜터 + 체험 화면</text>
-    <text x="411" y="68" text-anchor="middle" fill="var(--ink)" font-size="11.5">한 단계씩 안내 + 슬라이더 시뮬레이터</text>
-    <text x="411" y="90" text-anchor="middle" fill="var(--good-fg)" font-size="12" font-weight="800">하버드 실험: 점수 3.5 → 4.5</text>
-  </svg>`,
-
-  poll_8: `<svg viewBox="0 0 560 120" role="img" aria-label="3단 자산 파이프라인 코드 시연영상 매뉴얼북 공개">
-    <rect x="14" y="24" width="122" height="72" rx="10" fill="#0F4C81"/>
-    <text x="75" y="54" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">① Code · Model</text>
-    <text x="75" y="74" text-anchor="middle" fill="#BFDBFE" font-size="10.5">물리·데이터 검증</text>
-    <text x="148" y="64" text-anchor="middle" fill="var(--accent)" font-size="16" font-weight="800">+</text>
-    <rect x="160" y="24" width="132" height="72" rx="10" fill="#0D9488"/>
-    <text x="226" y="54" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">② Closed-Loop</text>
-    <text x="226" y="74" text-anchor="middle" fill="#CCFBF1" font-size="10.5">1분 시연 영상</text>
-    <text x="304" y="64" text-anchor="middle" fill="var(--accent)" font-size="16" font-weight="800">+</text>
-    <rect x="316" y="24" width="134" height="72" rx="10" fill="#D97706"/>
-    <text x="383" y="54" text-anchor="middle" fill="#FFFFFF" font-size="12" font-weight="800">③ 매뉴얼북</text>
-    <text x="383" y="74" text-anchor="middle" fill="#FEF3C7" font-size="10.5">트러블슈팅·로그</text>
-    <text x="462" y="64" text-anchor="middle" fill="var(--accent)" font-size="16" font-weight="800">→</text>
-    <rect x="474" y="24" width="74" height="72" rx="10" fill="#0C3259"/>
-    <text x="511" y="55" text-anchor="middle" fill="#5EEAD4" font-size="11.5" font-weight="800">채용</text>
-    <text x="511" y="74" text-anchor="middle" fill="#FFFFFF" font-size="11.5" font-weight="800">신뢰</text>
-  </svg>`,
-};
-
-/* =========================================================================
-   Safe Storage & URL Resolution
-   ========================================================================= */
+/* ---------- 주소, 저장 공간, 상태 ---------- */
+// 주소는 http, https, (이 파일을 바로 연 경우) file 만 허용
 function safeUrl(raw, fallback) {
-  const resolveFb = () => {
-    try {
-      return new URL(fallback || './demo.html', location.href).href;
-    } catch (e) {
-      return fallback || './demo.html';
-    }
-  };
-  if (!raw || typeof raw !== 'string') return resolveFb();
-  const trimmed = raw.trim();
-  if (!trimmed) return resolveFb();
+  const base = new URL(fallback, location.href).href;
+  if (!raw || typeof raw !== 'string' || !raw.trim()) return base;
   try {
-    const u = new URL(trimmed, location.href);
-    const p = u.protocol.toLowerCase();
-    const allowed = p === 'http:' || p === 'https:' || (p === 'file:' && location.protocol === 'file:');
-    return allowed ? u.href : resolveFb();
-  } catch (e) {
-    return resolveFb();
-  }
+    const u = new URL(raw.trim(), location.href), p = u.protocol;
+    return p === 'http:' || p === 'https:' || (p === 'file:' && location.protocol === 'file:') ? u.href : base;
+  } catch (e) { return base; }
 }
-
 function safeDbUrl(raw) {
-  if (!raw || typeof raw !== 'string') return '';
-  const trimmed = raw.trim().replace(/\/+$/, '');
-  if (!trimmed) return '';
+  if (!raw || typeof raw !== 'string' || !raw.trim()) return '';
   try {
-    const u = new URL(trimmed, location.href);
-    const p = u.protocol.toLowerCase();
-    return (p === 'http:' || p === 'https:') ? u.href.replace(/\/+$/, '') : '';
-  } catch (e) {
-    return '';
-  }
+    const u = new URL(raw.trim().replace(/\/+$/, ''), location.href);
+    return u.protocol === 'http:' || u.protocol === 'https:' ? u.href.replace(/\/+$/, '') : '';
+  } catch (e) { return ''; }
 }
 
+const $ = (id) => document.getElementById(id);
 const qs = new URLSearchParams(location.search);
-const DB_URL_AUTO = (CONFIG.DB_AUTO_HOSTS || []).includes(location.hostname) ? (CONFIG.DB_URL || '') : '';
-const DB_URL_ACTIVE = (qs.get('mode') === 'local') ? '' : safeDbUrl(qs.get('db') || DB_URL_AUTO || '');
-const DEMO_URL_RESOLVED = safeUrl(qs.get('demo'), CONFIG.DEMO_URL || './demo.html');
-const LIVE_URL_RESOLVED = safeUrl(qs.get('live'), CONFIG.LIVE_URL || './live.html');
-const _pollParamRaw = (qs.get('poll') || '').trim();
-const INITIAL_POLL_ID = /^[1-6]$/.test(_pollParamRaw) ? ('poll_' + _pollParamRaw) : '';
+const LOCAL_ONLY = qs.get('mode') === 'local';
+const DB_URL_AUTO = CONFIG.DB_AUTO_HOSTS.includes(location.hostname) ? CONFIG.DB_URL : '';
+const DB_URL_ACTIVE = LOCAL_ONLY ? '' : safeDbUrl(qs.get('db') || DB_URL_AUTO);
+const REAL_ROOM = !!DB_URL_ACTIVE && !qs.get('db'); // 실제 강의용 저장소. 연습용 응답 넣기 단추를 숨김
+const DEMO_URL_RESOLVED = safeUrl(qs.get('demo'), CONFIG.DEMO_URL);
+const INITIAL_POLL_ID = /^[1-6]$/.test((qs.get('poll') || '').trim()) ? 'poll_' + qs.get('poll').trim() : '';
 let initialPollConsumed = false;
 
 const LS = {
   get(k, fb = null) {
-    try {
-      const v = localStorage.getItem('acps_live.' + k);
-      return v === null ? fb : JSON.parse(v);
-    } catch (e) { return fb; }
+    try { const v = localStorage.getItem('acps_live.' + k); return v === null ? fb : JSON.parse(v); } catch (e) { return fb; }
   },
-  set(k, v) {
-    try { localStorage.setItem('acps_live.' + k, JSON.stringify(v)); } catch (e) {}
-  },
+  set(k, v) { try { localStorage.setItem('acps_live.' + k, JSON.stringify(v)); } catch (e) {} },
 };
 
 function clientId() {
@@ -1693,72 +392,57 @@ function clientId() {
 const state = {
   cid: clientId(),
   aff: LS.get('aff', ''),
+  picking: false,        // 그룹을 다시 고르는 중
   theme: LS.get('theme', ''),
   admin: location.hash === '#admin',
   adminTab: 'ops',
-  openSheet: null, // null | { type: 'poll', id } | { type: 'survey' }
-  seen: LS.get('seen', {}), // { poll_1: 'open'|'closed' }
+  openSheet: null,       // null | { type: 'poll', id } | { type: 'survey' }
+  sheetKey: '',
+  seen: LS.get('seen', {}),        // 이미 띄운 투표 { poll_1: 'open' | 'closed' }
+  openedAt: LS.get('openedAt', {}), // 투표를 연 시각. 발표자 화면의 '열린 지' 표시에만 씀
   surveySeenAt: LS.get('surveySeenAt', 0),
   surveyDraft: { stars: 0, helpful: '', comment: '' },
-  armed: null, // 'del:qId' | 'resetPolls' | 'resetAll'
+  armed: null,           // 한 번 더 누르면 지워지는 단추
   armedTimer: null,
   editingQ: null,
   replyingQ: null,
-  dzOpen: false,
+  ready: false,          // 저장소에서 첫 자료를 받았는지
+  sending: '',           // 저장 중인 보기
   connErr: false,
   writeErr: '',
   db: { questions: {}, polls: {}, meta: { phase: 'pre', survey: false, surveyAt: 0 }, surveys: {} },
 };
 
-/* =========================================================================
-   Theme Handling
-   ========================================================================= */
 function effectiveTheme() {
   if (state.theme === 'dark' || state.theme === 'light') return state.theme;
-  return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  return window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
 }
-
 function applyTheme() {
-  const root = document.documentElement;
-  if (state.theme === 'dark' || state.theme === 'light') root.setAttribute('data-theme', state.theme);
-  else root.removeAttribute('data-theme');
+  if (state.theme === 'dark' || state.theme === 'light') document.documentElement.setAttribute('data-theme', state.theme);
+  else document.documentElement.removeAttribute('data-theme');
 }
-
 function toggleTheme() {
-  const next = effectiveTheme() === 'dark' ? 'light' : 'dark';
-  state.theme = next;
-  LS.set('theme', next);
+  state.theme = effectiveTheme() === 'dark' ? 'light' : 'dark';
+  LS.set('theme', state.theme);
   applyTheme();
   render();
 }
 applyTheme();
 
-/* =========================================================================
-   Dual-Mode Transport (Firebase RTDB REST+SSE vs LocalStorage+BroadcastChannel)
-   ========================================================================= */
+/* ---------- 저장과 통신: 실제 강의는 Firebase, 연습은 이 브라우저 안(localStorage + BroadcastChannel) ---------- */
 const LOCAL_DB_KEY = 'acps_live.local_db';
 let bc = null;
-try {
-  if (typeof BroadcastChannel !== 'undefined') bc = new BroadcastChannel('acps_live_sync');
-} catch (e) {}
+try { if (typeof BroadcastChannel !== 'undefined') bc = new BroadcastChannel('acps_live_sync'); } catch (e) {}
 
-function defaultDb() {
-  return {
-    questions: {},
-    polls: {},
-    meta: { phase: 'pre', survey: false, surveyAt: 0 },
-    surveys: {},
-  };
-}
+const copyOf = (x) => JSON.parse(JSON.stringify(x));
 
-// Firebase SSE reports deletions as null values; drop them so renderers never see null entries.
+// Firebase 는 지운 자료를 null 로 알려 줌. 화면을 그릴 때 null 이 나오지 않게 뺌
 function cleanColl(v) {
   if (!v || typeof v !== 'object') return {};
   const out = {};
   for (const [k, x] of Object.entries(v)) if (x !== null && x !== undefined) out[k] = x;
   return out;
 }
-
 function normalizeDb(raw) {
   const d = raw && typeof raw === 'object' ? raw : {};
   return {
@@ -1768,16 +452,9 @@ function normalizeDb(raw) {
     surveys: cleanColl(d.surveys),
   };
 }
-
 function readLocalDb() {
-  try {
-    const raw = localStorage.getItem(LOCAL_DB_KEY);
-    return raw ? normalizeDb(JSON.parse(raw)) : defaultDb();
-  } catch (e) {
-    return defaultDb();
-  }
+  try { return normalizeDb(JSON.parse(localStorage.getItem(LOCAL_DB_KEY) || '{}')); } catch (e) { return normalizeDb({}); }
 }
-
 function writeLocalDb(nextDb) {
   const clean = normalizeDb(nextDb);
   state.db = clean;
@@ -1785,7 +462,6 @@ function writeLocalDb(nextDb) {
   try { if (bc) bc.postMessage({ type: 'sync', db: clean }); } catch (e) {}
   onDbUpdate();
 }
-
 function resolveTimestamps(obj) {
   if (obj === null || typeof obj !== 'object') return obj;
   if (obj['.sv'] === 'timestamp') return Date.now();
@@ -1794,28 +470,24 @@ function resolveTimestamps(obj) {
   for (const [k, v] of Object.entries(obj)) out[k] = resolveTimestamps(v);
   return out;
 }
-
 function setPath(root, path, val) {
   const parts = path.split('/').filter(Boolean);
   if (!parts.length) return normalizeDb(val);
-  const copy = structuredClone ? structuredClone(root) : JSON.parse(JSON.stringify(root));
+  const copy = copyOf(root);
   let cur = copy;
-  for (let i = 0; i < parts.length - 1; i++) {
-    const p = parts[i];
+  for (const p of parts.slice(0, -1)) {
     if (!cur[p] || typeof cur[p] !== 'object') cur[p] = {};
     cur = cur[p];
   }
   const last = parts[parts.length - 1];
-  if (val === undefined || val === null) delete cur[last]; // RTDB semantics: null = delete
+  if (val === undefined || val === null) delete cur[last]; // null 은 지우기
   else cur[last] = val;
   return copy;
 }
-
 function applyPatchObj(root, path, patchObj) {
-  const parts = path.split('/').filter(Boolean);
-  const copy = structuredClone ? structuredClone(root) : JSON.parse(JSON.stringify(root));
+  const copy = copyOf(root);
   let cur = copy;
-  for (const p of parts) {
+  for (const p of path.split('/').filter(Boolean)) {
     if (!cur[p] || typeof cur[p] !== 'object') cur[p] = {};
     cur = cur[p];
   }
@@ -1826,89 +498,52 @@ function applyPatchObj(root, path, patchObj) {
   return copy;
 }
 
-function fbUrl(subPath) {
-  const clean = subPath.replace(/^\/+/, '');
-  return `${DB_URL_ACTIVE}/live/${clean}.json`;
+// 저장에 성공하면 되돌아오는 알림을 기다리지 않고 내 화면에 먼저 반영
+async function send(method, subPath, payload) {
+  const init = { method };
+  if (method !== 'DELETE') Object.assign(init, { headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+  const res = await fetch(`${DB_URL_ACTIVE}/live/${subPath.replace(/^\/+/, '')}.json`, init);
+  if (!res.ok) throw new Error('HTTP ' + res.status);
+  const txt = await res.text();
+  return txt ? JSON.parse(txt) : null;
 }
-
 async function dbPost(subPath, payload) {
   const data = resolveTimestamps(payload);
   if (!DB_URL_ACTIVE) {
     const key = '-L' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-    const db = readLocalDb();
-    writeLocalDb(setPath(db, `${subPath}/${key}`, data));
+    writeLocalDb(setPath(readLocalDb(), `${subPath}/${key}`, data));
     return { name: key };
   }
-  const res = await fetch(fbUrl(subPath), {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
-  if (!res.ok) throw new Error('HTTP ' + res.status);
-  const txt = await res.text();
-  return txt ? JSON.parse(txt) : null;
+  const out = await send('POST', subPath, payload);
+  if (out && out.name) state.db = normalizeDb(setPath(state.db, `${subPath}/${out.name}`, data));
+  return out;
 }
-
 async function dbPut(subPath, payload) {
   const data = resolveTimestamps(payload);
-  if (!DB_URL_ACTIVE) {
-    const db = readLocalDb();
-    writeLocalDb(setPath(db, subPath, data));
-    return data;
-  }
-  const res = await fetch(fbUrl(subPath), {
-    method: 'PUT',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
-  if (!res.ok) throw new Error('HTTP ' + res.status);
-  const txt = await res.text();
-  return txt ? JSON.parse(txt) : null;
+  if (!DB_URL_ACTIVE) { writeLocalDb(setPath(readLocalDb(), subPath, data)); return; }
+  await send('PUT', subPath, payload);
+  state.db = normalizeDb(setPath(state.db, subPath, data));
 }
-
 async function dbPatch(subPath, payload) {
   const data = resolveTimestamps(payload);
-  if (!DB_URL_ACTIVE) {
-    const db = readLocalDb();
-    writeLocalDb(applyPatchObj(db, subPath, data));
-    return data;
-  }
-  const res = await fetch(fbUrl(subPath), {
-    method: 'PATCH',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
-  if (!res.ok) throw new Error('HTTP ' + res.status);
-  const txt = await res.text();
-  return txt ? JSON.parse(txt) : null;
+  if (!DB_URL_ACTIVE) { writeLocalDb(applyPatchObj(readLocalDb(), subPath, data)); return; }
+  await send('PATCH', subPath, payload);
+  state.db = normalizeDb(applyPatchObj(state.db, subPath, data));
 }
-
-// RTDB rules grant .write per child (questions/$qid, polls/$pid, surveys/$cid), so a parent-level PUT {} is
-// rejected with 401 on the live DB. Clear a collection with one multi-path PATCH that nulls each known child
-// (rules are evaluated per child path). Local rehearsal mode keeps the simple PUT.
+async function dbDel(subPath) {
+  if (!DB_URL_ACTIVE) { writeLocalDb(setPath(readLocalDb(), subPath, null)); return; }
+  await send('DELETE', subPath);
+  state.db = normalizeDb(setPath(state.db, subPath, null));
+}
+// 저장소 규칙이 항목마다 쓰기를 허용하므로, 묶음을 비울 때는 항목마다 null 을 넣은 PATCH 한 번으로 보냄
 async function dbClear(subPath) {
   if (!DB_URL_ACTIVE) return dbPut(subPath, {});
-  const cur = state.db && state.db[subPath];
   const nulls = {};
-  if (cur && typeof cur === 'object') for (const k of Object.keys(cur)) nulls[k] = null;
+  for (const k of Object.keys(state.db[subPath] || {})) nulls[k] = null;
   return dbPatch(subPath, nulls);
 }
 
-async function dbDel(subPath) {
-  if (!DB_URL_ACTIVE) {
-    const db = readLocalDb();
-    writeLocalDb(setPath(db, subPath, undefined));
-    return true;
-  }
-  const res = await fetch(fbUrl(subPath), { method: 'DELETE' });
-  if (!res.ok) throw new Error('HTTP ' + res.status);
-  return true;
-}
-
-let es = null;
-let sseFails = 0;
-let pollTimer = null;
-let lastSnap = '';
+let es = null, sseFails = 0, pollTimer = null, lastSnap = '';
 
 async function pollOnce() {
   if (!DB_URL_ACTIVE) return;
@@ -1917,66 +552,35 @@ async function pollOnce() {
     if (!r.ok) throw new Error('HTTP ' + r.status);
     const txt = await r.text();
     state.connErr = false;
+    state.ready = true;
     if (txt !== lastSnap) {
       lastSnap = txt;
       state.db = normalizeDb(JSON.parse(txt || '{}'));
       onDbUpdate();
-    } else {
-      const cEl = document.getElementById('connBanner');
-      if (cEl && !cEl.hidden) render();
-    }
+    } else render();
   } catch (e) {
     state.connErr = true;
     render();
   }
 }
-
 function startPolling() {
   if (pollTimer || !DB_URL_ACTIVE) return;
   pollOnce();
   pollTimer = setInterval(pollOnce, 2500);
 }
-
-function connect() {
-  if (!DB_URL_ACTIVE) {
-    state.db = readLocalDb();
-    try {
-      if (bc) {
-        bc.onmessage = (ev) => {
-          if (ev.data && ev.data.type === 'sync') {
-            state.db = normalizeDb(ev.data.db);
-            onDbUpdate();
-          }
-        };
-      }
-    } catch (e) {}
-    window.addEventListener('storage', (ev) => {
-      if (ev.key === LOCAL_DB_KEY) {
-        state.db = readLocalDb();
-        onDbUpdate();
-      }
-    });
-    onDbUpdate();
-    return;
-  }
-
+function openStream() {
   try {
     es = new EventSource(`${DB_URL_ACTIVE}/live.json`);
-    es.addEventListener('put', (e) => {
+    const got = (fn) => (e) => {
       sseFails = 0;
       state.connErr = false;
+      state.ready = true;
       const pkt = JSON.parse(e.data);
-      if (pkt.path === '/') state.db = normalizeDb(pkt.data);
-      else state.db = normalizeDb(setPath(state.db, pkt.path, pkt.data));
+      state.db = normalizeDb(fn(pkt));
       onDbUpdate();
-    });
-    es.addEventListener('patch', (e) => {
-      sseFails = 0;
-      state.connErr = false;
-      const pkt = JSON.parse(e.data);
-      state.db = normalizeDb(applyPatchObj(state.db, pkt.path, pkt.data));
-      onDbUpdate();
-    });
+    };
+    es.addEventListener('put', got((pkt) => (pkt.path === '/' ? pkt.data : setPath(state.db, pkt.path, pkt.data))));
+    es.addEventListener('patch', got((pkt) => applyPatchObj(state.db, pkt.path, pkt.data)));
     es.onerror = () => {
       sseFails++;
       if (sseFails >= 2 || (es && es.readyState === 2)) {
@@ -1991,1150 +595,1041 @@ function connect() {
     startPolling();
   }
 }
+function connect() {
+  if (DB_URL_ACTIVE) { render(); openStream(); return; }
+  state.ready = true;
+  state.db = readLocalDb();
+  if (bc) bc.onmessage = (ev) => {
+    if (ev.data && ev.data.type === 'sync') { state.db = normalizeDb(ev.data.db); onDbUpdate(); }
+  };
+  window.addEventListener('storage', (ev) => {
+    if (ev.key === LOCAL_DB_KEY) { state.db = readLocalDb(); onDbUpdate(); }
+  });
+  onDbUpdate();
+}
+// 휴대폰을 껐다 켜면 끊긴 연결을 알아채는 데 오래 걸릴 수 있어, 화면이 다시 보일 때 새로 연결
+let hiddenAt = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { hiddenAt = Date.now(); return; }
+  if (!DB_URL_ACTIVE || !hiddenAt || Date.now() - hiddenAt < 4000) return;
+  if (es) { es.close(); sseFails = 0; openStream(); } else pollOnce();
+});
 
-/* =========================================================================
-   Helpers: Polls, Blind Reveal, Phase, Escaping
-   ========================================================================= */
+/* ---------- 자료 읽기 ---------- */
 function esc(s) {
-  return String(s == null ? '' : s)
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
+  return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
 }
-
-function affObj(id) {
-  return AFFS.find((a) => a.id === id) || AFFS[0];
-}
-
-function phase() {
-  if (state.db.meta && (state.db.meta.phase === 'pre' || state.db.meta.phase === 'live')) {
-    return state.db.meta.phase;
-  }
-  return Date.now() >= CONFIG.EVENT_START ? 'live' : 'pre';
-}
-
-function qPhase(q) {
-  if (q && (q.phase === 'pre' || q.phase === 'live')) return q.phase;
-  return (q && q.t ? q.t : 0) >= CONFIG.EVENT_START ? 'live' : 'pre';
-}
-
-function pollNode(pid) {
-  return (state.db.polls && state.db.polls[pid]) || {};
-}
-
+const affName = (id) => (AFFS.find((a) => a.id === id) || { name: '' }).name;
+const pollOf = (pid) => POLLS.find((p) => p.id === pid);
+const phase = () => (state.db.meta && state.db.meta.phase === 'live' ? 'live' : 'pre'); // 사전 질문 | 현장 질문
+const pollNode = (pid) => (state.db.polls && state.db.polls[pid]) || {};
+const pollVotes = (pid) => pollNode(pid).votes || {};
+const voteCnt = (pid) => Object.keys(pollVotes(pid)).length;
+const multiOpen = () => !!(state.db.meta && state.db.meta.multiOpen);
 function pollStatus(pid) {
   const st = pollNode(pid).status;
+  if (st === 'closed' && !state.admin && !voteCnt(pid)) return 'wait'; // 응답 없이 마감된 투표(연습 흔적)의 답은 참가자에게 보이지 않음
   return st === 'open' || st === 'closed' ? st : 'wait';
 }
-
-function multiOpen() {
-  return !!(state.db.meta && state.db.meta.multiOpen);
-}
-
-function pollVotes(pid) {
-  return pollNode(pid).votes || {};
-}
-
-// Deterministic hash + LCG shuffle for blind group labels (그룹 A~D)
-function groupMap(pollId) {
-  let seed = 0;
-  for (let i = 0; i < pollId.length; i++) {
-    seed = (seed * 31 + pollId.charCodeAt(i)) >>> 0;
-  }
-  const letters = ['A', 'B', 'C', 'D'];
-  for (let i = letters.length - 1; i > 0; i--) {
-    seed = (seed * 1664525 + 1013904223) >>> 0;
-    const j = seed % (i + 1);
-    const tmp = letters[i];
-    letters[i] = letters[j];
-    letters[j] = tmp;
-  }
-  const m = {};
-  AFFS.forEach((a, idx) => { m[a.id] = '그룹 ' + letters[idx]; });
-  return m;
-}
-
 function fmtTime(ts) {
   if (!ts) return '';
   const d = new Date(ts);
-  const hh = String(d.getHours()).padStart(2, '0');
-  const mm = String(d.getMinutes()).padStart(2, '0');
-  return `${hh}:${mm}`;
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
 }
-
-function setArm(key) {
-  clearTimeout(state.armedTimer);
-  state.armed = key;
-  state.armedTimer = setTimeout(() => {
-    if (state.armed === key) {
-      state.armed = null;
-      render();
-    }
-  }, 5000);
-  render();
+function since(pid) {
+  const t = state.openedAt[pid];
+  if (!t) return '';
+  const s = Math.max(0, Math.round((Date.now() - t) / 1000));
+  return s < 3600 ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}` : '';
 }
+const questions = () => Object.entries(state.db.questions || {}).sort((a, b) => (b[1].t || 0) - (a[1].t || 0));
 
+/* ---------- 자료가 바뀔 때: 새로 열리거나 마감된 투표를 띄움 ---------- */
+let firstSync = true;
 function onDbUpdate() {
-  // Clear seen state for polls reset to 'wait' so rehearsal re-opens work cleanly
-  let seenDirty = false;
+  let dirty = false;
+  const see = (pid, st) => { if (state.seen[pid] !== st) { state.seen[pid] = st; dirty = true; } };
   for (const p of POLLS) {
-    if (pollStatus(p.id) === 'wait' && state.seen[p.id]) {
-      delete state.seen[p.id];
-      seenDirty = true;
-    }
+    const st = pollStatus(p.id);
+    if (st === 'wait' && state.seen[p.id]) { delete state.seen[p.id]; dirty = true; } // 초기화한 투표는 다시 열리면 다시 띄움
+    if (st === 'open' && !state.openedAt[p.id]) { if (!firstSync) state.openedAt[p.id] = Date.now(); }
+    if (st !== 'open' && state.openedAt[p.id]) { delete state.openedAt[p.id]; LS.set('openedAt', state.openedAt); }
   }
-  if (state.openSheet && state.openSheet.type === 'poll' && pollStatus(state.openSheet.id) === 'wait') {
-    state.openSheet = null;
-  }
+  const sh = state.openSheet;
+  if (!state.admin && sh && sh.type === 'poll' && pollStatus(sh.id) === 'wait') state.openSheet = null;
 
-  if (!state.admin && state.aff) {
-    let targetPoll = null;
-    // 0) Honor ?poll=1..6 deep-link once on initial sync if open or closed
-    if (INITIAL_POLL_ID && !initialPollConsumed) {
-      const initSt = pollStatus(INITIAL_POLL_ID);
-      if (initSt === 'open' || initSt === 'closed') {
-        initialPollConsumed = true;
-        if (!state.openSheet) {
-          state.seen[INITIAL_POLL_ID] = initSt;
-          seenDirty = true;
-          targetPoll = INITIAL_POLL_ID;
-          // Mark pre-existing closed polls as seen so closing the deep-linked poll won't pop up an older closed poll
-          for (const p of POLLS) {
-            if (pollStatus(p.id) === 'closed' && state.seen[p.id] !== 'closed') {
-              state.seen[p.id] = 'closed';
-              seenDirty = true;
-            }
-          }
-        }
-      }
+  if (!state.admin && state.aff && !state.picking) {
+    let target = '';
+    // 1) 투표 QR(?poll=N)로 들어왔으면 그 투표를 한 번 띄움
+    if (INITIAL_POLL_ID && !initialPollConsumed && pollStatus(INITIAL_POLL_ID) !== 'wait') {
+      initialPollConsumed = true;
+      if (!state.openSheet) target = INITIAL_POLL_ID;
     }
-    if (!targetPoll) {
-      // 1) Prioritize any currently active 'open' poll over past 'closed' polls
-      //    (동시 열기 모드에서는 자동으로 띄우지 않음: 각 투표 QR(?poll=N) 또는 목록에서 직접 선택)
-      for (const p of (multiOpen() ? [] : POLLS)) {
-        if (pollStatus(p.id) === 'open' && state.seen[p.id] !== 'open') {
-          state.seen[p.id] = 'open';
-          seenDirty = true;
-          targetPoll = p.id;
-          break;
-        }
-      }
-      // 2) Only when no poll is open, auto-open most recent newly 'closed' poll
-      const hasOpenPoll = POLLS.some((p) => pollStatus(p.id) === 'open');
-      if (!targetPoll && (multiOpen() ? !state.openSheet : !hasOpenPoll)) {
-        for (let i = POLLS.length - 1; i >= 0; i--) {
-          const p = POLLS[i];
-          if (pollStatus(p.id) === 'closed' && state.seen[p.id] !== 'closed') {
-            state.seen[p.id] = 'closed';
-            seenDirty = true;
-            targetPoll = p.id;
-            break;
-          }
-        }
-      }
+    // 2) 새로 열린 투표. 한꺼번에 연 때는 띄우지 않고 목록에서 고르게 함
+    if (!target && !multiOpen()) {
+      const p = POLLS.find((x) => pollStatus(x.id) === 'open' && state.seen[x.id] !== 'open');
+      if (p) target = p.id;
     }
-    if (targetPoll) {
-      state.openSheet = { type: 'poll', id: targetPoll };
+    // 3) 화면을 보고 있는 동안 마감된 투표의 결과. 들어오기 전에 끝난 투표는 목록에서만 보임
+    if (!target && !firstSync && !state.openSheet) {
+      const p = POLLS.filter((x) => pollStatus(x.id) === 'closed' && state.seen[x.id] !== 'closed').pop();
+      if (p) target = p.id;
     }
-
-    // Auto-open survey modal if triggered by presenter & not yet seen/submitted
+    if (target) {
+      see(target, pollStatus(target));
+      state.openSheet = { type: 'poll', id: target };
+    }
+    // 4) 발표자가 설문을 열면 한 번 띄움
     const m = state.db.meta || {};
-    const mySurvey = state.db.surveys && state.db.surveys[state.cid];
-    if (m.survey && !state.openSheet && !mySurvey && (m.surveyAt || 1) !== state.surveySeenAt) {
+    if (m.survey && !state.openSheet && !state.db.surveys[state.cid] && (m.surveyAt || 1) !== state.surveySeenAt) {
       state.surveySeenAt = m.surveyAt || 1;
       LS.set('surveySeenAt', state.surveySeenAt);
       state.openSheet = { type: 'survey' };
     }
   }
-  if (seenDirty) LS.set('seen', state.seen);
+  for (const p of POLLS) if (pollStatus(p.id) === 'closed') see(p.id, 'closed');
+  if (state.ready) firstSync = false;
+  if (dirty) LS.set('seen', state.seen);
   render();
 }
 
-/* =========================================================================
-   Actions: Group Selection, Q&A, Polls, Admin, Simulator, Survey
-   ========================================================================= */
+/* ---------- 참가자가 하는 일 ---------- */
 function handleWriteErr(msg) {
   state.connErr = true;
-  state.writeErr = msg || '서버 저장에 실패했습니다. 네트워크를 확인 후 다시 시도해 주세요.';
+  state.writeErr = msg;
   render();
 }
-
-function clearWriteErr(forceRender) {
-  const hadErr = Boolean(state.connErr || state.writeErr);
+function clearWriteErr() {
   state.connErr = false;
   state.writeErr = '';
-  if (hadErr || forceRender) render();
+  render();
+}
+async function save(msg, fn) { // 저장하고, 실패하면 화면에 알림
+  try { await fn(); clearWriteErr(); return true; } catch (e) { handleWriteErr(msg); return false; }
 }
 
 async function pickAff(id) {
   state.aff = id;
+  state.picking = false;
   LS.set('aff', id);
-  // Retroactively update existing votes' aff for this client across all polls
-  try {
-    let wrote = false;
-    for (const p of POLLS) {
-      const votes = pollVotes(p.id);
-      if (votes[state.cid] && votes[state.cid].aff !== id) {
-        await dbPatch(`polls/${p.id}/votes/${state.cid}`, { aff: id });
-        wrote = true;
-      }
-    }
-    if (wrote) {
-      state.connErr = false;
-      state.writeErr = '';
-    }
-  } catch (e) {
-    state.connErr = true;
-    state.writeErr = '소속 변경 반영에 실패했습니다.';
-  }
   onDbUpdate();
+  const mine = POLLS.filter((p) => { const v = pollVotes(p.id)[state.cid]; return v && v.aff !== id; });
+  if (mine.length) await save('바꾼 그룹을 저장하지 못했습니다.', async () => {
+    for (const p of mine) await dbPatch(`polls/${p.id}/votes/${state.cid}`, { aff: id });
+  });
 }
-
-function changeAff() {
-  state.aff = '';
-  LS.set('aff', '');
-  render();
-}
+function changeAff() { state.picking = true; state.openSheet = null; render(); scrollTo(0, 0); }
+function keepAff() { state.picking = false; onDbUpdate(); }
 
 async function submitQ() {
-  const el = document.getElementById('qin');
-  const btn = document.getElementById('qbtn');
-  if (!el) return;
-  const text = el.value.trim().slice(0, 300);
+  const el = $('qin'), btn = $('qbtn'), show = $('qaff');
+  const text = el ? el.value.trim().slice(0, 300) : '';
   if (text.length < 2) return;
-  if (btn) btn.disabled = true;
-  try {
-    await dbPost('questions', {
-      cid: state.cid,
-      aff: state.aff || 'ms',
-      text,
-      phase: phase(),
-      t: { '.sv': 'timestamp' },
-    });
-    const curEl = document.getElementById('qin');
-    if (curEl) curEl.value = '';
-    clearWriteErr(true);
-  } catch (e) {
-    handleWriteErr('질문 저장에 실패했습니다. 입력 내용은 보존되었으니 다시 시도해 주세요.');
-    const curEl = document.getElementById('qin');
-    const curBtn = document.getElementById('qbtn');
-    if (curEl && !curEl.value) curEl.value = text;
-    if (curBtn) curBtn.disabled = (curEl ? curEl.value.trim().length < 2 : false);
-  }
+  btn.disabled = true;
+  await save('질문을 저장하지 못했습니다. 쓴 글은 그대로 있으니 다시 눌러 주세요.', async () => {
+    await dbPost('questions', { cid: state.cid, aff: show && !show.checked ? '' : state.aff, text, phase: phase(), t: { '.sv': 'timestamp' } });
+    el.value = '';
+  });
+}
+function editQ(id) { state.editingQ = id; render(); }
+async function saveQEdit(id) {
+  const el = $('qedit-' + id), text = el ? el.value.trim().slice(0, 300) : '';
+  if (text.length < 2) return;
+  if (await save('고친 질문을 저장하지 못했습니다.', () => dbPatch(`questions/${id}`, { text, edited: true }))) { state.editingQ = null; render(); }
 }
 
-function editQ(id) {
-  state.editingQ = id;
+function setArm(key) {
+  clearTimeout(state.armedTimer);
+  state.armed = key;
+  state.armedTimer = setTimeout(() => { if (state.armed === key) { state.armed = null; render(); } }, 5000);
   render();
 }
-
-async function saveQEdit(id, btn) {
-  const el = (btn && btn.closest('.qcard') && btn.closest('.qcard').querySelector('textarea.qin')) || document.getElementById('qedit-' + id);
-  if (!el) return;
-  const text = el.value.trim().slice(0, 300);
-  if (text.length < 2) return;
-  try {
-    await dbPatch(`questions/${id}`, { text, edited: true });
-    state.editingQ = null;
-    clearWriteErr(true);
-  } catch (e) {
-    handleWriteErr('질문 수정 저장에 실패했습니다.');
-  }
-}
-
-async function delQ(id) {
-  const armKey = 'del:' + id;
-  if (state.armed !== armKey) {
-    setArm(armKey);
-    return;
-  }
+async function twice(key, msg, fn) { // 5초 안에 두 번 눌러야 지워짐
+  if (state.armed !== key) { setArm(key); return; }
   state.armed = null;
   clearTimeout(state.armedTimer);
-  try {
-    await dbDel(`questions/${id}`);
-    clearWriteErr(true);
-  } catch (e) {
-    handleWriteErr('질문 삭제에 실패했습니다.');
-  }
+  await save(msg, fn);
 }
+const delQ = (id) => twice('del:' + id, '질문을 지우지 못했습니다.', () => dbDel(`questions/${id}`));
 
 async function vote(pid, key) {
-  if (pollStatus(pid) !== 'open') return;
-  if (!state.aff) return;
-  try {
-    await dbPut(`polls/${pid}/votes/${state.cid}`, {
-      choice: key,
-      aff: state.aff,
-      t: { '.sv': 'timestamp' },
-    });
-    clearWriteErr();
-  } catch (e) {
-    handleWriteErr('투표 저장에 실패했습니다.');
-  }
-}
-
-function openPoll(pid) {
-  state.openSheet = { type: 'poll', id: pid };
+  if (pollStatus(pid) !== 'open' || !state.aff) return;
+  state.sending = pid + key;
   render();
+  await save('투표를 저장하지 못했습니다. 다시 눌러 주세요.', () => dbPut(`polls/${pid}/votes/${state.cid}`, { choice: key, aff: state.aff, t: { '.sv': 'timestamp' } }));
+  if (state.sending === pid + key) { state.sending = ''; render(); }
 }
-
-function openSurvey() {
-  state.openSheet = { type: 'survey' };
-  render();
-}
-
-function closeSheet() {
-  state.openSheet = null;
-  render();
-}
+function openPoll(pid) { state.openSheet = { type: 'poll', id: pid }; render(); }
+function openSurvey() { state.openSheet = { type: 'survey' }; render(); }
+function closeSheet() { state.openSheet = null; if (state.admin) render(); else onDbUpdate(); }
 
 async function submitSurvey() {
-  if (!state.surveyDraft.stars || !state.surveyDraft.helpful) return;
-  const comment = (document.getElementById('srvComment')?.value || state.surveyDraft.comment || '').trim().slice(0, 200);
-  try {
-    await dbPut(`surveys/${state.cid}`, {
-      aff: state.aff || 'ms',
-      stars: state.surveyDraft.stars,
-      helpful: state.surveyDraft.helpful,
-      comment,
-      t: { '.sv': 'timestamp' },
-    });
-    state.openSheet = null;
-    clearWriteErr(true);
-  } catch (e) {
-    handleWriteErr('설문 저장에 실패했습니다.');
-  }
+  const s = state.surveyDraft;
+  if (!s.stars || !s.helpful) return;
+  await save('설문을 보내지 못했습니다. 다시 눌러 주세요.', () => dbPut(`surveys/${state.cid}`, {
+    aff: state.aff, stars: s.stars, helpful: s.helpful, comment: s.comment.trim().slice(0, 200), t: { '.sv': 'timestamp' },
+  }));
 }
 
-/* --- Admin Actions --- */
+/* ---------- 발표자가 하는 일 ---------- */
 let logoTaps = [];
+// 주소 끝에 #admin 을 붙여 한 번이라도 연 기기에서만 로고 5번, Alt+A 가 듣음. 참가자가 우연히 여는 것을 막음
+const mayPresent = () => !DB_URL_ACTIVE || LS.get('presenter', false);
 function tapLogo() {
   const now = Date.now();
-  logoTaps = logoTaps.filter((t) => now - t <= 1500);
-  logoTaps.push(now);
-  if (logoTaps.length >= 5) {
-    logoTaps = [];
-    enterAdmin();
-  }
+  logoTaps = logoTaps.filter((t) => now - t <= 1500).concat(now);
+  if (logoTaps.length >= 5) { logoTaps = []; if (mayPresent()) enterAdmin(); }
 }
-
 function enterAdmin() {
+  LS.set('presenter', true);
   state.admin = true;
   state.openSheet = null;
   try { history.replaceState(null, '', '#admin'); } catch (e) {}
   render();
 }
-
 function exitAdmin() {
   state.admin = false;
   state.openSheet = null;
-  state.dzOpen = false;
   try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
   render();
 }
-
-async function setPollStatus(pid, nextStatus) {
-  try {
-    if (nextStatus === 'open' && !multiOpen()) {
-      for (const p of POLLS) {
-        if (p.id !== pid && pollStatus(p.id) === 'open') {
-          await dbPatch(`polls/${p.id}`, { status: 'closed' });
-        }
-      }
+async function setPollStatus(pid, next) {
+  return save('투표 상태를 바꾸지 못했습니다. 다시 눌러 주세요.', async () => {
+    if (next === 'open') {
+      if (!multiOpen()) for (const p of POLLS) if (p.id !== pid && pollStatus(p.id) === 'open') await dbPatch(`polls/${p.id}`, { status: 'closed' });
+      if (phase() === 'pre') await dbPatch('meta', { phase: 'live' }); // 첫 투표를 열면 그 뒤 질문은 '현장'으로 표시
     }
-    await dbPatch(`polls/${pid}`, { status: nextStatus });
-    clearWriteErr();
-    return true;
-  } catch (e) {
-    handleWriteErr('투표 상태 변경에 실패했습니다.');
-    return false;
-  }
+    await dbPatch(`polls/${pid}`, { status: next });
+    if (next === 'open') { state.openedAt[pid] = Date.now(); LS.set('openedAt', state.openedAt); }
+  });
 }
-
-async function openAllPolls() {
-  try {
-    await dbPatch('meta', { multiOpen: true });
-    for (const p of POLLS) {
-      if (pollStatus(p.id) === 'wait') await dbPatch(`polls/${p.id}`, { status: 'open' });
-    }
-    clearWriteErr();
-  } catch (e) {
-    handleWriteErr('전체 투표 열기에 실패했습니다.');
-  }
+async function showPoll(pid, next) { // 상태를 바꾸고 큰 화면으로 띄움
+  if (await setPollStatus(pid, next)) openPoll(pid);
 }
-
-async function setMultiOpen(on) {
-  try {
-    await dbPatch('meta', { multiOpen: !!on });
-    clearWriteErr();
-  } catch (e) {
-    handleWriteErr('투표 열기 방식 변경에 실패했습니다.');
-  }
+const openAllPolls = () => save('투표를 열지 못했습니다.', async () => {
+  await dbPatch('meta', { multiOpen: true });
+  for (const p of POLLS) if (pollStatus(p.id) === 'wait') await dbPatch(`polls/${p.id}`, { status: 'open' });
+});
+const setMultiOpen = (on) => save('투표 여는 방식을 바꾸지 못했습니다.', () => dbPatch('meta', { multiOpen: !!on }));
+const togglePhase = () => save('질문 구분을 바꾸지 못했습니다.', () => dbPatch('meta', { phase: phase() === 'pre' ? 'live' : 'pre' }));
+function toggleSurveyModal() {
+  const on = !!(state.db.meta && state.db.meta.survey);
+  return save('설문을 열거나 닫지 못했습니다.', () => dbPatch('meta', { survey: !on, surveyAt: on ? 0 : Date.now() }));
 }
-
-async function togglePhase() {
-  const next = phase() === 'pre' ? 'live' : 'pre';
-  try {
-    await dbPatch('meta', { phase: next });
-    clearWriteErr();
-  } catch (e) {
-    handleWriteErr('접수 단계 전환에 실패했습니다.');
-  }
+async function saveReply(id) {
+  const el = $('ansin-' + id), answer = el ? el.value.trim() : '';
+  const data = answer ? { answer, resolved: true, answeredAt: { '.sv': 'timestamp' } } : { answer: null, resolved: false };
+  if (await save('답변을 저장하지 못했습니다.', () => dbPatch(`questions/${id}`, data))) { state.replyingQ = null; render(); }
 }
-
-async function toggleSurveyModal() {
-  const curOn = !!(state.db.meta && state.db.meta.survey);
-  try {
-    await dbPatch('meta', { survey: !curOn, surveyAt: curOn ? 0 : Date.now() });
-    clearWriteErr();
-  } catch (e) {
-    handleWriteErr('설문 모달 제어에 실패했습니다.');
-  }
+function toggleResolve(id) {
+  const q = state.db.questions[id];
+  if (q) return save('표시를 바꾸지 못했습니다.', () => dbPatch(`questions/${id}`, { resolved: !q.resolved }));
 }
+async function copyAllQuestions() {
+  const lines = questions().map(([, q], i) => `${i + 1}. [${[q.phase === 'pre' ? '사전' : '현장', affName(q.aff)].filter(Boolean).join(', ')}] ${q.text}${q.answer ? `\n   답변: ${q.answer}` : ''}`);
+  let ok = true;
+  try { await navigator.clipboard.writeText(lines.join('\n\n')); } catch (e) { ok = false; }
+  const b = $('copyBtn');
+  if (b) { b.textContent = ok ? '복사함' : '복사하지 못함'; setTimeout(render, 1500); }
+}
+const resetPollsOnly = () => twice('resetPolls', '투표를 지우지 못했습니다.', async () => {
+  await dbClear('polls');
+  await dbPatch('meta', { multiOpen: false });
+});
+const resetAll = () => twice('resetAll', '자료를 지우지 못했습니다.', async () => {
+  for (const c of ['questions', 'polls', 'surveys']) await dbClear(c);
+  await dbPut('meta', { phase: 'pre', survey: false, surveyAt: 0, multiOpen: false });
+});
 
+/* 연습용 응답과 질문. 실제 강의용 저장소에서는 단추가 보이지 않음 */
 function buildSimVotes(p) {
-  const batch = {};
-  const existing = pollVotes(p.id);
-  for (const k of Object.keys(existing)) batch[k] = existing[k];
-
-  const groupSizes = { ms: 9, phd: 8, ug: 6, res: 5 }; // 28 simulated participants
-  const opts = ['A', 'B', 'C', 'D'];
+  const batch = Object.assign({}, pollVotes(p.id)), sizes = { ms: 9, phd: 8, ug: 6, res: 5 };
   for (const a of AFFS) {
-    const weights = p.simWeights[a.id];
-    const pool = [];
-    opts.forEach((opt, i) => {
-      for (let c = 0; c < weights[i]; c++) pool.push(opt);
-    });
-    const cnt = groupSizes[a.id];
-    for (let idx = 0; idx < cnt; idx++) {
-      const simId = `sim_${a.id}_${idx + 1}`;
-      const pick = pool[(idx * 3 + p.num + a.id.charCodeAt(0)) % pool.length];
-      batch[simId] = { choice: pick, aff: a.id, t: Date.now() - idx * 1200 };
+    const pool = KEYS.flatMap((k, i) => Array(p.sim[a.id][i]).fill(k));
+    for (let i = 0; i < sizes[a.id]; i++) {
+      batch[`sim_${a.id}_${i + 1}`] = { choice: pool[(i * 3 + p.num + a.id.charCodeAt(0)) % pool.length], aff: a.id, t: Date.now() - i * 1200 };
     }
   }
   return batch;
 }
+function simulateAudience(pid) {
+  return save('연습용 응답을 넣지 못했습니다.', async () => {
+    const now = pollOf(pid) || POLLS.find((p) => pollStatus(p.id) === 'open') || POLLS.find((p) => pollStatus(p.id) === 'closed');
+    for (const p of now ? [now] : POLLS) await dbPut(`polls/${p.id}/votes`, buildSimVotes(p));
+  });
+}
+function simulateQuestions() {
+  const list = [
+    ['ms', 'pre', '논문을 읽을 때 AI가 만든 요약을 어디까지 믿어도 될까요?'],
+    ['phd', 'live', '학위논문에 AI를 썼다고 적을 때 어느 정도까지 적으면 되나요?'],
+    ['ug', 'live', '대학원에 가기 전에 해 보면 좋은 프로젝트가 있을까요?'],
+    ['res', 'live', '연구실에서 AI 사용 기록을 함께 남기는 방법이 궁금합니다.'],
+  ];
+  return save('연습용 질문을 넣지 못했습니다.', async () => {
+    for (const [aff, ph, text] of list) await dbPost('questions', { cid: 'sim_' + aff, aff, text, phase: ph, t: { '.sv': 'timestamp' } });
+  });
+}
 
-async function simulateAudience(targetPid) {
-  try {
-    if (targetPid) {
-      const p = POLLS.find((x) => x.id === targetPid) || POLLS[0];
-      if (pollStatus(p.id) === 'wait') {
-        const ok = await setPollStatus(p.id, 'open');
-        if (!ok) return;
+/* ---------- QR 그리기 (사전 카드와 같은 함수) ---------- */
+const QR = (() => {
+  const GF_EXP = new Uint8Array(512);
+  const GF_LOG = new Uint8Array(256);
+  {
+    let x = 1;
+    for (let i = 0; i < 255; i++) {
+      GF_EXP[i] = x;
+      GF_LOG[x] = i;
+      x <<= 1;
+      if (x & 0x100) x ^= 0x11d;
+    }
+    for (let i = 255; i < 512; i++) GF_EXP[i] = GF_EXP[i - 255];
+  }
+  const gfMul = (a, b) => (a && b ? GF_EXP[GF_LOG[a] + GF_LOG[b]] : 0);
+  const rsGenPoly = (deg) => {
+    let g = [1];
+    for (let i = 0; i < deg; i++) {
+      const next = new Array(g.length + 1).fill(0);
+      const r = GF_EXP[i];
+      for (let j = 0; j < g.length; j++) {
+        next[j] ^= g[j];
+        next[j + 1] ^= gfMul(g[j], r);
       }
-      await dbPut(`polls/${p.id}/votes`, buildSimVotes(p));
-    } else {
-      const active = POLLS.find((p) => pollStatus(p.id) === 'open') || POLLS.find((p) => pollStatus(p.id) === 'closed');
-      if (active) {
-        await dbPut(`polls/${active.id}/votes`, buildSimVotes(active));
-      } else {
-        // When all polls are waiting, populate realistic simulated votes across Poll #1~#6 without opening prematurely
-        for (const p of POLLS) {
-          await dbPut(`polls/${p.id}/votes`, buildSimVotes(p));
+      g = next;
+    }
+    return g;
+  };
+  const rsCompute = (data, ecLen) => {
+    const gen = rsGenPoly(ecLen);
+    const res = new Uint8Array(ecLen);
+    for (let i = 0; i < data.length; i++) {
+      const factor = data[i] ^ res[0];
+      for (let j = 0; j < ecLen - 1; j++) res[j] = res[j + 1];
+      res[ecLen - 1] = 0;
+      if (factor) {
+        for (let j = 0; j < ecLen; j++) res[j] ^= gfMul(gen[j + 1], factor);
+      }
+    }
+    return res;
+  };
+
+  // V1..V8 ECC M (fmtBits=0) and fallback L (fmtBits=1)
+  // { v, ecc, fmtEcc, dataCw, ecPerBlk, b1, d1, b2, d2, align }
+  const SPECS = [
+    { v: 1, ecc: 'M', fmtEcc: 0, dataCw: 16,  ecPerBlk: 10, b1: 1, d1: 16, b2: 0, d2: 0,  align: [] },
+    { v: 2, ecc: 'M', fmtEcc: 0, dataCw: 28,  ecPerBlk: 16, b1: 1, d1: 28, b2: 0, d2: 0,  align: [6, 18] },
+    { v: 3, ecc: 'M', fmtEcc: 0, dataCw: 44,  ecPerBlk: 26, b1: 1, d1: 44, b2: 0, d2: 0,  align: [6, 22] },
+    { v: 4, ecc: 'M', fmtEcc: 0, dataCw: 64,  ecPerBlk: 18, b1: 2, d1: 32, b2: 0, d2: 0,  align: [6, 26] },
+    { v: 5, ecc: 'M', fmtEcc: 0, dataCw: 86,  ecPerBlk: 24, b1: 2, d1: 43, b2: 0, d2: 0,  align: [6, 30] },
+    { v: 6, ecc: 'M', fmtEcc: 0, dataCw: 108, ecPerBlk: 16, b1: 4, d1: 27, b2: 0, d2: 0,  align: [6, 34] },
+    { v: 7, ecc: 'M', fmtEcc: 0, dataCw: 124, ecPerBlk: 18, b1: 4, d1: 31, b2: 0, d2: 0,  align: [6, 22, 38] },
+    { v: 8, ecc: 'M', fmtEcc: 0, dataCw: 154, ecPerBlk: 22, b1: 2, d1: 38, b2: 2, d2: 39, align: [6, 24, 42] },
+    { v: 8, ecc: 'L', fmtEcc: 1, dataCw: 194, ecPerBlk: 24, b1: 2, d1: 97, b2: 0, d2: 0,  align: [6, 24, 42] },
+  ];
+
+  const bchFormat = (fmtEcc, mask) => {
+    const data = (fmtEcc << 3) | mask;
+    let rem = data << 10;
+    const gen = 0x537;
+    for (let i = 14; i >= 10; i--) {
+      if ((rem >> i) & 1) rem ^= gen << (i - 10);
+    }
+    return ((data << 10) | rem) ^ 0x5412;
+  };
+
+  const golayVersion = (v) => {
+    let rem = v << 12;
+    const gen = 0x1f25;
+    for (let i = 17; i >= 12; i--) {
+      if ((rem >> i) & 1) rem ^= gen << (i - 12);
+    }
+    return (v << 12) | rem;
+  };
+
+  const maskFn = (id, r, c) => {
+    switch (id) {
+      case 0: return ((r + c) % 2) === 0;
+      case 1: return (r % 2) === 0;
+      case 2: return (c % 3) === 0;
+      case 3: return ((r + c) % 3) === 0;
+      case 4: return ((Math.floor(r / 2) + Math.floor(c / 3)) % 2) === 0;
+      case 5: return (((r * c) % 2) + ((r * c) % 3)) === 0;
+      case 6: return ((((r * c) % 2) + ((r * c) % 3)) % 2) === 0;
+      case 7: return ((((r + c) % 2) + ((r * c) % 3)) % 2) === 0;
+      default: return false;
+    }
+  };
+
+  const penalty = (mat, n) => {
+    let score = 0;
+    // N1: 5+ consecutive same color in row/col
+    for (let r = 0; r < n; r++) {
+      let runR = 1, runC = 1;
+      for (let c = 1; c < n; c++) {
+        if (mat[r][c] === mat[r][c - 1]) runR++;
+        else { if (runR >= 5) score += 3 + (runR - 5); runR = 1; }
+        if (mat[c][r] === mat[c - 1][r]) runC++;
+        else { if (runC >= 5) score += 3 + (runC - 5); runC = 1; }
+      }
+      if (runR >= 5) score += 3 + (runR - 5);
+      if (runC >= 5) score += 3 + (runC - 5);
+    }
+    // N2: 2x2 blocks
+    for (let r = 0; r < n - 1; r++) {
+      for (let c = 0; c < n - 1; c++) {
+        const v = mat[r][c];
+        if (v === mat[r][c + 1] && v === mat[r + 1][c] && v === mat[r + 1][c + 1]) score += 3;
+      }
+    }
+    // N3: 1:1:3:1:1 finder-like patterns
+    const checkPat = (arr) => {
+      let p = 0;
+      for (let i = 0; i <= arr.length - 11; i++) {
+        if (arr[i]===1 && arr[i+1]===0 && arr[i+2]===1 && arr[i+3]===1 && arr[i+4]===1 &&
+            arr[i+5]===0 && arr[i+6]===1 && arr[i+7]===0 && arr[i+8]===0 && arr[i+9]===0 && arr[i+10]===0) p += 40;
+        if (arr[i]===0 && arr[i+1]===0 && arr[i+2]===0 && arr[i+3]===0 && arr[i+4]===1 &&
+            arr[i+5]===0 && arr[i+6]===1 && arr[i+7]===1 && arr[i+8]===1 && arr[i+9]===0 && arr[i+10]===1) p += 40;
+      }
+      return p;
+    };
+    for (let r = 0; r < n; r++) {
+      score += checkPat(mat[r]);
+      const col = new Array(n);
+      for (let c = 0; c < n; c++) col[c] = mat[c][r];
+      score += checkPat(col);
+    }
+    // N4: dark ratio
+    let dark = 0;
+    for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) if (mat[r][c]) dark++;
+    const pct = (dark * 100) / (n * n);
+    score += Math.floor(Math.abs(pct - 50) / 5) * 10;
+    return score;
+  };
+
+  function encode(text) {
+    const str = String(text);
+    const enc = new TextEncoder();
+    const bytes = enc.encode(str);
+    const maxCap = Math.floor((SPECS[SPECS.length - 1].dataCw * 8 - 12) / 8);
+    let payload = bytes;
+    let truncated = false;
+    if (bytes.length > maxCap) {
+      truncated = true;
+      let safeStr = '';
+      for (const ch of str) {
+        const next = safeStr + ch;
+        if (enc.encode(next).length > maxCap) break;
+        safeStr = next;
+      }
+      payload = enc.encode(safeStr);
+    }
+
+    let spec = null;
+    for (const s of SPECS) {
+      if (12 + payload.length * 8 <= s.dataCw * 8) {
+        spec = s;
+        break;
+      }
+    }
+    if (!spec) spec = SPECS[SPECS.length - 1];
+
+    // Bit buffer
+    const bits = [];
+    const pushBits = (val, len) => {
+      for (let i = len - 1; i >= 0; i--) bits.push((val >> i) & 1);
+    };
+    pushBits(0b0100, 4); // Byte mode
+    pushBits(payload.length, 8);
+    for (const b of payload) pushBits(b, 8);
+    const totalBits = spec.dataCw * 8;
+    const term = Math.min(4, totalBits - bits.length);
+    for (let i = 0; i < term; i++) bits.push(0);
+    while (bits.length % 8 !== 0) bits.push(0);
+    const padBytes = [0xec, 0x11];
+    let pIdx = 0;
+    while (bits.length < totalBits) {
+      pushBits(padBytes[pIdx % 2], 8);
+      pIdx++;
+    }
+
+    const dataCw = new Uint8Array(spec.dataCw);
+    for (let i = 0; i < spec.dataCw; i++) {
+      let v = 0;
+      for (let b = 0; b < 8; b++) v = (v << 1) | bits[i * 8 + b];
+      dataCw[i] = v;
+    }
+
+    // Split blocks & compute ECC
+    const blocks = [];
+    const ecBlocks = [];
+    let offset = 0;
+    for (let i = 0; i < spec.b1; i++) {
+      const blk = dataCw.slice(offset, offset + spec.d1);
+      blocks.push(blk);
+      ecBlocks.push(rsCompute(blk, spec.ecPerBlk));
+      offset += spec.d1;
+    }
+    for (let i = 0; i < spec.b2; i++) {
+      const blk = dataCw.slice(offset, offset + spec.d2);
+      blocks.push(blk);
+      ecBlocks.push(rsCompute(blk, spec.ecPerBlk));
+      offset += spec.d2;
+    }
+
+    // Interleave data then EC codewords
+    const finalCw = [];
+    const maxDataLen = Math.max(spec.d1, spec.d2);
+    for (let i = 0; i < maxDataLen; i++) {
+      for (const blk of blocks) if (i < blk.length) finalCw.push(blk[i]);
+    }
+    for (let i = 0; i < spec.ecPerBlk; i++) {
+      for (const ec of ecBlocks) finalCw.push(ec[i]);
+    }
+
+    const n = spec.v * 4 + 17;
+    const base = Array.from({ length: n }, () => new Int8Array(n).fill(-1));
+    const func = Array.from({ length: n }, () => new Uint8Array(n));
+
+    const setFunc = (r, c, val) => {
+      if (r >= 0 && r < n && c >= 0 && c < n) {
+        base[r][c] = val ? 1 : 0;
+        func[r][c] = 1;
+      }
+    };
+
+    const placeFinder = (tr, tc) => {
+      for (let r = -1; r <= 7; r++) {
+        for (let c = -1; c <= 7; c++) {
+          const rr = tr + r, cc = tc + c;
+          if (rr < 0 || rr >= n || cc < 0 || cc >= n) continue;
+          const on = (r >= 0 && r <= 6 && c >= 0 && c <= 6) &&
+                     (r === 0 || r === 6 || c === 0 || c === 6 || (r >= 2 && r <= 4 && c >= 2 && c <= 4));
+          setFunc(rr, cc, on ? 1 : 0);
+        }
+      }
+    };
+    placeFinder(0, 0);
+    placeFinder(0, n - 7);
+    placeFinder(n - 7, 0);
+
+    // Alignment patterns
+    for (const ar of spec.align) {
+      for (const ac of spec.align) {
+        if ((ar <= 8 && ac <= 8) || (ar <= 8 && ac >= n - 8) || (ar >= n - 8 && ac <= 8)) continue;
+        for (let r = -2; r <= 2; r++) {
+          for (let c = -2; c <= 2; c++) {
+            const on = Math.abs(r) === 2 || Math.abs(c) === 2 || (r === 0 && c === 0);
+            setFunc(ar + r, ac + c, on ? 1 : 0);
+          }
         }
       }
     }
-    clearWriteErr();
-  } catch (e) {
-    handleWriteErr('가상 청중 시뮬레이션 저장에 실패했습니다.');
-  }
-}
 
-async function simulateQuestions() {
-  const samples = [
-    { aff: 'ms', phase: 'pre', text: '석사 1년차입니다. 조선·방산 분야 공고에서 ROS2와 Python/C++ 중 실제로 무엇을 더 깊게 보는지 궁금합니다.' },
-    { aff: 'phd', phase: 'live', text: 'PINN에서 지배방정식 항의 가중치(λ_PDE) 튜닝이 불안정할 때 실험 데이터와 균형을 맞추는 실전 팁이 있을까요?' },
-    { aff: 'ug', phase: 'live', text: '학부연구생도 OpenFAST 매뉴얼북처럼 트러블슈팅 문서를 GitHub에 정리하면 수시채용 포트폴리오로 인정받나요?' },
-    { aff: 'res', phase: 'live', text: 'AI를 쓴 과제에서 질문 기록을 연구노트 부록에 남길 때 권장하는 최소 기록 포맷이 있나요?' },
-  ];
-  try {
-    for (const s of samples) {
-      await dbPost('questions', {
-        cid: 'sim_' + s.aff,
-        aff: s.aff,
-        text: s.text,
-        phase: s.phase,
-        t: { '.sv': 'timestamp' },
-      });
+    // Timing patterns
+    for (let i = 8; i < n - 8; i++) {
+      const v = (i % 2) === 0 ? 1 : 0;
+      if (!func[6][i]) setFunc(6, i, v);
+      if (!func[i][6]) setFunc(i, 6, v);
     }
-    clearWriteErr();
-  } catch (e) {
-    handleWriteErr('예시 질문 등록에 실패했습니다.');
-  }
-}
 
-async function saveReply(id, btn) {
-  const el = (btn && btn.closest('.qcard') && btn.closest('.qcard').querySelector('textarea.qin')) || document.getElementById('ansin-' + id);
-  if (!el) return;
-  const answer = el.value.trim();
-  try {
-    if (!answer) {
-      await dbPatch(`questions/${id}`, { answer: null, resolved: false });
-    } else {
-      await dbPatch(`questions/${id}`, { answer, resolved: true, answeredAt: { '.sv': 'timestamp' } });
-    }
-    state.replyingQ = null;
-    clearWriteErr(true);
-  } catch (e) {
-    handleWriteErr('답변 저장에 실패했습니다.');
-  }
-}
-
-async function toggleResolve(id) {
-  const q = state.db.questions[id];
-  if (!q) return;
-  try {
-    await dbPatch(`questions/${id}`, { resolved: !q.resolved });
-    clearWriteErr();
-  } catch (e) {
-    handleWriteErr('처리 상태 변경에 실패했습니다.');
-  }
-}
-
-async function copyAllQuestions() {
-  const qsList = Object.entries(state.db.questions || {}).sort((a, b) => (b[1].t || 0) - (a[1].t || 0));
-  const lines = qsList.map(([, q], idx) => {
-    const a = affObj(q.aff);
-    const ph = qPhase(q) === 'pre' ? '사전' : '현장';
-    const ans = q.answer ? `\n  [답변] ${q.answer}` : '';
-    return `${idx + 1}. [${ph} · ${a.name}] ${q.text}${ans}`;
-  });
-  const text = lines.join('\n\n') || '등록된 질문이 없습니다.';
-  try {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      await navigator.clipboard.writeText(text);
-    }
-  } catch (e) {}
-  const btn = document.getElementById('copyBtn');
-  if (btn) {
-    const orig = btn.textContent;
-    btn.textContent = '복사 완료';
-    setTimeout(() => { if (document.getElementById('copyBtn')) document.getElementById('copyBtn').textContent = orig; }, 1400);
-  }
-}
-
-async function resetPollsOnly() {
-  if (state.armed !== 'resetPolls') { setArm('resetPolls'); return; }
-  state.armed = null;
-  clearTimeout(state.armedTimer);
-  try {
-    await dbClear('polls');
-    await dbPatch('meta', { multiOpen: false });
-    clearWriteErr(true);
-  } catch (e) {
-    handleWriteErr('투표 초기화에 실패했습니다.');
-  }
-}
-
-async function resetAll() {
-  if (state.armed !== 'resetAll') { setArm('resetAll'); return; }
-  state.armed = null;
-  clearTimeout(state.armedTimer);
-  try {
-    await dbClear('questions');
-    await dbClear('polls');
-    await dbClear('surveys');
-    await dbPut('meta', { phase: 'pre', survey: false, surveyAt: 0, multiOpen: false });
-    clearWriteErr(true);
-  } catch (e) {
-    handleWriteErr('전체 초기화에 실패했습니다.');
-  }
-}
-
-/* =========================================================================
-   Rendering Views
-   ========================================================================= */
-function renderHeader() {
-  const a = state.aff ? affObj(state.aff) : null;
-  const tIcon = effectiveTheme() === 'dark' ? '🌙 다크' : '☀ 라이트';
-  return `
-    <header class="hdr ${state.admin ? 'adm' : ''}">
-      <div class="brand" id="brandTap" title="ACPS Live (발표자 모드: 5회 연속 탭 또는 Alt+A)">
-        <div class="mark">ACPS</div>
-        <div class="logo">
-          <div class="ttl">${esc(CONFIG.EVENT_TITLE)}</div>
-          <div class="sub">${esc(CONFIG.EVENT_SUB)}</div>
-        </div>
-      </div>
-      <div class="hdr-acts">
-        <button class="theme-btn" id="themeBtn" type="button" onclick="toggleTheme()" aria-label="라이트 다크 전환">${tIcon}</button>
-        ${state.admin
-          ? `<span class="adm-tag">발표자</span><button class="adm-exit" type="button" onclick="exitAdmin()">나가기</button>`
-          : (a ? `<button class="mybadge" type="button" onclick="changeAff()" title="참여 그룹 변경"><span class="dot" style="background:${a.color}"></span>${esc(a.name)}</button>` : '')}
-      </div>
-    </header>
-  `;
-}
-
-function renderConnBanner() {
-  if (DB_URL_ACTIVE && (state.connErr || state.writeErr)) {
-    const msg = state.writeErr
-      ? `⚠ 실시간 연결 불안정 — ${esc(state.writeErr)}`
-      : '⚠ 실시간 연결 불안정 — 2.5초 주기 폴링 모드로 자동 전환 중';
-    return `<div class="conn err" id="connBanner" role="alert"><span>${msg}</span></div>`;
-  }
-  if (!DB_URL_ACTIVE) {
-    return `<div class="conn local" id="connBanner"><span>로컬·리허설 모드 (브라우저 탭 간 실시간 동기화)</span><a href="${esc(DEMO_URL_RESOLVED)}" style="color:inherit;font-weight:800;text-decoration:underline;white-space:nowrap;flex-shrink:0;">카드뉴스 ↗</a></div>`;
-  }
-  return `<div class="conn" id="connBanner" hidden></div>`;
-}
-
-function renderOnboard() {
-  return `
-    <div class="onb">
-      <span class="onb-eyebrow">10초 참여 설정 · 익명 보장</span>
-      <h2>참여 그룹을 선택해 주세요</h2>
-      <p>투표 시 과정별(그룹별) 인식 비교 차트에만 익명으로 집계되며, 상단 배지에서 언제든 바꿀 수 있습니다.</p>
-      <div class="affs">
-        ${AFFS.map((a) => `
-          <button class="aff" type="button" onclick="pickAff('${a.id}')">
-            <span class="aff-l">
-              <span class="dot" style="background:${a.color}"></span>
-              <span>${esc(a.name)}<small>${esc(a.desc)}</small></span>
-            </span>
-            <span style="color:var(--ink-3);font-weight:800;">→</span>
-          </button>
-        `).join('')}
-      </div>
-      <div class="priv">
-        ※ 이름·학번·이메일 등 개인정보를 수집하지 않으며, 질문과 투표는 강의실 소통·통계 용도로만 사용됩니다. (동명대학교 전기제어학부 자율운항시스템전공 조교수 · ACPS Lab)
-      </div>
-    </div>
-  `;
-}
-
-function renderPollRow(p) {
-  const st = pollStatus(p.id);
-  const votes = Object.keys(pollVotes(p.id)).length;
-  const mine = pollVotes(p.id)[state.cid];
-  return `
-    <button class="pollrow ${st === 'open' ? 'is-open' : 'is-closed'}" type="button" onclick="openPoll('${p.id}')">
-      <div class="pr-main">
-        <div class="pr-meta">
-          <span class="st-pill ${st === 'open' ? 'st-open' : 'st-closed'}">${st === 'open' ? '<span class="live-dot" aria-hidden="true"></span>진행 중' : '마감 · 결과'}</span>
-          <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);font-weight:700;">${p.page}쪽 · ${votes}명</span>
-          ${mine ? `<span class="badge mine">선택: ${esc(mine.choice)}</span>` : ''}
-        </div>
-        <div class="pr-ttl">${esc(p.slide_title)}</div>
-      </div>
-      <span class="pr-act">${st === 'open' ? (mine ? '변경' : '투표') : '해설'}</span>
-    </button>
-  `;
-}
-
-function renderQuestionCard(id, q, isAdminView) {
-  const a = affObj(q.aff);
-  const ph = qPhase(q);
-  const mine = q.cid === state.cid;
-  const isEditing = state.editingQ === id;
-  const isReplying = state.replyingQ === id;
-  const armedDel = state.armed === 'del:' + id;
-
-  return `
-    <article class="qcard" data-qid="${esc(id)}">
-      <div class="qcard-top">
-        <div class="qbadges">
-          <span class="badge g" style="background:${a.color}">${esc(a.name)}</span>
-          <span class="badge ${ph === 'pre' ? 'pre' : 'live'}">${ph === 'pre' ? '사전' : '현장'}</span>
-          ${mine ? `<span class="badge mine">내 질문</span>` : ''}
-          ${q.edited ? `<span class="badge edited">수정됨</span>` : ''}
-          ${q.resolved ? `<span class="badge done">처리함</span>` : ''}
-        </div>
-        <span class="qtime">${fmtTime(q.t)}</span>
-      </div>
-
-      ${isEditing ? `
-        <textarea class="qin" id="qedit-${esc(id)}" maxlength="300">${esc(q.text)}</textarea>
-        <div class="qacts">
-          <button class="btn sm" type="button" data-act="save-edit" data-qid="${esc(id)}">저장</button>
-          <button class="btn sm sec" type="button" data-act="cancel-edit">취소</button>
-        </div>
-      ` : `<div class="qtxt">${esc(q.text)}</div>`}
-
-      ${q.answer ? `
-        <div class="ans">
-          <div class="ans-lbl">발표자 공식 답변</div>
-          <div>${esc(q.answer)}</div>
-        </div>
-      ` : ''}
-
-      ${!isAdminView && mine && !isEditing ? `
-        <div class="qacts">
-          ${!q.answer ? `<button class="btn sm sec" type="button" data-act="edit-q" data-qid="${esc(id)}">수정</button>` : ''}
-          <button class="btn sm ${armedDel ? 'danger' : 'sec'}" type="button" data-act="del-q" data-qid="${esc(id)}">${armedDel ? '삭제 확인 (5초 내)' : '삭제'}</button>
-        </div>
-      ` : ''}
-
-      ${isAdminView ? `
-        <div class="qacts">
-          <button class="btn sm" type="button" data-act="toggle-reply" data-qid="${esc(id)}">${q.answer ? '답변 수정' : '답변 달기'}</button>
-          <button class="btn sm sec" type="button" data-act="toggle-resolve" data-qid="${esc(id)}">${q.resolved ? '처리 해제' : '처리함 표시'}</button>
-          <button class="btn sm ${armedDel ? 'danger' : 'sec'}" type="button" data-act="del-q" data-qid="${esc(id)}">${armedDel ? '정말 삭제?' : '질문 삭제'}</button>
-        </div>
-        ${isReplying ? `
-          <div style="margin-top:8px;">
-            <textarea class="qin" id="ansin-${esc(id)}" placeholder="발표자 답변을 입력하세요 (빈 값 저장 시 답변 삭제)" style="min-height:66px;">${esc(q.answer || '')}</textarea>
-            <div class="qacts">
-              <button class="btn sm teal" type="button" data-act="save-reply" data-qid="${esc(id)}">답변 저장</button>
-              <button class="btn sm sec" type="button" data-act="cancel-reply">취소</button>
-            </div>
-          </div>
-        ` : ''}
-      ` : ''}
-    </article>
-  `;
-}
-
-function renderAudienceBoard() {
-  const activePolls = POLLS.filter((p) => pollStatus(p.id) !== 'wait');
-  const qEntries = Object.entries(state.db.questions || {}).sort((a, b) => (b[1].t || 0) - (a[1].t || 0));
-  const preCnt = qEntries.filter(([, q]) => qPhase(q) === 'pre').length;
-  const liveCnt = qEntries.length - preCnt;
-  const ph = phase();
-  const m = state.db.meta || {};
-  const mySurvey = state.db.surveys && state.db.surveys[state.cid];
-
-  return `
-    ${m.survey && !mySurvey ? `
-      <div class="srv-banner">
-        <div>
-          <div style="font-size:13.5px;font-weight:800;">특강 1분 만족도 · 한줄소감 설문이 열렸습니다</div>
-          <div style="font-size:11.5px;opacity:.9;">별점과 한줄 의견을 남겨 주세요.</div>
-        </div>
-        <button type="button" onclick="openSurvey()">설문 참여 →</button>
-      </div>
-    ` : ''}
-
-    ${activePolls.length ? `
-      <section class="polls-sec">
-        <div class="sec-lbl">
-          <span>실시간 투표 (투표 1~6)</span>
-          <span>${activePolls.length} / ${POLLS.length} 활성화</span>
-        </div>
-        ${activePolls.map(renderPollRow).join('')}
-      </section>
-    ` : ''}
-
-    <section class="card">
-      <div class="qcomp-top">
-        <h3>익명 질문 남기기</h3>
-        <span class="phase-tag ${ph === 'live' ? 'live' : ''}">${ph === 'pre' ? '사전 질문 접수 중' : '현장 실시간 접수 중'}</span>
-      </div>
-      <textarea class="qin" id="qin" maxlength="300" placeholder="연구, 진로, AI 활용법, 디지털 트윈 등 무엇이든 익명으로 질문해 주세요 (2자 이상)."></textarea>
-      <div class="qcomp-foot">
-        <span class="cnt" id="cnt">0 / 300</span>
-        <button class="btn" id="qbtn" type="button" onclick="submitQ()" disabled>등록</button>
-      </div>
-    </section>
-
-    <div class="qhead">
-      <span>실시간 질문판</span>
-      <span class="qhead-counts">전체 ${qEntries.length} · 사전 ${preCnt} · 현장 ${liveCnt}</span>
-    </div>
-
-    <div class="qlist" id="qList">
-      ${qEntries.length
-        ? qEntries.map(([id, q]) => renderQuestionCard(id, q, false)).join('')
-        : `<div class="empty">아직 등록된 질문이 없습니다.<br>첫 번째 질문을 남겨 보세요</div>`}
-    </div>
-  `;
-}
-
-function renderResults(p, st) {
-  const votesObj = pollVotes(p.id);
-  const votes = Object.values(votesObj);
-  const total = votes.length;
-  const isClosed = st === 'closed';
-  const gmap = groupMap(p.id);
-
-  // Tally per group
-  const groupStats = AFFS.map((a) => {
-    const gv = votes.filter((v) => v.aff === a.id);
-    const counts = { A: 0, B: 0, C: 0, D: 0 };
-    gv.forEach((v) => { if (counts[v.choice] !== undefined) counts[v.choice]++; });
-    let topKey = '-';
-    let topCnt = 0;
-    for (const k of ['A', 'B', 'C', 'D']) {
-      if (counts[k] > topCnt) { topCnt = counts[k]; topKey = k; }
-    }
-    const pct = gv.length ? Math.round((topCnt / gv.length) * 100) : 0;
-    return {
-      aff: a,
-      blindName: gmap[a.id],
-      total: gv.length,
-      topKey,
-      pct,
-    };
-  });
-
-  if (isClosed) {
-    groupStats.sort((x, y) => (y.pct - x.pct) || (y.total - x.total));
-  } else {
-    groupStats.sort((x, y) => x.blindName.localeCompare(y.blindName));
-  }
-
-  // Tally overall distribution
-  const overall = p.options.map((opt, idx) => {
-    const c = votes.filter((v) => v.choice === opt.key).length;
-    const pct = total ? Math.round((c / total) * 100) : 0;
-    return { opt, c, pct, color: OPT_COLORS[idx % OPT_COLORS.length] };
-  });
-
-  const rDataEntries = Object.entries(p.reveal_data || {});
-
-  return `
-    <div class="res-sec">
-      <div class="res-ttl">
-        <span>${isClosed ? '과정별(그룹별) 가장 많은 답' : '그룹별(블라인드) 실시간 집계'}</span>
-        <span style="font-family:var(--font-mono);font-size:12px;">총 ${total}명 참여</span>
-      </div>
-
-      <div class="gcards">
-        ${groupStats.map((gs) => `
-          <div class="gcard">
-            <div class="ga">${gs.total ? `${gs.topKey} (${gs.pct}%)` : '-'}</div>
-            <div class="gp">
-              <div class="gn" style="color:${isClosed ? gs.aff.color : 'var(--ink)'};">${esc(isClosed ? gs.aff.name : gs.blindName)}</div>
-              <div class="gt">${gs.total}명 응답</div>
-            </div>
-          </div>
-        `).join('')}
-      </div>
-
-      <div class="res-ttl"><span>전체 분포</span></div>
-      <div class="rrows">
-        ${overall.map((r) => `
-          <div class="rrow">
-            <div class="rrow-top">
-              <span>${esc(r.opt.key)}. ${esc(r.opt.text)}${isClosed && p.correct_option === r.opt.key ? `<span class="ans-tag">정답</span>` : ''}</span>
-              <span style="font-family:var(--font-mono);white-space:nowrap;">${r.c}명 (${r.pct}%)</span>
-            </div>
-            <div class="track"><div class="fill" style="width:${r.pct}%;background:${r.color};"></div></div>
-          </div>
-        `).join('')}
-      </div>
-
-      ${isClosed ? `
-        <div class="reveal-note done">
-          <div style="font-weight:800;margin-bottom:4px;">데이터 해설 &amp; 핵심 공개</div>
-          <div>${esc(p.reveal_note)}</div>
-          ${rDataEntries.length ? `
-            <div class="rdata-pills">
-              ${rDataEntries.map(([k, v]) => `<span class="rdata-pill">${esc(k)}: ${esc(v)}</span>`).join('')}
-            </div>
-          ` : ''}
-          <div class="hint-line">💡 ${esc(p.group_insight_hint)}</div>
-        </div>
-      ` : `
-        <div class="reveal-note">
-          현재는 과정(그룹)명을 가린 <b>블라인드 모드(그룹 A~D)</b>입니다. 발표자가 투표를 마감하면 실제 과정별 명칭과 데이터 해설이 공개됩니다.
-        </div>
-      `}
-    </div>
-  `;
-}
-
-function renderPollModal(pid) {
-  const p = POLLS.find((x) => x.id === pid);
-  if (!p) return '';
-  const st = pollStatus(p.id);
-  const mine = pollVotes(p.id)[state.cid];
-  const canVote = st === 'open';
-
-  const svgHtml = (st === 'closed' && POLL_SVGS_REVEAL[p.id]) ? POLL_SVGS_REVEAL[p.id] : POLL_SVGS[p.id];
-
-  return `
-    <div class="sheet" role="dialog" aria-modal="true" aria-label="예측 투표 ${p.num}">
-      <div class="grip"></div>
-      <div class="sheet-hdr">
-        <div>
-          <div class="poll-submeta">
-            <span class="st-pill ${st === 'open' ? 'st-open' : 'st-closed'}">${st === 'open' ? '<span class="live-dot" aria-hidden="true"></span>투표 진행 중' : '투표 마감 · 해설 공개'}</span>
-            <span>${esc(p.session)} · 슬라이드 ${p.page}쪽</span>
-          </div>
-          <h3>${esc(p.slide_title)}</h3>
-          <div class="poll-q"><b>Q${p.num}. 결과를 보기 전에 골라 보세요</b>${esc(p.question)}</div>
-        </div>
-        <button class="close-x" type="button" onclick="closeSheet()" aria-label="창 닫기">✕</button>
-      </div>
-
-      ${svgHtml ? `<div class="poll-svg">${svgHtml}</div>` : ''}
-
-      <div class="opts">
-        ${p.options.map((o) => {
-          const picked = mine && mine.choice === o.key;
-          return `
-            <button class="opt poll-opt ${picked ? 'picked' : ''}" type="button" data-opt="${esc(o.key)}" ${canVote ? `onclick="vote('${p.id}','${o.key}')"` : 'disabled'}>
-              <span class="k">${esc(o.key)}</span>
-              <span>${esc(o.text)}</span>
-            </button>
-          `;
-        }).join('')}
-      </div>
-
-      ${renderResults(p, st)}
-    </div>
-  `;
-}
-
-function renderSurveyModal() {
-  const mySurvey = state.db.surveys && state.db.surveys[state.cid];
-  const s = state.surveyDraft;
-  return `
-    <div class="sheet" role="dialog" aria-modal="true" aria-label="1분 만족도 설문">
-      <div class="grip"></div>
-      <div class="sheet-hdr">
-        <div>
-          <div class="poll-submeta"><span class="badge pre">1분 피드백 설문</span><span>익명 저장</span></div>
-          <h3>오늘 특강은 어떠셨나요?</h3>
-        </div>
-        <button class="close-x" type="button" onclick="closeSheet()" aria-label="창 닫기">✕</button>
-      </div>
-
-      ${mySurvey ? `
-        <div class="reveal-note done" style="margin-top:10px;">
-          <b>소중한 피드백 감사합니다</b> (${mySurvey.stars}★ · ${esc(mySurvey.helpful)})<br>
-          ${mySurvey.comment ? `한줄소감: "${esc(mySurvey.comment)}"` : ''}
-        </div>
-      ` : `
-        <div style="margin-top:10px;">
-          <div style="font-size:13px;font-weight:800;color:var(--ink-2);">1. 전반적 만족도 (별점 선택)</div>
-          <div class="stars">
-            ${[1, 2, 3, 4, 5].map((n) => `
-              <button class="star-btn ${s.stars === n ? 'on' : ''}" type="button" onclick="state.surveyDraft.stars=${n};render()">★ ${n}</button>
-            `).join('')}
-          </div>
-
-          <div style="font-size:13px;font-weight:800;color:var(--ink-2);">2. 실제 연구·취업 준비에 도움이 되었나요?</div>
-          <div class="help-picks">
-            ${['매우 도움', '도움', '보통'].map((h) => `
-              <button class="help-btn ${s.helpful === h ? 'on' : ''}" type="button" onclick="state.surveyDraft.helpful='${h}';render()">${h}</button>
-            `).join('')}
-          </div>
-
-          <div style="font-size:13px;font-weight:800;color:var(--ink-2);margin-bottom:6px;">3. 한줄소감 / 개선 의견 (선택, 200자 이내)</div>
-          <textarea class="qin" id="srvComment" maxlength="200" placeholder="가장 인상 깊었던 점이나 연구실에 바로 적용할 1가지를 적어주세요." style="min-height:68px;">${esc(s.comment)}</textarea>
-
-          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
-            <button class="btn sec" type="button" onclick="closeSheet()">나중에 하기</button>
-            <button class="btn teal" type="button" onclick="submitSurvey()" ${(!s.stars || !s.helpful) ? 'disabled' : ''}>제출하기</button>
-          </div>
-        </div>
-      `}
-    </div>
-  `;
-}
-
-function renderAdmin() {
-  const qEntries = Object.entries(state.db.questions || {}).sort((a, b) => (b[1].t || 0) - (a[1].t || 0));
-  const unans = qEntries.filter(([, q]) => !q.answer && !q.resolved).length;
-  let totalVotes = 0;
-  const activeGroups = new Set();
-  POLLS.forEach((p) => {
-    Object.values(pollVotes(p.id)).forEach((v) => {
-      totalVotes++;
-      if (v.aff) activeGroups.add(v.aff);
-    });
-  });
-  qEntries.forEach(([, q]) => { if (q.aff) activeGroups.add(q.aff); });
-
-  const surveys = Object.values(state.db.surveys || {});
-  const avgStars = surveys.length ? (surveys.reduce((acc, x) => acc + (x.stars || 0), 0) / surveys.length).toFixed(1) : '-';
-  const ph = phase();
-  const surveyOpen = !!(state.db.meta && state.db.meta.survey);
-
-  return `
-    <div class="tabs">
-      <button class="tab ${state.adminTab === 'ops' ? 'on' : ''}" type="button" onclick="state.adminTab='ops';render()">운영</button>
-      <button class="tab ${state.adminTab === 'qs' ? 'on' : ''}" type="button" onclick="state.adminTab='qs';render()">질문 ${qEntries.length} (미답변 ${unans})</button>
-    </div>
-
-    <div class="stats">
-      <div class="stat"><div class="v">${qEntries.length}</div><div class="l">등록 질문</div></div>
-      <div class="stat"><div class="v">${totalVotes}</div><div class="l">누적 투표</div></div>
-      <div class="stat"><div class="v">${activeGroups.size} / 4</div><div class="l">참여 그룹</div></div>
-      <div class="stat"><div class="v">${avgStars === '-' ? '-' : '★' + avgStars}</div><div class="l">만족도 (${surveys.length}명)</div></div>
-    </div>
-
-    ${state.adminTab === 'ops' ? `
-      <section class="card" style="display:flex;flex-direction:column;gap:10px;">
-        <div style="font-size:14px;font-weight:800;">빠른 운영 제어 &amp; 리허설 시뮬레이터</div>
-        <div style="display:flex;flex-wrap:wrap;gap:7px;">
-          <button class="btn sm" type="button" onclick="togglePhase()">접수 단계: ${ph === 'pre' ? '사전 → 현장 전환' : '현장 → 사전 전환'}</button>
-          <button class="btn sm teal" type="button" onclick="simulateAudience()">가상 청중 응답 시뮬레이터</button>
-          <button class="btn sm sec" type="button" onclick="simulateQuestions()">예시 질문 4건 추가</button>
-          <button class="btn sm ${surveyOpen ? 'amber' : 'sec'}" type="button" onclick="toggleSurveyModal()">1분 설문 모달 ${surveyOpen ? '닫기' : '열기'}</button>
-        </div>
-        ${surveys.length ? `
-          <div style="padding:10px 12px;border-radius:11px;background:var(--sheet-card);border:1px solid var(--line-2);font-size:12.5px;">
-            <b>설문 현황 (${surveys.length}건, 평균 ★${avgStars}):</b>
-            ${['매우 도움', '도움', '보통'].map((h) => `${h} ${surveys.filter((x) => x.helpful === h).length}명`).join(' · ')}
-            ${surveys.filter((x) => x.comment).slice(0, 3).map((x) => `<div style="margin-top:4px;color:var(--ink-2);">• "${esc(x.comment)}"</div>`).join('')}
-          </div>
-        ` : ''}
-      </section>
-
-      <div class="sec-lbl"><span>6개 투표 제어 (투표 1~6)</span><span>${multiOpen() ? '동시 열기 모드: 여러 투표 함께 진행' : '1개 오픈 시 타 투표 자동 마감'}</span></div>
-      <section class="card" style="display:flex;flex-direction:column;gap:8px;">
-        <div style="display:flex;flex-wrap:wrap;gap:7px;">
-          ${POLLS.some((p) => pollStatus(p.id) === 'wait') ? `<button class="btn sm teal" type="button" onclick="openAllPolls()">모든 투표 한 번에 열기</button>` : ''}
-          ${multiOpen() ? `<button class="btn sm sec" type="button" onclick="setMultiOpen(false)">한 개씩 여는 방식으로 돌아가기</button>` : ''}
-        </div>
-        <div style="font-size:12.5px;color:var(--ink-2);">학생이 각 투표 슬라이드의 QR로 들어오면 그 투표가 바로 열립니다. 결과는 해당 투표의 [마감 · 소속 공개]를 누르면 공개됩니다.</div>
-      </section>
-      ${POLLS.map((p) => {
-        const st = pollStatus(p.id);
-        const vCnt = Object.keys(pollVotes(p.id)).length;
-        return `
-          <div class="adm-poll" data-poll-id="${p.id}">
-            <div class="pr-meta">
-              <span class="st-pill ${st === 'open' ? 'st-open' : (st === 'closed' ? 'st-closed' : 'edited')}">${st === 'open' ? '<span class="live-dot" aria-hidden="true"></span>진행 중' : (st === 'closed' ? '마감' : '대기')}</span>
-              <span style="font-family:var(--font-mono);font-size:11.5px;color:var(--ink-3);font-weight:700;">투표 ${p.num} · ${p.page}쪽 (${esc(p.timing)}) · ${vCnt}명</span>
-            </div>
-            <div style="font-size:13.5px;font-weight:800;">${esc(p.slide_title)}</div>
-            <div style="font-size:12px;color:var(--ink-2);white-space:pre-line;">${esc(p.question)}</div>
-            <div class="adm-poll-acts">
-              ${st === 'wait' ? `<button class="btn sm" type="button" onclick="setPollStatus('${p.id}','open')">열기</button>` : ''}
-              ${st === 'open' ? `<button class="btn sm amber" type="button" onclick="setPollStatus('${p.id}','closed')">마감 · 소속 공개</button>` : ''}
-              ${st === 'closed' ? `<button class="btn sm sec" type="button" onclick="setPollStatus('${p.id}','open')">다시 열기</button>` : ''}
-              ${st !== 'wait' ? `<button class="btn sm sec" type="button" onclick="openPoll('${p.id}')">프로젝터 결과 보기</button>` : ''}
-              <button class="btn sm sec" type="button" onclick="simulateAudience('${p.id}')">시뮬레이션</button>
-            </div>
-          </div>
-        `;
-      }).join('')}
-
-      <details class="dz" ${state.dzOpen ? 'open' : ''} ontoggle="state.dzOpen=this.open">
-        <summary>위험 구역 (데이터 초기화 · 2단계 확인)</summary>
-        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;">
-          <button class="btn sm ${state.armed === 'resetPolls' ? 'danger' : 'sec'}" type="button" onclick="resetPollsOnly()">${state.armed === 'resetPolls' ? '투표 초기화 확인 (5초 내)' : '투표만 초기화'}</button>
-          <button class="btn sm ${state.armed === 'resetAll' ? 'danger' : 'sec'}" type="button" onclick="resetAll()">${state.armed === 'resetAll' ? '전체 초기화 최종 확인' : '질문·투표·설문 전체 초기화'}</button>
-        </div>
-      </details>
-    ` : `
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-        <span style="font-size:13px;font-weight:800;color:var(--ink-2);">미답변/미처리: ${unans}건</span>
-        <button class="btn sm sec" id="copyBtn" type="button" onclick="copyAllQuestions()">전체 복사</button>
-      </div>
-      <div class="qlist" id="qList">
-        ${qEntries.length
-          ? qEntries.map(([id, q]) => renderQuestionCard(id, q, true)).join('')
-          : `<div class="empty">등록된 질문이 없습니다.</div>`}
-      </div>
-    `}
-  `;
-}
-
-function render() {
-  // Preserve active input/textarea focus and draft before DOM replacement
-  const active = document.activeElement;
-  const keepId = active && (active.tagName === 'TEXTAREA' || active.tagName === 'INPUT') ? active.id : null;
-  const keepMap = {};
-  document.querySelectorAll('textarea, input').forEach((el) => {
-    if (el.id) keepMap[el.id] = { val: el.value, s: el.selectionStart, e: el.selectionEnd };
-  });
-  if (keepMap.srvComment) state.surveyDraft.comment = keepMap.srvComment.val;
-
-  const app = document.getElementById('app');
-  const bodyHtml = state.admin
-    ? renderAdmin()
-    : (state.aff ? renderAudienceBoard() : renderOnboard());
-
-  app.innerHTML = `
-    ${renderHeader()}
-    ${renderConnBanner()}
-    <main class="main${state.admin ? ' admin-panel' : ''}"${state.admin ? ' id="adminPanel"' : ''}>${bodyHtml}</main>
-  `;
-
-  // Overlay sheet
-  const ov = document.getElementById('overlay');
-  if (state.openSheet) {
-    ov.hidden = false;
-    ov.innerHTML = state.openSheet.type === 'poll'
-      ? renderPollModal(state.openSheet.id)
-      : renderSurveyModal();
-  } else {
-    ov.hidden = true;
-    ov.innerHTML = '';
-  }
-
-  // Restore drafts & listeners
-  for (const [id, k] of Object.entries(keepMap)) {
-    const el = document.getElementById(id);
-    if (el) {
-      el.value = k.val;
-      if (id === keepId) {
-        el.focus();
-        try { el.setSelectionRange(k.s, k.e); } catch (e) {}
+    // Dark module & reserve format area
+    setFunc(n - 8, 8, 1);
+    for (let i = 0; i < 9; i++) {
+      if (i !== 6) {
+        func[8][i] = 1;
+        func[i][8] = 1;
       }
     }
-  }
+    for (let i = n - 8; i < n; i++) {
+      func[8][i] = 1;
+      func[i][8] = 1;
+    }
 
-  const brand = document.getElementById('brandTap');
-  if (brand) brand.addEventListener('click', tapLogo);
+    // Version info for v >= 7
+    if (spec.v >= 7) {
+      const vinfo = golayVersion(spec.v);
+      for (let k = 0; k < 18; k++) {
+        const bit = (vinfo >> k) & 1;
+        setFunc(Math.floor(k / 3), n - 11 + (k % 3), bit);
+        setFunc(n - 11 + (k % 3), Math.floor(k / 3), bit);
+      }
+    }
 
-  const qin = document.getElementById('qin');
-  const cnt = document.getElementById('cnt');
-  const qbtn = document.getElementById('qbtn');
-  if (qin && cnt && qbtn) {
-    const syncCnt = () => {
-      const len = qin.value.length;
-      cnt.textContent = `${len} / 300`;
-      cnt.classList.toggle('near', len >= 260);
-      qbtn.disabled = qin.value.trim().length < 2;
+    // Place data bits in zig-zag
+    const dataBits = [];
+    for (const cw of finalCw) {
+      for (let b = 7; b >= 0; b--) dataBits.push((cw >> b) & 1);
+    }
+    let bitIdx = 0;
+    let up = true;
+    for (let col = n - 1; col > 0; col -= 2) {
+      if (col === 6) col--;
+      for (let step = 0; step < n; step++) {
+        const r = up ? n - 1 - step : step;
+        for (let dc = 0; dc < 2; dc++) {
+          const c = col - dc;
+          if (!func[r][c]) {
+            base[r][c] = bitIdx < dataBits.length ? dataBits[bitIdx++] : 0;
+          }
+        }
+      }
+      up = !up;
+    }
+
+    // Evaluate all 8 masks
+    let bestMask = 0;
+    let bestScore = Infinity;
+    let bestMat = null;
+
+    for (let m = 0; m < 8; m++) {
+      const mat = base.map((row, r) => row.map((val, c) => (func[r][c] ? val : (maskFn(m, r, c) ? val ^ 1 : val))));
+      const fmt = bchFormat(spec.fmtEcc, m);
+      for (let i = 0; i <= 5; i++) {
+        const bit = (fmt >> (14 - i)) & 1;
+        mat[8][i] = bit;
+        mat[n - 1 - i][8] = bit;
+      }
+      mat[8][7] = (fmt >> 8) & 1;
+      mat[n - 7][8] = (fmt >> 8) & 1;
+      mat[8][8] = (fmt >> 7) & 1;
+      mat[8][n - 8] = (fmt >> 7) & 1;
+      mat[7][8] = (fmt >> 6) & 1;
+      mat[8][n - 7] = (fmt >> 6) & 1;
+      for (let i = 0; i < 6; i++) {
+        const bit = (fmt >> (5 - i)) & 1;
+        mat[5 - i][8] = bit;
+        mat[8][n - 6 + i] = bit;
+      }
+      const sc = penalty(mat, n);
+      if (sc < bestScore) {
+        bestScore = sc;
+        bestMask = m;
+        bestMat = mat;
+      }
+    }
+
+    return {
+      matrix: bestMat,
+      size: n,
+      version: spec.v,
+      ecc: spec.ecc,
+      mask: bestMask,
+      truncated,
+      origBytes: bytes.length,
+      usedBytes: payload.length,
+      maxCap,
     };
-    qin.addEventListener('input', syncCnt);
-    syncCnt();
   }
+
+  // 흰 바탕에 남색. 테두리 여백 4칸
+  function svg(text) {
+    const { matrix, size } = encode(text), total = size + 8;
+    let d = '';
+    for (let r = 0; r < size; r++) {
+      for (let c = 0; c < size; c++) {
+        let run = 0;
+        while (c + run < size && matrix[r][c + run]) run++;
+        if (run) { d += `M${c + 4} ${r + 4}h${run}v1h-${run}z`; c += run; }
+      }
+    }
+    return `<svg viewBox="0 0 ${total} ${total}" role="img" aria-label="참여 QR"><rect width="${total}" height="${total}" fill="#FFFFFF"/><path d="${d}" fill="#0C3259"/></svg>`;
+  }
+
+  return { encode, svg };
+})();
+
+/* ---------- 화면 ----------
+   글(HTML)을 통째로 다시 만든 뒤, 달라진 곳만 실제 화면에 옮김(kids).
+   그래서 다른 사람이 투표해도 스크롤, 쓰던 글, 누르고 있는 단추가 그대로 남음. data-k 는 같은 항목임을 알려 주는 이름 */
+const keyOf = (n) => (n.nodeType === 1 && n.getAttribute('data-k')) || '';
+function kids(a, b) {
+  const want = new Set(Array.from(b.childNodes, keyOf).filter(Boolean)), pool = new Map();
+  for (const n of Array.from(a.childNodes)) {
+    const k = keyOf(n);
+    if (!k) continue;
+    if (want.has(k)) pool.set(k, n); else n.remove();
+  }
+  let at = a.firstChild;
+  for (const n of Array.from(b.childNodes)) {
+    const k = keyOf(n);
+    let m = k ? pool.get(k) : at;
+    if (!k) while (m && keyOf(m)) m = m.nextSibling;
+    if (m && m.nodeType === n.nodeType && m.nodeName === n.nodeName) {
+      if (m === at) at = at.nextSibling; else a.insertBefore(m, at);
+      morph(m, n);
+    } else a.insertBefore(n, at);
+  }
+  while (at) { const next = at.nextSibling; at.remove(); at = next; }
+}
+function morph(a, b) {
+  if (a.nodeType !== 1) { if (a.data !== b.data) a.data = b.data; return; }
+  for (const { name } of Array.from(a.attributes)) if (!b.hasAttribute(name) && name !== 'open') a.removeAttribute(name);
+  for (const { name, value } of Array.from(b.attributes)) if (a.getAttribute(name) !== value) a.setAttribute(name, value);
+  if (a.tagName !== 'TEXTAREA' && a.tagName !== 'INPUT') kids(a, b); // 쓰던 글은 건드리지 않음
+}
+function put(el, html) {
+  const t = document.createElement('div');
+  t.innerHTML = html.replace(/>\s+</g, '><').trim();
+  kids(el, t);
 }
 
-/* =========================================================================
-   Global Event Hooks (Delegation, Overlay backdrop, Escape, Alt+A, Hash)
-   ========================================================================= */
-document.getElementById('app').addEventListener('click', (e) => {
-  const btn = e.target.closest('button[data-act]');
-  if (!btn) return;
-  const act = btn.getAttribute('data-act');
-  const qid = btn.getAttribute('data-qid');
-  if (act === 'edit-q' && qid !== null) editQ(qid);
-  else if (act === 'save-edit' && qid !== null) saveQEdit(qid, btn);
-  else if (act === 'cancel-edit') { state.editingQ = null; render(); }
-  else if (act === 'del-q' && qid !== null) delQ(qid);
-  else if (act === 'toggle-reply' && qid !== null) {
-    state.replyingQ = (state.replyingQ === qid ? null : qid);
-    render();
+const btn = (act, label, cls = '', attrs = '') => `<button class="btn ${cls}" type="button" data-act="${act}" ${attrs}>${label}</button>`;
+const metaLine = (list) => list.filter(Boolean).join('');
+
+function renderHeader() {
+  const dark = effectiveTheme() === 'dark';
+  return `
+    <header class="hdr" data-k="hdr">
+      <div class="brand" id="brandTap">
+        <img class="lt" src="cards/logo_navy.png" width="79" height="22" alt="ACPS LAB">
+        <img class="dk" src="cards/logo_white.png" width="79" height="22" alt="ACPS LAB">
+        <span>${state.admin ? '발표자 화면' : '실시간 참여방'}</span>
+      </div>
+      <div class="hdr-acts">
+        ${state.admin
+          ? `${btn('theme', dark ? '밝은 화면' : '어두운 화면', 'sm theme-btn', 'aria-label="라이트, 다크 화면 바꾸기"')}${btn('exit', '나가기', 'sm')}`
+          : (state.aff && !state.picking ? `<button class="mybadge" type="button" data-act="group" aria-label="그룹 바꾸기, 지금 ${esc(affName(state.aff))}">${esc(affName(state.aff))}</button>` : '')}
+      </div>
+    </header>`;
+}
+
+function renderConn() {
+  if (DB_URL_ACTIVE) {
+    const bad = state.connErr || state.writeErr;
+    return `<div class="conn err" id="connBanner" data-k="conn" role="alert" ${bad ? '' : 'hidden'}>${bad ? `연결이 불안정합니다. ${esc(state.writeErr) || '몇 초마다 다시 확인하는 중'}` : ''}</div>`;
   }
-  else if (act === 'toggle-resolve' && qid !== null) toggleResolve(qid);
-  else if (act === 'save-reply' && qid !== null) saveReply(qid, btn);
-  else if (act === 'cancel-reply') { state.replyingQ = null; render(); }
-});
+  return `<div class="conn" id="connBanner" data-k="conn">연습 모드. 이 브라우저 안에만 저장됨</div>`;
+}
 
-document.getElementById('overlay').addEventListener('click', (e) => {
-  if (e.target.id === 'overlay') closeSheet();
-});
+function renderFooter() {
+  return `
+    <footer class="foot" data-k="foot">
+      <p class="lnk"><a href="${esc(DEMO_URL_RESOLVED)}">사전 카드 보기</a><button class="theme-btn" type="button" data-act="theme" aria-label="라이트, 다크 화면 바꾸기">${effectiveTheme() === 'dark' ? '밝은 화면으로' : '어두운 화면으로'}</button></p>
+      <p>${esc(CONFIG.TITLE)}</p>
+      <p>${esc(CONFIG.WHO)}, ${esc(CONFIG.ORG)}</p>
+    </footer>`;
+}
 
+/* 첫 화면 */
+function renderGate() {
+  const n = INITIAL_POLL_ID && !initialPollConsumed ? pollOf(INITIAL_POLL_ID).num : 0;
+  return `
+    <main class="main gate" data-k="gate">
+      ${state.aff ? '' : `<h1>${esc(CONFIG.TITLE).replace(', ', ',<br>')}</h1><p>투표 여섯 번과 익명 질문</p>`}
+      <h2>${n ? `그룹을 고르면 투표 ${n}${n === 3 || n === 6 ? '으로' : '로'} 이어집니다` : '해당하는 그룹을 골라 주세요'}</h2>
+      <div class="affs">
+        ${AFFS.map((a) => `<button class="aff" type="button" data-act="pick" data-id="${a.id}">${esc(a.name)}${a.id === state.aff ? '<small>지금 그룹</small>' : ''}</button>`).join('')}
+      </div>
+      ${state.aff ? `<p class="g">${btn('keep', '바꾸지 않고 돌아가기', 'sm sub')}</p>` : ''}
+      <p class="g">이름, 학번, 이메일은 묻지 않습니다. 투표 결과는 그룹별로 합쳐서 보입니다. 응답이 ${SMALL}명보다 적은 그룹은 표시하지 않습니다.</p>
+    </main>`;
+}
+
+/* 참가자 화면 */
+function renderPollRow(p) {
+  const open = pollStatus(p.id) === 'open', mine = pollVotes(p.id)[state.cid];
+  return `
+    <button class="pollrow ${open ? 'is-open' : ''}" type="button" data-k="r${p.num}" data-act="poll" data-id="${p.id}">
+      <p>${open ? '<span class="live-dot" aria-hidden="true"></span>진행 중, ' : ''}투표 ${p.num}${mine ? `, 내 선택 ${esc(mine.choice)}` : ''}</p>
+      <b>${esc(p.title)}</b>
+      <em>${open ? (mine ? '바꾸기' : '투표하기') : '결과 보기'}</em>
+    </button>`;
+}
+function renderQuestion(id, q) {
+  const mine = q.cid === state.cid, arm = state.armed === 'del:' + id, eid = esc(id);
+  const act = (name, label, cls = '') => btn(name, label, 'sm ' + cls, `data-qid="${eid}"`);
+  const editing = !state.admin && state.editingQ === id;
+  return `
+    <article class="qcard" data-k="q${eid}">
+      <p class="qmeta">${metaLine([
+        affName(q.aff) && `<span>${esc(affName(q.aff))}</span>`,
+        `<span>${q.phase === 'pre' ? '사전 질문' : '현장 질문'}</span>`,
+        `<span class="num">${fmtTime(q.t)}</span>`,
+        q.edited && '<span>고침</span>',
+        !state.admin && mine && '<b>내 질문</b>',
+        q.resolved && !q.answer && '<b>강의에서 답함</b>',
+      ])}</p>
+      ${editing
+        ? `<div data-k="ed"><textarea class="qin" id="qedit-${eid}" maxlength="300" aria-label="질문 고치기">${esc(q.text)}</textarea><div class="qacts">${act('save-edit', '저장', 'go')}${act('cancel-edit', '취소', 'sub')}</div></div>`
+        : `<div class="qtxt" data-k="tx">${esc(q.text)}</div>`}
+      ${q.answer ? `<div class="ans" data-k="an"><b>답변</b>${esc(q.answer)}</div>` : ''}
+      ${!state.admin && mine && !editing ? `<div class="qacts" data-k="my">${q.answer ? '' : act('edit-q', '고치기', 'sub')}${act('del-q', arm ? '삭제 확인, 한 번 더' : '삭제', arm ? 'warn' : 'sub')}</div>` : ''}
+      ${state.admin ? `<div class="qacts" data-k="ad">${act('toggle-reply', q.answer ? '답변 고치기' : '답변 쓰기')}${q.answer ? '' : act('toggle-resolve', q.resolved ? '답함 표시 지우기' : '강의에서 답함', 'sub')}${act('del-q', arm ? '삭제 확인, 한 번 더' : '삭제', arm ? 'warn' : 'sub')}</div>` : ''}
+      ${state.admin && state.replyingQ === id ? `<div data-k="re"><textarea class="qin" id="ansin-${eid}" aria-label="답변" placeholder="답변. 비워 두고 저장하면 답변이 지워짐">${esc(q.answer || '')}</textarea><div class="qacts">${act('save-reply', '답변 저장', 'go')}${act('cancel-reply', '취소', 'sub')}</div></div>` : ''}
+    </article>`;
+}
+function renderBoard() {
+  const list = POLLS.filter((p) => pollStatus(p.id) !== 'wait').sort((a, b) => (pollStatus(b.id) === 'open') - (pollStatus(a.id) === 'open') || (pollStatus(a.id) === 'open' ? a.num - b.num : b.num - a.num));
+  const qsList = questions(), m = state.db.meta || {}, mySurvey = state.db.surveys[state.cid];
+  const wait = INITIAL_POLL_ID && !initialPollConsumed && pollStatus(INITIAL_POLL_ID) === 'wait' ? pollOf(INITIAL_POLL_ID).num : 0;
+  return `
+    <main class="main board" data-k="board">
+      <div class="top" data-k="top">
+        ${wait ? `<p class="notice" data-k="nt" role="status">${state.ready ? `투표 ${wait} 준비 중. 열리면 이 화면에 바로 나타납니다.` : '투표를 불러오는 중'}</p>` : ''}
+        ${m.survey && !mySurvey ? `<div class="srv-banner" data-k="sb"><span>강의 설문. 1분이면 됩니다</span>${btn('survey', '설문 쓰기', 'go sm')}</div>` : ''}
+      </div>
+      <div class="left">
+        <section class="blk" data-k="polls">
+          <h2>투표</h2>
+          ${list.length ? `<div class="rows" data-k="rw">${list.map(renderPollRow).join('')}</div>` : '<p class="g" data-k="no">강의 중에 여섯 번 열립니다. 열리면 화면에 바로 나타납니다.</p>'}
+        </section>
+        <section class="blk" data-k="ask">
+          <h2>익명 질문</h2>
+          <textarea class="qin" id="qin" maxlength="300" aria-label="질문" placeholder="강의 내용, 진로, 연구에 관한 질문을 남겨 주세요"></textarea>
+          <div class="qfoot">
+            <label class="chk"><input type="checkbox" id="qaff" checked>질문 옆에 '${esc(affName(state.aff))}' 표시</label>
+            <span class="qsend"><span class="cnt num" id="cnt">0 / 300</span><button class="btn go" id="qbtn" type="button" data-act="ask" disabled>등록</button></span>
+          </div>
+        </section>
+      </div>
+      <section class="blk" data-k="list">
+        <h2>올라온 질문${qsList.length ? ` ${qsList.length}` : ''}</h2>
+        <div class="qlist" id="qList">${qsList.length ? qsList.map(([id, q]) => renderQuestion(id, q)).join('') : '<p class="g" data-k="no">아직 질문이 없습니다.</p>'}</div>
+      </section>
+    </main>`;
+}
+
+/* 결과: 보기별 막대, 그룹별 띠 */
+function tally(votes) {
+  const c = { A: 0, B: 0, C: 0, D: 0 };
+  for (const v of votes) if (c[v.choice] !== undefined) c[v.choice]++;
+  return c;
+}
+const pctOf = (n, all) => (all ? Math.round((n / all) * 100) : 0);
+function renderOverall(p, mine) {
+  const votes = Object.values(pollVotes(p.id)), c = tally(votes);
+  return `
+    <section class="res" data-k="all">
+      <h3>전체<small>${votes.length}명 응답</small></h3>
+      ${KEYS.map((k, i) => {
+        const pct = pctOf(c[k], votes.length);
+        return `<div class="rrow ${p.ans ? (p.ans === k ? 'ok' : '') : 'any'}">
+          <span class="k">${k}</span>
+          <p>${esc(p.opts[i])} ${p.ans === k || mine === k ? `<span class="tags">${p.ans === k ? '<span class="tag">정답</span>' : ''}${mine === k ? '<span class="tag me">내 선택</span>' : ''}</span>` : ''}</p>
+          <div class="track"><i style="width:${pct}%"></i></div><b class="pct num">${pct}%</b>
+        </div>`;
+      }).join('')}
+    </section>`;
+}
+function renderGroups(p) {
+  const votes = Object.values(pollVotes(p.id));
+  return `
+    <section class="res" data-k="grp">
+      <h3>그룹별<small>${p.ans ? `정답 ${p.ans}를 고른 비율` : ''}</small></h3>
+      ${AFFS.map((a) => {
+        const gv = votes.filter((v) => v.aff === a.id), c = tally(gv);
+        const seg = gv.length < SMALL
+          ? `<i class="none">${gv.length ? `응답이 ${SMALL}명보다 적어 표시하지 않음` : '응답 없음'}</i>`
+          : KEYS.map((k, i) => {
+            if (!c[k]) return '';
+            const pct = pctOf(c[k], gv.length), cls = p.ans ? (p.ans === k ? 'ok' : '') : 's' + (i + 1);
+            return `<i class="${cls}" style="flex-grow:${c[k]}">${k}${(p.ans ? p.ans === k : pct >= 20) && pct >= 14 ? ` ${pct}%` : ''}</i>`;
+          }).join('');
+        return `<div class="grow"><p>${esc(a.name)}<small>${gv.length}명</small></p><div class="seg">${seg}</div></div>`;
+      }).join('')}
+    </section>`;
+}
+
+/* 근거 자료: 막대의 길이는 값에 비례. 줄어든 값이 있으면 0에서 왼쪽으로 */
+function renderChart(ev) {
+  const vals = ev.rows.map((r) => r[1]), lo = Math.min(0, ...vals), hi = ev.max || Math.max(...vals), z = (-lo / (hi - lo)) * 100;
+  return `<div class="evi"><p class="cap">${esc(ev.cap)}</p>${ev.rows.map(([label, v, text, main]) => {
+    const w = (Math.abs(v) / (hi - lo)) * 100;
+    return `<div class="er ${main ? 'hi' : ''}"><span>${esc(label)}</span><b class="num">${esc(text)}</b><div class="eb ${lo < 0 ? 'dv' : ''}" style="--z:${z.toFixed(1)}%"><i style="left:${(v < 0 ? z - w : z).toFixed(1)}%;width:${w.toFixed(1)}%"></i></div></div>`;
+  }).join('')}</div>`;
+}
+function renderNote(p) {
+  return `
+    <section class="res reveal-note" data-k="note">
+      <h3>${p.ans ? '실제 자료' : '참고'}</h3>
+      <p class="lead">${esc(p.lead)}</p>
+      ${p.flow ? '<div class="flow"><div><b>회사와 연구실</b>소스코드, 도면</div><span>붙여 넣기</span><div class="out"><b>인터넷 AI</b>되찾을 방법 없음</div></div>' : ''}
+      ${p.ev.map(renderChart).join('')}
+      <p class="n">${esc(p.note)}</p>
+      ${p.src ? `<p class="src">출처: ${esc(p.src)}</p>` : ''}
+    </section>`;
+}
+
+const pollHead = (p, st) => `<p class="poll-submeta">투표 ${p.num}<i></i>${st === 'open' ? '<span class="live-dot" aria-hidden="true"></span>진행 중' : (st === 'closed' ? '결과' : '준비 중')}${state.admin && st === 'open' && since(p.id) ? `<i></i>열린 지 <span class="num" data-since="${p.id}">${since(p.id)}</span>` : ''}</p>`;
+const pollText = (p) => `<h2>${esc(p.title)}</h2><p class="poll-q">${esc(p.q)}</p>${p.help.map((h) => `<p class="g help">${esc(h)}</p>`).join('')}`;
+
+function renderPollSheet(p) {
+  const st = pollStatus(p.id), v = pollVotes(p.id)[state.cid], mine = v ? v.choice : '', sending = state.sending.startsWith(p.id) ? state.sending.slice(-1) : '';
+  return `
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="투표 ${p.num}" tabindex="-1" data-k="${p.id}">
+      <div class="sh-top">${pollHead(p, st)}<button class="close-x" type="button" data-act="close">닫기</button></div>
+      ${pollText(p)}
+      ${st === 'open' ? `
+        <div class="opts" data-k="op">
+          ${KEYS.map((k, i) => `<button class="poll-opt ${(sending || mine) === k ? 'picked' : ''}" type="button" data-act="vote" data-id="${p.id}" data-opt="${k}" aria-pressed="${mine === k}"><span class="k">${k}</span><span>${esc(p.opts[i])}</span></button>`).join('')}
+        </div>
+        <p class="say" data-k="say" role="status">${sending ? '저장 중' : (mine ? `<b>${mine}를 골랐습니다.</b> 마감 전까지 바꿀 수 있습니다.` : '하나를 고르면 바로 저장됩니다.')}</p>
+        ${state.writeErr ? `<p class="errline" data-k="er" role="alert">${esc(state.writeErr)}</p>` : ''}
+        <p class="g" data-k="cn">지금까지 <span class="num">${voteCnt(p.id)}</span>명 응답. 결과는 마감하면 나타납니다.</p>`
+      : `${renderOverall(p, mine)}${renderGroups(p)}${renderNote(p)}`}
+    </div>`;
+}
+
+/* 발표자가 띄우는 큰 화면 */
+function pollLink(p) {
+  const u = new URL(location.pathname, location.href);
+  u.searchParams.set('poll', p.num);
+  if (qs.get('db')) u.searchParams.set('db', DB_URL_ACTIVE);
+  return u.href;
+}
+function renderPollStage(p) {
+  const st = pollStatus(p.id), votes = Object.values(pollVotes(p.id));
+  const main = st === 'open' ? btn('poll-close', '마감, 결과 공개', 'go', `data-id="${p.id}"`) : (st === 'wait' ? btn('poll-open', '열기', 'go', `data-id="${p.id}"`) : '');
+  return `
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="투표 ${p.num}, 큰 화면" tabindex="-1" data-k="${p.id}">
+      <div class="sh-top">${pollHead(p, st)}<div class="acts">${main}<button class="close-x" type="button" data-act="close">닫기</button></div></div>
+      ${pollText(p)}
+      ${st === 'closed' ? `
+        <div class="cols done" data-k="dn">${renderOverall(p, '')}${renderGroups(p)}</div>
+        <p class="lead reveal-note" data-k="ld">${p.ans ? `정답 ${p.ans}. ` : ''}${esc(p.lead)}</p>`
+      : `
+        <div class="cols" data-k="op">
+          <div class="opts">${KEYS.map((k, i) => `<div class="poll-opt" data-opt="${k}"><span class="k">${k}</span><span>${esc(p.opts[i])}</span></div>`).join('')}</div>
+          <div class="cntbox">
+            <div class="qr">${DB_URL_ACTIVE ? QR.svg(pollLink(p)) : ''}</div>
+            <strong class="num">${votes.length}명 응답</strong>
+            <p class="u per num">${AFFS.map((a) => `<span>${esc(a.name)} <b>${votes.filter((v) => v.aff === a.id).length}</b></span>`).join('')}</p>
+            ${DB_URL_ACTIVE ? '' : '<p class="u">연습 모드에서는 휴대폰으로 들어올 수 없습니다</p>'}
+          </div>
+        </div>`}
+    </div>`;
+}
+
+/* 설문 */
+const HELPS = ['매우 도움', '도움', '보통', '별로', '도움 안 됨'];
+function renderSurveySheet() {
+  const mine = state.db.surveys[state.cid], s = state.surveyDraft;
+  return `
+    <div class="sheet" role="dialog" aria-modal="true" aria-label="강의 설문" tabindex="-1" data-k="survey">
+      <div class="sh-top"><p class="poll-submeta">설문</p><button class="close-x" type="button" data-act="close">닫기</button></div>
+      <h2>오늘 강의는 어땠나요?</h2>
+      ${mine ? `
+        <div data-k="done"><p class="say">설문을 보냈습니다. 감사합니다.</p><p class="g">만족도 ${Number(mine.stars) || 0}점, ${esc(mine.helpful)}${mine.comment ? `<br>${esc(mine.comment)}` : ''}</p></div>`
+      : `
+        <div data-k="form">
+          <div class="sq"><h3>만족도</h3>
+            <div class="picks">${[1, 2, 3, 4, 5].map((n) => `<button class="star-btn ${s.stars === n ? 'on' : ''}" type="button" data-act="star" data-n="${n}" aria-pressed="${s.stars === n}">${n}점</button>`).join('')}</div>
+            <p class="ends"><span>낮음</span><span>높음</span></p></div>
+          <div class="sq"><h3>연구나 취업 준비에 도움이 됐나요?</h3>
+            <div class="picks w">${HELPS.map((h, i) => `<button class="help-btn ${s.helpful === h ? 'on' : ''}" type="button" data-act="help" data-n="${i}" aria-pressed="${s.helpful === h}">${h}</button>`).join('')}</div></div>
+          <div class="sq"><h3>한 줄 의견 (쓰지 않아도 됨)</h3>
+            <textarea class="qin" id="srvComment" maxlength="200" aria-label="한 줄 의견" placeholder="좋았던 점이나 고칠 점"></textarea></div>
+          ${state.writeErr ? `<p class="errline" data-k="er" role="alert">${esc(state.writeErr)}</p>` : ''}
+          <div class="qacts">${btn('send-survey', '제출하기', 'go', s.stars && s.helpful ? '' : 'disabled')}${btn('close', '나중에', 'sub')}</div>
+        </div>`}
+    </div>`;
+}
+
+/* 발표자 화면 */
+function renderAdminPoll(p) {
+  const st = pollStatus(p.id), id = `data-id="${p.id}"`;
+  return `
+    <div class="adm-poll ${st === 'open' ? 'is-open' : ''}" data-poll-id="${p.id}" data-k="a${p.num}">
+      <h3>투표 ${p.num}. ${esc(p.title)}</h3>
+      <p class="st">${st === 'open' ? '<span class="live-dot" aria-hidden="true"></span>진행 중' : (st === 'closed' ? '마감' : '열기 전')}, ${p.page}쪽${st === 'wait' && !voteCnt(p.id) ? '' : `, ${voteCnt(p.id)}명 응답`}${st === 'open' && since(p.id) ? `, 열린 지 <span class="num" data-since="${p.id}">${since(p.id)}</span>` : ''}</p>
+      <div class="acts">
+        ${st === 'wait' ? btn('poll-open', '열기', 'go sm', id) : ''}
+        ${st === 'open' ? btn('poll-close', '마감, 결과 공개', 'go sm', id) + btn('poll', '크게 보기', 'sm', id) : ''}
+        ${st === 'closed' ? btn('poll', '결과 크게 보기', 'sm', id) + btn('poll-open', '다시 열기', 'sm sub', id) : ''}
+        ${REAL_ROOM ? '' : btn('sim', '연습용 응답', 'sm sub', id)}
+      </div>
+    </div>`;
+}
+function renderAdmin() {
+  const qsAll = questions(), left = qsAll.filter(([, q]) => !q.answer && !q.resolved);
+  const surveys = Object.values(state.db.surveys), avg = surveys.length ? (surveys.reduce((s, x) => s + (Number(x.stars) || 0), 0) / surveys.length).toFixed(1) : '-';
+  const on = !!state.db.meta.survey, arm = (k) => state.armed === k, waiting = POLLS.some((p) => pollStatus(p.id) === 'wait');
+  const tab = (id, label) => `<button class="tab ${state.adminTab === id ? 'on' : ''}" type="button" data-act="tab" data-id="${id}">${label}</button>`;
+  return `
+    <main class="main admin-panel" id="adminPanel" data-k="admin">
+      <div class="tabs">${tab('ops', '운영')}${tab('qs', `질문 ${qsAll.length}, 답변 전 ${left.length}`)}</div>
+      ${state.adminTab === 'ops' ? `
+        <div data-k="ops">
+          <div class="stats">
+            <div class="stat"><span class="v num">${qsAll.length}</span><span class="l">질문</span></div>
+            <div class="stat"><span class="v num">${POLLS.reduce((s, p) => s + voteCnt(p.id), 0)}</span><span class="l">투표 응답</span></div>
+            <div class="stat"><span class="v num">${avg}</span><span class="l">만족도 (${surveys.length}명)</span></div>
+          </div>
+          <div class="ops">
+            <section><div class="rows">${POLLS.map(renderAdminPoll).join('')}</div></section>
+            <div class="side">
+              <section><h2>질문 구분</h2><p class="g">${phase() === 'pre' ? "지금 올라오는 질문은 '사전 질문'으로 표시. 첫 투표를 열면 '현장 질문'으로 바뀜" : "지금 올라오는 질문은 '현장 질문'으로 표시"}</p>${btn('phase', phase() === 'pre' ? '현장 질문으로 바꾸기' : '사전 질문으로 바꾸기', 'sm')}</section>
+              <section><h2>강의 설문</h2><p class="g">${on ? '참가자 화면에 설문이 떠 있음' : '열면 참가자 화면에 설문이 나타남'}</p>${btn('survey-toggle', on ? '설문 닫기' : '설문 열기', 'sm')}
+                ${surveys.length ? `<details class="more" data-k="sv"><summary>설문 결과 보기</summary><p>${HELPS.map((h) => `${h} ${surveys.filter((x) => x.helpful === h).length}`).join(', ')}</p>${surveys.filter((x) => x.comment).map((x) => `<p class="g">${esc(x.comment)}</p>`).join('')}</details>` : ''}</section>
+              ${waiting || multiOpen() ? `<section data-k="mo"><h2>투표를 한꺼번에 열기</h2><p class="g">${multiOpen() ? '여러 투표를 함께 받는 중. 참가자가 목록이나 QR로 골라 들어감' : '보통은 하나를 열면 다른 투표가 마감됨'}</p><div class="acts">${waiting ? btn('open-all', '남은 투표 모두 열기', 'sm sub') : ''}${multiOpen() ? btn('one-by-one', '하나씩 여는 방식으로', 'sm sub') : ''}</div></section>` : ''}
+              ${REAL_ROOM ? '' : `<section data-k="pr"><h2>연습</h2><p class="g">실제 강의 주소에서는 보이지 않음</p><div class="acts">${btn('sim', '연습용 응답 넣기', 'sm sub')}${btn('sim-q', '연습용 질문 넣기', 'sm sub')}</div></section>`}
+              <section><details class="more dz" data-k="dz"><summary>자료 지우기</summary><div class="acts">${btn('reset-polls', arm('resetPolls') ? '투표 지우기 확인, 한 번 더' : '투표만 지우기', arm('resetPolls') ? 'sm warn' : 'sm sub')}${btn('reset-all', arm('resetAll') ? '전체 지우기 확인, 한 번 더' : '전체 지우기', arm('resetAll') ? 'sm warn' : 'sm sub')}</div></details></section>
+            </div>
+          </div>
+        </div>`
+      : `
+        <div data-k="qs">
+          <div class="stats"><button class="btn sm sub" id="copyBtn" type="button" data-act="copy">질문 모두 복사</button></div>
+          <div class="qlist" id="qList">${qsAll.length ? left.concat(qsAll.filter(([, q]) => q.answer || q.resolved)).map(([id, q]) => renderQuestion(id, q)).join('') : '<p class="g" data-k="no" style="margin-top:16px">아직 질문이 없습니다.</p>'}</div>
+        </div>`}
+    </main>`;
+}
+
+function syncCnt() {
+  const qin = $('qin');
+  if (!qin) return;
+  $('cnt').textContent = `${qin.value.length} / 300`;
+  $('qbtn').disabled = qin.value.trim().length < 2;
+}
+function render() {
+  document.body.classList.toggle('adm', state.admin);
+  put($('app'), renderHeader() + renderConn() + (state.admin ? renderAdmin() : (state.aff && !state.picking ? renderBoard() : renderGate()) + renderFooter()));
+  const sh = state.openSheet, ov = $('overlay'), big = state.admin && !!sh;
+  put(ov, !sh ? '' : (sh.type === 'survey' ? renderSurveySheet() : (big ? renderPollStage : renderPollSheet)(pollOf(sh.id))));
+  ov.className = big ? 'overlay big' : 'overlay';
+  ov.hidden = !sh;
+  document.documentElement.classList.toggle('lock', !!sh);
+  const key = sh ? sh.type + (sh.id || '') + (sh.id ? pollStatus(sh.id) : '') : ''; // 창이 바뀌거나 마감되면 맨 위부터 보임
+  if (key !== state.sheetKey) {
+    state.sheetKey = key;
+    const el = ov.firstElementChild;
+    if (el) { el.scrollTop = 0; el.focus({ preventScroll: true }); }
+  }
+  syncCnt();
+}
+
+/* ---------- 누르기, 입력 ---------- */
+const ACTS = {
+  pick: (d) => pickAff(d.id), group: changeAff, keep: keepAff, theme: toggleTheme, exit: exitAdmin,
+  poll: (d) => openPoll(d.id), vote: (d) => vote(d.id, d.opt), close: closeSheet, survey: openSurvey,
+  ask: submitQ, 'edit-q': (d) => editQ(d.qid), 'save-edit': (d) => saveQEdit(d.qid), 'cancel-edit': () => editQ(null), 'del-q': (d) => delQ(d.qid),
+  star: (d) => { state.surveyDraft.stars = Number(d.n); render(); }, help: (d) => { state.surveyDraft.helpful = HELPS[d.n]; render(); }, 'send-survey': submitSurvey,
+  tab: (d) => { state.adminTab = d.id; render(); }, 'poll-open': (d) => showPoll(d.id, 'open'), 'poll-close': (d) => showPoll(d.id, 'closed'),
+  phase: togglePhase, 'survey-toggle': toggleSurveyModal, 'open-all': openAllPolls, 'one-by-one': () => setMultiOpen(false),
+  sim: (d) => simulateAudience(d.id), 'sim-q': simulateQuestions, copy: copyAllQuestions, 'reset-polls': resetPollsOnly, 'reset-all': resetAll,
+  'toggle-reply': (d) => { state.replyingQ = state.replyingQ === d.qid ? null : d.qid; render(); }, 'cancel-reply': () => { state.replyingQ = null; render(); },
+  'save-reply': (d) => saveReply(d.qid), 'toggle-resolve': (d) => toggleResolve(d.qid),
+};
+document.addEventListener('click', (e) => {
+  if (e.target.id === 'overlay') { closeSheet(); return; }
+  const b = e.target.closest('[data-act]');
+  if (b) { if (!b.disabled && ACTS[b.dataset.act]) ACTS[b.dataset.act](b.dataset); } else if (e.target.closest('#brandTap')) tapLogo();
+});
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'qin') syncCnt();
+  else if (e.target.id === 'srvComment') state.surveyDraft.comment = e.target.value;
+});
 document.addEventListener('keydown', (e) => {
-  if (e.altKey && e.key && e.key.toLowerCase() === 'a') {
-    e.preventDefault();
-    if (state.admin) exitAdmin();
-    else enterAdmin();
-  } else if (e.key === 'Escape' && state.openSheet) {
-    closeSheet();
-  }
+  if (e.altKey && (e.code === 'KeyA' || (e.key || '').toLowerCase() === 'a')) { e.preventDefault(); if (state.admin) exitAdmin(); else if (mayPresent()) enterAdmin(); }
+  else if (e.key === 'Escape' && state.openSheet) closeSheet();
 });
-
 window.addEventListener('hashchange', () => {
-  const wantsAdm = location.hash === '#admin';
-  if (wantsAdm !== state.admin) {
-    state.admin = wantsAdm;
-    state.openSheet = null;
-    render();
-  }
+  if ((location.hash === '#admin') !== state.admin) { if (state.admin) exitAdmin(); else enterAdmin(); }
 });
+setInterval(() => {
+  document.querySelectorAll('[data-since]').forEach((el) => { const t = since(el.getAttribute('data-since')); if (t) el.textContent = t; });
+}, 500);
 
+if (state.admin) LS.set('presenter', true);
 connect();
 </script>
 </body>
